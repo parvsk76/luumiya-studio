@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI Audio to Text & SRT Subtitle Generator Online</title>
+<meta name="description" content="Free AI audio transcription in your browser. Upload MP3, WAV, M4A, OGG or WEBM and export text, SRT and VTT subtitles. Files never leave your device.">
+<link rel="canonical" href="https://studio.luumiya.com/audio-to-text">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:title" content="Free AI Audio to Text & SRT Subtitle Generator">
+<meta property="og:description" content="Free AI audio transcription in your browser with SRT and VTT subtitle export. Files never leave your device.">
+<meta property="og:url" content="https://studio.luumiya.com/audio-to-text">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Luumiya Studio">
+<meta property="og:image" content="https://studio.luumiya.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"Audio to Text","item":"https://studio.luumiya.com/audio-to-text"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luumiya AI Audio to Text","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my audio uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The speech model runs in your browser, so audio stays on your device."}},{"@type":"Question","name":"Which subtitle formats can I download?","acceptedAnswer":{"@type":"Answer","text":"You can download plain text (.txt), SubRip subtitles (.srt) and WebVTT subtitles (.vtt)."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="site"><div class="wrap bar"><a class="brand" href="/">Luumiya Studio</a><nav aria-label="Main"><ul><li><a href="/background-remover">Background Remover</a></li><li><a href="/audio-to-text">Audio to Text</a></li><li><a href="/voice-cleaner">Voice Cleaner</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></nav></div></header>
+<main id="main-content"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &gt; Audio to Text</nav>
+<h1>AI Audio-to-Text &amp; SRT Subtitle Generator</h1>
+<p class="lead">Upload an audio file, get a transcript, and download subtitles. Speech recognition runs in your browser.</p>
+<section class="card" aria-labelledby="tool"><h2 id="tool">Upload audio</h2>
+<label for="file">Choose an MP3, WAV, M4A, OGG or WEBM file (max 50 MB)</label>
+<input id="file" type="file" accept=".mp3,.wav,.m4a,.ogg,.webm,audio/*">
+<div id="status" class="status" aria-live="polite"></div>
+<progress id="prog" max="100" value="0" aria-label="Transcription progress"></progress>
+<audio id="player" controls></audio>
+<label for="ta">Transcript (editable)</label>
+<textarea id="ta"></textarea>
+<p id="wc" class="status">0 words &middot; 0 characters</p>
+<div class="row">
+<button class="btn ghost" id="copy" type="button" disabled>Copy text</button>
+<button class="btn ghost" id="dtxt" type="button" disabled>Download .txt</button>
+<button class="btn ghost" id="dsrt" type="button" disabled>Download .srt</button>
+<button class="btn ghost" id="dvtt" type="button" disabled>Download .vtt</button>
+</div></section>
+<section aria-labelledby="how"><h2 id="how">How to use</h2>
+<ol><li>Choose an audio file. The speech model downloads the first time only, then it is cached.</li><li>Wait for the progress bar to finish. Longer files take longer.</li><li>Review and correct the transcript. Subtitle files use the original timing from the recognition step.</li><li>Copy the text or download .txt, .srt or .vtt.</li></ol></section>
+<section aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2>
+<h3>Is my audio uploaded anywhere?</h3><p>No. The speech model runs in your browser, so audio stays on your device.</p>
+<h3>Which subtitle formats can I download?</h3><p>You can download plain text (.txt), SubRip subtitles (.srt) and WebVTT subtitles (.vtt).</p></section>
+<div class="ad-slot" aria-hidden="true"></div>
+</div></main>
+<footer class="site"><div class="wrap"><p>&copy; 2026 Luumiya Studio &middot; Publisher: Parveen Kumar &middot; Hansi, Haryana, India</p><p><a href="/privacy-policy">Privacy Policy</a> &middot; <a href="/terms">Terms of Service</a> &middot; <a href="/disclaimer">Disclaimer</a> &middot; <a href="/contact">Contact</a></p></div></footer>
+<script type="module" src="/assets/audio-to-text.js"></script>
+</body></html>

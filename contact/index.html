@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Luumiya Studio – Parveen Kumar, Hansi, India</title>
+<meta name="description" content="Contact Luumiya Studio. Email vaniparveenhindi@gmail.com or use the contact form. Based in Hansi, Haryana, India. We reply within a few working days.">
+<link rel="canonical" href="https://studio.luumiya.com/contact">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:title" content="Contact Luumiya Studio – Parveen Kumar, Hansi, India">
+<meta property="og:description" content="Contact Luumiya Studio. Email vaniparveenhindi@gmail.com or use the contact form. Based in Hansi, Haryana, India.">
+<meta property="og:url" content="https://studio.luumiya.com/contact">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Luumiya Studio">
+<meta property="og:image" content="https://studio.luumiya.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://studio.luumiya.com/contact"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="site"><div class="wrap bar"><a class="brand" href="/">Luumiya Studio</a><nav aria-label="Main"><ul><li><a href="/background-remover">Background Remover</a></li><li><a href="/audio-to-text">Audio to Text</a></li><li><a href="/voice-cleaner">Voice Cleaner</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></nav></div></header>
+<main id="main-content"><div class="wrap">
+
+$(crumb "Contact")
+<h1>Contact Us</h1>
+<p>Email: <a href="mailto:vaniparveenhindi@gmail.com">vaniparveenhindi@gmail.com</a> <button class="btn ghost" type="button" id="copy">Copy email</button> <span id="copied" role="status"></span></p>
+<p>Publisher: Parveen Kumar, Hansi, Haryana, India</p>
+<section class="card" aria-labelledby="form"><h2 id="form">Send a message</h2>
+<form id="cf" novalidate>
+<label for="name">Name</label><input id="name" name="name" autocomplete="name" required>
+<label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required>
+<label for="msg">Message</label><textarea id="msg" name="msg" required></textarea>
+<p class="status error" id="err" aria-live="polite"></p>
+<button class="btn" type="submit">Open in email</button>
+</form></section>
+<script>
+const f=document.getElementById("cf"),err=document.getElementById("err");
+f.addEventListener("submit",e=>{e.preventDefault();
+const n=f.name.value.trim(),m=f.msg.value.trim(),em=f.email.value.trim();
+if(!n)return err.textContent="Please enter your name.";
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return err.textContent="Please enter a valid email address.";
+if(m.length<10)return err.textContent="Please write at least 10 characters.";
+err.textContent="";
+location.href="mailto:vaniparveenhindi@gmail.com?subject="+encodeURIComponent("Luumiya Studio enquiry from "+n)+"&body="+encodeURIComponent(m+"\n\nFrom: "+n+" <"+em+">");});
+document.getElementById("copy").addEventListener("click",async()=>{await navigator.clipboard.writeText("vaniparveenhindi@gmail.com");document.getElementById("copied").textContent="Copied!";});
+</script>
+</div></main>
+<footer class="site"><div class="wrap"><p>&copy; 2026 Luumiya Studio &middot; Publisher: Parveen Kumar &middot; Hansi, Haryana, India</p><p><a href="/privacy-policy">Privacy Policy</a> &middot; <a href="/terms">Terms of Service</a> &middot; <a href="/disclaimer">Disclaimer</a> &middot; <a href="/contact">Contact</a></p></div></footer>
+</body>
+</html>

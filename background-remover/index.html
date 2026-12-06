@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI Background Remover – Runs Privately in Your Browser</title>
+<meta name="description" content="Remove image backgrounds free with AI that runs on your device. Upload PNG, JPG or WEBP, pick a studio colour, and download. No uploads to any server.">
+<link rel="canonical" href="https://studio.luumiya.com/background-remover">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:title" content="Free AI Background Remover – Runs in Your Browser">
+<meta property="og:description" content="Remove image backgrounds free with AI that runs on your device. Upload PNG, JPG or WEBP, pick a studio colour, and download. No uploads to any server.">
+<meta property="og:url" content="https://studio.luumiya.com/background-remover">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Luumiya Studio">
+<meta property="og:image" content="https://studio.luumiya.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"Background Remover","item":"https://studio.luumiya.com/background-remover"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luumiya AI Background Remover","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my photos uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The AI model runs in your browser, and your image is processed on your device."}},{"@type":"Question","name":"Which formats are supported?","acceptedAnswer":{"@type":"Answer","text":"PNG, JPG and WEBP files up to 25 MB."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="site"><div class="wrap bar"><a class="brand" href="/">Luumiya Studio</a><nav aria-label="Main"><ul><li><a href="/background-remover">Background Remover</a></li><li><a href="/audio-to-text">Audio to Text</a></li><li><a href="/voice-cleaner">Voice Cleaner</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></nav></div></header>
+<main id="main-content"><div class="wrap">
+
+$(crumb "Background Remover")
+<h1>AI Background Remover &amp; Photo Studio</h1>
+<p class="lead">Upload a photo, remove its background, then preview it on a colour of your choice.</p>
+<section class="card" aria-labelledby="tool">
+<h2 id="tool">Your image</h2>
+<div id="dz" class="dropzone">
+<p><label for="file">Choose a PNG, JPG or WEBP image (max 25 MB)</label></p>
+<input id="file" type="file" accept="image/png,image/jpeg,image/webp">
+<p>or drag and drop it here</p>
+</div>
+<div class="status" id="status" aria-live="polite"></div>
+<progress id="prog" max="100" value="0" aria-label="Processing progress"></progress>
+<div class="row">
+<div><label for="bg">Background</label>
+<select id="bg"><option value="transparent">Transparent</option><option value="#ffffff">White</option><option value="#1e293b">Slate</option><option value="#fde68a">Soft yellow</option><option value="#bfdbfe">Sky blue</option></select></div>
+<button class="btn" id="dl" type="button" disabled>Download PNG</button>
+</div>
+<div class="preview">
+<figure><figcaption>Original</figcaption><img id="before" alt="Original image preview" width="400" height="300"></figure>
+<figure><figcaption>Result</figcaption><div id="stage" class="stage checker"><img id="out" alt="Image with background removed" width="400" height="300"></div></figure>
+</div>
+</section>
+<section aria-labelledby="how"><h2 id="how">How to use</h2>
+<ol><li>Choose or drop an image.</li><li>Wait while the model processes it. The first run downloads the model once.</li><li>Pick a background colour, then download the PNG.</li></ol></section>
+<section aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2>
+<h3>Are my photos uploaded to a server?</h3><p>No. The AI model runs in your browser, and your image is processed on your device.</p>
+<h3>Which formats are supported?</h3><p>PNG, JPG and WEBP files up to 25 MB.</p></section>
+<div class="ad-slot" aria-hidden="true"></div>
+<script type="module" src="/assets/background-remover.js"></script>
+</div></main>
+<footer class="site"><div class="wrap"><p>&copy; 2026 Luumiya Studio &middot; Publisher: Parveen Kumar &middot; Hansi, Haryana, India</p><p><a href="/privacy-policy">Privacy Policy</a> &middot; <a href="/terms">Terms of Service</a> &middot; <a href="/disclaimer">Disclaimer</a> &middot; <a href="/contact">Contact</a></p></div></footer>
+</body>
+</html>
