@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free AI Audio to Text & SRT Subtitle Generator Online</title>
 <meta name="description" content="Free AI audio transcription in your browser. Upload MP3, WAV, M4A, OGG or WEBM and export text, SRT and VTT subtitles. Files never leave your device.">
@@ -18,14 +19,50 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<style>:root{--bg:#0b0d12;--surface:#141821;--surface-2:#1b2130;--header-bg:rgba(11,13,18,.78);--text:#e9edf5;--muted:#a9b2c3;--accent:#8aa4ff;--accent-strong:#3f5bef;--accent-text:#ffffff;--border:#262d3d;--danger:#ff9b9b;--ring:#8aa4ff;--radius:16px;--shadow:0 18px 40px -20px rgba(0,0,0,.7);--grad:linear-gradient(135deg,#8aa4ff 0%,#c4a2ff 100%);--ease:cubic-bezier(.2,.7,.2,1);} @media (prefers-color-scheme:light){:root{--bg:#f6f7fb;--surface:#ffffff;--surface-2:#eef1f8;--header-bg:rgba(246,247,251,.85);--text:#101828;--muted:#475467;--accent:#3b5bdb;--accent-strong:#3b5bdb;--accent-text:#ffffff;--border:#dfe3ee;--danger:#b42318;--ring:#3b5bdb;--shadow:0 18px 40px -22px rgba(16,24,40,.28);--grad:linear-gradient(135deg,#3b5bdb 0%,#7048e8 100%);}} *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;min-height:100vh;line-height:1.65;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);background-image:radial-gradient(900px 500px at 85% -10%,rgba(138,164,255,.14),transparent 60%),radial-gradient(700px 420px at -10% 20%,rgba(196,162,255,.10),transparent 60%);background-attachment:fixed;} a{color:var(--accent);text-underline-offset:3px;transition:color .2s var(--ease)} a:hover{color:var(--text)} .wrap{max-width:1120px;margin:0 auto;padding:0 22px} :focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:6px} .skip{position:absolute;left:-9999px} .skip:focus{left:14px;top:14px;background:var(--surface);color:var(--text);padding:10px 14px;border-radius:10px;z-index:20;box-shadow:var(--shadow)} header.site{position:sticky;top:0;z-index:10;background:var(--header-bg);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--border)} .bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 0} .brand{font-weight:800;font-size:1.15rem;letter-spacing:-.01em;text-decoration:none;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent} nav ul{list-style:none;display:flex;gap:6px;flex-wrap:wrap;margin:0;padding:0} nav a{display:inline-block;padding:7px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:.95rem;transition:background .2s var(--ease),color .2s var(--ease)} nav a:hover{background:var(--surface-2);color:var(--text)} main{padding:44px 0 24px} h1{font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.12;letter-spacing:-.025em;margin:.3rem 0 .8rem;font-weight:800} h2{font-size:1.5rem;letter-spacing:-.01em;margin:2.4rem 0 .8rem} h3{font-size:1.1rem;margin:1.4rem 0 .4rem} p,li{color:var(--text)} .lead{color:var(--muted);font-size:1.12rem;max-width:64ch} .gradient{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent} .crumbs{font-size:.9rem;color:var(--muted)} .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--border);border-radius:999px;font-size:.85rem;color:var(--muted);background:var(--surface)} .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:pulse 2.4s infinite} .hero{position:relative;isolation:isolate;padding:56px 0 40px;text-align:left} .hero::before{content:"";position:absolute;z-index:-1;top:-60px;right:-60px;width:380px;height:380px;border-radius:50%;background:var(--grad);opacity:.22;filter:blur(70px);animation:drift 14s ease-in-out infinite} .hero .lead{margin-bottom:24px} .cta-row{display:flex;gap:12px;flex-wrap:wrap} .trust{display:flex;gap:10px 18px;flex-wrap:wrap;list-style:none;padding:0;margin:26px 0 0;color:var(--muted);font-size:.95rem} .trust li::before{content:"✓";color:var(--accent);margin-right:6px;font-weight:700} .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))} .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);transition:transform .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)} .card:hover{transform:translateY(-4px);border-color:var(--accent)} .card h3{margin-top:14px} .card h3 a{color:var(--text);text-decoration:none} .card h3 a:hover{color:var(--accent)} .card p{color:var(--muted);margin:.3rem 0 .8rem} .more{font-weight:600;text-decoration:none} .more::after{content:" →";transition:margin .25s var(--ease)} .more:hover::after{margin-left:4px} .icon{width:48px;height:48px;border-radius:14px;background:var(--grad);display:grid;place-items:center;box-shadow:0 10px 24px -10px var(--accent)} .icon svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round} .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent-strong);color:var(--accent-text);border:1px solid transparent;border-radius:12px;padding:12px 20px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 10px 24px -14px var(--accent-strong);transition:transform .15s var(--ease),filter .2s,box-shadow .25s var(--ease)} .btn:hover{filter:brightness(1.08);transform:translateY(-2px);color:var(--accent-text);box-shadow:0 14px 28px -14px var(--accent-strong)} .btn:active{transform:scale(.98)} .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;filter:none;box-shadow:none} .btn.ghost{background:transparent;color:var(--accent);border-color:var(--accent);box-shadow:none} .btn.ghost:hover{background:var(--surface-2);color:var(--accent)} label{display:block;font-weight:600;margin:14px 0 6px} input,select,textarea{font:inherit;padding:11px 13px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);width:100%;max-width:440px;transition:border-color .2s,box-shadow .2s} input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(138,164,255,.22)} input[type=range]{padding:0;accent-color:var(--accent);max-width:100%} textarea{max-width:100%;min-height:150px} progress{width:100%;height:10px;margin:14px 0;accent-color:var(--accent);border-radius:999px} .dropzone{border:2px dashed var(--border);border-radius:var(--radius);padding:34px 20px;text-align:center;background:var(--surface-2);transition:border-color .25s,background .25s,transform .25s var(--ease)} .dropzone:hover,.dropzone.over{border-color:var(--accent);transform:scale(1.01)} .dropzone label{margin-top:0} .status{min-height:1.5em;margin:10px 0;color:var(--muted)} .error{color:var(--danger)} .preview{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px} .preview figure{margin:0;background:var(--surface-2);border-radius:12px;padding:12px} .preview figcaption{font-weight:600;margin-bottom:8px;color:var(--muted)} .preview img{border-radius:10px;display:block;max-width:100%;height:auto} .stage{border-radius:10px;padding:8px;min-height:120px} .checker{background-color:#e5e7eb;background-image:linear-gradient(45deg,#c7cbd3 25%,transparent 25%),linear-gradient(-45deg,#c7cbd3 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#c7cbd3 75%),linear-gradient(-45deg,transparent 75%,#c7cbd3 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0} .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:14px} audio{width:100%;max-width:100%} section.card{margin-top:8px} .ad-slot{min-height:100px;margin:56px 0} [hidden]{display:none!important} footer.site{border-top:1px solid var(--border);padding:30px 0;color:var(--muted);font-size:.92rem;margin-top:56px} footer.site a{color:var(--muted)} footer.site a:hover{color:var(--text)} @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}} @keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-30px,20px) scale(1.06)}} @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(138,164,255,.6)}70%{box-shadow:0 0 0 10px rgba(138,164,255,0)}100%{box-shadow:0 0 0 0 rgba(138,164,255,0)}} .hero>*{animation:fadeUp .8s var(--ease) both} .hero>*:nth-child(2){animation-delay:.08s} .hero>*:nth-child(3){animation-delay:.16s} .hero>*:nth-child(4){animation-delay:.24s} .hero>*:nth-child(5){animation-delay:.32s} .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)} .js .reveal.in{opacity:1;transform:none} @media (max-width:640px){.preview{grid-template-columns:1fr}.hero{padding-top:36px}h1{font-size:1.9rem}} @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important} .js .reveal{opacity:1;transform:none}}</style>
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"Audio to Text","item":"https://studio.luumiya.com/audio-to-text"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luumiya AI Audio to Text","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my audio uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Decoding and transcription run in your browser, so your audio stays on your device."}}, {"@type": "Question", "name": "Which formats and languages are supported?", "acceptedAnswer": {"@type": "Answer", "text": "You can upload MP3, WAV, M4A, OGG and WEBM files up to 50 MB. The current engine is built for English."}}, {"@type": "Question", "name": "Why is the transcript not perfect?", "acceptedAnswer": {"@type": "Answer", "text": "Compact models trade some accuracy for speed. Background noise, strong accents and overlapping speakers reduce accuracy, so review and correct the text."}}, {"@type": "Question", "name": "Can I download subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can download plain text (.txt), SubRip subtitles (.srt) and WebVTT subtitles (.vtt)."}}]}</script>
+<link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body>
 <a class="skip" href="#main-content">Skip to main content</a>
-<header class="site"><div class="wrap bar"><a class="brand" href="/">Luumiya Studio</a><nav aria-label="Main"><ul><li><a href="/background-remover">Background Remover</a></li><li><a href="/audio-to-text">Audio to Text</a></li><li><a href="/voice-cleaner">Voice Cleaner</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></nav></div></header>
+<div class="topbar" role="region" aria-label="Studio status and quick links">
+  <div class="wrap topbar-inner">
+    <div class="topbar-pills">
+      <span class="topbar-pill"><span class="dot" aria-hidden="true"></span>100% Browser-Local Processing</span>
+      <span class="topbar-pill">No File Uploads &middot; Free Forever</span>
+    </div>
+    <div class="topbar-links">
+      <a href="/privacy-policy">Privacy First</a>
+      <a href="/contact">Support &amp; Enquiries</a>
+    </div>
+  </div>
+</div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Luumiya Studio Home">
+      <span class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.2L20 10.6l-5.6 2.4L12 18.2l-2.4-5.2L4 10.6l5.6-2.4L12 3z"/><path d="M19 16l1 2.2L22 19l-2 .8L19 22l-1-2.2L16 19l2-.8L19 16z"/></svg>
+      </span>
+      <span class="brand-text">Luumiya Studio</span>
+      <span class="brand-tag">AI Suite</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="primary-nav" aria-label="Main navigation">
+        <ul><li><a href="/">Home</a></li><li><a href="/background-remover">Background Remover</a></li><li><a href="/audio-to-text" aria-current="page">Audio to Text</a></li><li><a href="/voice-cleaner">Voice Cleaner</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul>
+      </nav>
+      <a class="btn header-cta" href="/background-remover">Launch Studio</a>
+      <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileDrawer" class="mobile-drawer" hidden>
+    <ul><li><a href="/">Home<span>&rsaquo;</span></a></li><li><a href="/background-remover">Background Remover<span>&rsaquo;</span></a></li><li><a href="/audio-to-text" aria-current="page">Audio to Text<span>&rsaquo;</span></a></li><li><a href="/voice-cleaner">Voice Cleaner<span>&rsaquo;</span></a></li><li><a href="/about">About<span>&rsaquo;</span></a></li><li><a href="/contact">Contact<span>&rsaquo;</span></a></li></ul>
+    <a class="btn drawer-cta" href="/background-remover">Launch AI Tools</a>
+  </div>
+</header>
 <main id="main-content"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &gt; Audio to Text</nav>
 <h1>AI Audio-to-Text &amp; SRT Subtitle Generator</h1>
@@ -78,85 +115,56 @@
 <section class="reveal" aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2><h3>Is my audio uploaded anywhere?</h3><p>No. Decoding and transcription run in your browser, so your audio stays on your device.</p><h3>Which formats and languages are supported?</h3><p>You can upload MP3, WAV, M4A, OGG and WEBM files up to 50 MB. The current engine is built for English.</p><h3>Why is the transcript not perfect?</h3><p>Compact models trade some accuracy for speed. Background noise, strong accents and overlapping speakers reduce accuracy, so review and correct the text.</p><h3>Can I download subtitles?</h3><p>Yes. You can download plain text (.txt), SubRip subtitles (.srt) and WebVTT subtitles (.vtt).</p></section>
 <div class="ad-slot" aria-hidden="true"></div>
 </div></main>
-<footer class="site"><div class="wrap"><p>&copy; 2026 Luumiya Studio &middot; Publisher: Parveen Kumar &middot; Hansi, Haryana, India</p><p><a href="/privacy-policy">Privacy Policy</a> &middot; <a href="/terms">Terms of Service</a> &middot; <a href="/disclaimer">Disclaimer</a> &middot; <a href="/contact">Contact</a></p></div></footer>
-<script type="module">import { pipeline } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/+esm';
-const $ = (id) => document.getElementById(id);
-let asr = null, segments = [];
-const say = (m, err = false) => { $('status').textContent = m; $('status').classList.toggle('error', err); };
-
-$('file').addEventListener('change', (e) => load(e.target.files[0]));
-$('ta').addEventListener('input', count);
-$('copy').addEventListener('click', async () => { await navigator.clipboard.writeText($('ta').value); say('Transcript copied.'); });
-$('dtxt').addEventListener('click', () => save('transcript.txt', $('ta').value, 'text/plain'));
-$('dsrt').addEventListener('click', () => save('subtitles.srt', toSRT(), 'application/x-subrip'));
-$('dvtt').addEventListener('click', () => save('subtitles.vtt', toVTT(), 'text/vtt'));
-
-function count() {
-  const t = $('ta').value.trim();
-  $('wc').textContent = `${t ? t.split(/\s+/).length : 0} words \u00b7 ${$('ta').value.length} characters`;
-}
-
-async function load(file) {
-  if (!file) return;
-  if (!/\.(mp3|wav|m4a|ogg|webm)$/i.test(file.name)) return say('Please choose an MP3, WAV, M4A, OGG or WEBM file.', true);
-  if (file.size > 50 * 1024 * 1024) return say('This file is larger than 50 MB. Please choose a shorter recording.', true);
-  $('player').src = URL.createObjectURL(file);
-  ['copy', 'dtxt', 'dsrt', 'dvtt'].forEach((id) => ($(id).disabled = true));
-  try {
-    say('Loading the speech model. The first run downloads it once.');
-    asr ??= await pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny.en', {
-      progress_callback: (p) => { if (p.status === 'progress') { $('prog').value = Math.round(p.progress); } },
-    });
-    say('Decoding audio on your device…');
-    const ctx = new AudioContext({ sampleRate: 16000 });
-    const buf = await ctx.decodeAudioData(await file.arrayBuffer());
-    const pcm = buf.getChannelData(0);
-    const duration = buf.duration;
-    await ctx.close();
-    say('Transcribing on your device. This may take a while for long files.');
-    const r = await asr(pcm, { return_timestamps: true, chunk_length_s: 30, stride_length_s: 5 });
-    segments = (r.chunks || [])
-      .map((c) => ({ start: c.timestamp[0] ?? 0, end: c.timestamp[1] ?? (c.timestamp[0] ?? 0) + 2, text: c.text.trim() }))
-      .filter((s) => s.text);
-    if (!segments.length && r.text.trim()) segments = [{ start: 0, end: duration, text: r.text.trim() }];
-    $('ta').value = segments.map((s) => s.text).join(' ');
-    count();
-    ['copy', 'dtxt', 'dsrt', 'dvtt'].forEach((id) => ($(id).disabled = false));
-    $('prog').value = 100;
-    say('Done. Your audio never left this device.');
-  } catch (err) {
-    console.error(err);
-    say('Could not transcribe this file. Check your connection and try again, or use a shorter file.', true);
-  }
-}
-
-const pad = (n, l = 2) => String(n).padStart(l, '0');
-function ts(sec, sep) {
-  const ms = Math.round(sec * 1000);
-  return `${pad(Math.floor(ms / 3600000))}:${pad(Math.floor((ms % 3600000) / 60000))}:${pad(Math.floor((ms % 60000) / 1000))}${sep}${pad(ms % 1000, 3)}`;
-}
-function toSRT() {
-  return segments.map((s, i) => `${i + 1}\n${ts(s.start, ',')} --> ${ts(s.end, ',')}\n${s.text}\n`).join('\n');
-}
-function toVTT() {
-  return 'WEBVTT\n\n' + segments.map((s) => `${ts(s.start, '.')} --> ${ts(s.end, '.')}\n${s.text}\n`).join('\n');
-}
-function save(name, text, type) {
-  const url = URL.createObjectURL(new Blob([text], { type }));
-  const a = document.createElement('a');
-  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-</script>
-<script>document.documentElement.classList.add('js');
-const items = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  items.forEach((el) => io.observe(el));
-} else {
-  items.forEach((el) => el.classList.add('in'));
-}
-</script>
-</body></html>
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="/">
+          <span class="brand-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.2L20 10.6l-5.6 2.4L12 18.2l-2.4-5.2L4 10.6l5.6-2.4L12 3z"/></svg>
+          </span>
+          <span class="brand-text">Luumiya Studio</span>
+        </a>
+        <p class="footer-brand-desc">Privacy-first browser AI tools for background removal, audio transcription, and voice enhancement. Built to run locally on your device.</p>
+        <p class="footer-meta">Publisher: Parveen Kumar &middot; Hansi, Haryana, India</p>
+      </div>
+      <div class="footer-col">
+        <h4>AI Tools</h4>
+        <ul>
+          <li><a href="/background-remover">AI Background Remover</a></li>
+          <li><a href="/audio-to-text">Audio to Text &amp; SRT</a></li>
+          <li><a href="/voice-cleaner">AI Voice Cleaner</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About Luumiya Studio</a></li>
+          <li><a href="/contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal &amp; Privacy</h4>
+        <ul>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+          <li><a href="/disclaimer">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Luumiya Studio. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="/privacy-policy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/disclaimer">Disclaimer</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="/assets/audio-to-text.js"></script>
+<script src="/assets/motion.js"></script>
+</body>
+</html>
