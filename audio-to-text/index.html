@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/assets/styles.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"Audio to Text","item":"https://studio.luumiya.com/audio-to-text"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luumiya AI Audio to Text","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my audio uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The speech model runs in your browser, so audio stays on your device."}},{"@type":"Question","name":"Which subtitle formats can I download?","acceptedAnswer":{"@type":"Answer","text":"You can download plain text (.txt), SubRip subtitles (.srt) and WebVTT subtitles (.vtt)."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my audio uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Decoding and transcription run in your browser, so your audio stays on your device."}}, {"@type": "Question", "name": "Which formats and languages are supported?", "acceptedAnswer": {"@type": "Answer", "text": "You can upload MP3, WAV, M4A, OGG and WEBM files up to 50 MB. The current engine is built for English."}}, {"@type": "Question", "name": "Why is the transcript not perfect?", "acceptedAnswer": {"@type": "Answer", "text": "Compact models trade some accuracy for speed. Background noise, strong accents and overlapping speakers reduce accuracy, so review and correct the text."}}, {"@type": "Question", "name": "Can I download subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can download plain text (.txt), SubRip subtitles (.srt) and WebVTT subtitles (.vtt)."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main-content">Skip to main content</a>
@@ -45,11 +45,37 @@
 <button class="btn ghost" id="dsrt" type="button" disabled>Download .srt</button>
 <button class="btn ghost" id="dvtt" type="button" disabled>Download .vtt</button>
 </div></section>
-<section aria-labelledby="how"><h2 id="how">How to use</h2>
-<ol><li>Choose an audio file. The speech model downloads the first time only, then it is cached.</li><li>Wait for the progress bar to finish. Longer files take longer.</li><li>Review and correct the transcript. Subtitle files use the original timing from the recognition step.</li><li>Copy the text or download .txt, .srt or .vtt.</li></ol></section>
-<section aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2>
-<h3>Is my audio uploaded anywhere?</h3><p>No. The speech model runs in your browser, so audio stays on your device.</p>
-<h3>Which subtitle formats can I download?</h3><p>You can download plain text (.txt), SubRip subtitles (.srt) and WebVTT subtitles (.vtt).</p></section>
+<section aria-labelledby="how"><h2 id="how">How to use the audio to text tool</h2>
+<ol>
+<li>Choose an MP3, WAV, M4A, OGG or WEBM file up to 50 MB. Short, clear recordings give the most accurate transcripts.</li>
+<li>Wait while the speech model loads. The first run downloads it once, and your browser caches it for later use.</li>
+<li>Listen with the player while you read. Correct names, numbers and technical terms in the editable transcript.</li>
+<li>Use the word and character counter to check length against any limit you have.</li>
+<li>Copy the text, or download a .txt file for notes, an .srt file for video editors, or a .vtt file for web players.</li>
+</ol></section>
+<section aria-labelledby="features"><h2 id="features">Key features and supported formats</h2>
+<p>The tool accepts MP3, WAV, M4A, OGG and WEBM audio. The speech engine is a compact English model, which trades a little accuracy for speed on ordinary laptops and phones. For best results, use English audio with a single clear speaker.</p>
+<p>Subtitle files keep the time codes from the recognition step, so each caption appears close to when the speaker starts talking. SRT is the most common format for video editors. VTT works with HTML video players and many publishing platforms. Plain text is useful for notes, outlines and drafts.</p></section>
+<section aria-labelledby="use-cases"><h2 id="use-cases">Practical use cases</h2>
+<h3>YouTubers and video editors</h3>
+<p>Generate a first-draft transcript and an SRT file, then refine line breaks and timing in your editor. Captions help viewers who watch with the sound off and make your videos easier to search.</p>
+<h3>Podcasters</h3>
+<p>Turn an episode into searchable show notes or a draft blog post. Edit the transcript so it matches what you actually published, especially for names and sponsor reads.</p>
+<h3>Teachers</h3>
+<p>Transcribe a recorded lesson so students can review it at their own pace. Upload only recordings you have permission to use, and tell students how the transcript will be shared.</p>
+<h3>Students</h3>
+<p>Turn interview recordings for a research project into text you can quote accurately. Always check every quotation against the original audio before you cite it.</p>
+<h3>Small businesses and freelancers</h3>
+<p>Convert a voice memo from a client call into written meeting notes, or turn a spoken brief into a checklist you can share with a team.</p></section>
+<section aria-labelledby="tips"><h2 id="tips">Tips for best results and browser performance</h2>
+<ul>
+<li>Record in a quiet room and keep the microphone close to the speaker.</li>
+<li>Split very long recordings into parts under an hour. Shorter files keep the browser responsive and make errors easier to find.</li>
+<li>Expect more mistakes with heavy accents, crosstalk, music or wind noise. Review those sections carefully.</li>
+<li>Keep the tab active during transcription, because background tabs can slow down on some devices.</li>
+<li>Treat the SRT file as a starting point and adjust caption length in your video editor.</li>
+</ul></section>
+<section aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2><h3>Is my audio uploaded anywhere?</h3><p>No. Decoding and transcription run in your browser, so your audio stays on your device.</p><h3>Which formats and languages are supported?</h3><p>You can upload MP3, WAV, M4A, OGG and WEBM files up to 50 MB. The current engine is built for English.</p><h3>Why is the transcript not perfect?</h3><p>Compact models trade some accuracy for speed. Background noise, strong accents and overlapping speakers reduce accuracy, so review and correct the text.</p><h3>Can I download subtitles?</h3><p>Yes. You can download plain text (.txt), SubRip subtitles (.srt) and WebVTT subtitles (.vtt).</p></section>
 <div class="ad-slot" aria-hidden="true"></div>
 </div></main>
 <footer class="site"><div class="wrap"><p>&copy; 2026 Luumiya Studio &middot; Publisher: Parveen Kumar &middot; Hansi, Haryana, India</p><p><a href="/privacy-policy">Privacy Policy</a> &middot; <a href="/terms">Terms of Service</a> &middot; <a href="/disclaimer">Disclaimer</a> &middot; <a href="/contact">Contact</a></p></div></footer>

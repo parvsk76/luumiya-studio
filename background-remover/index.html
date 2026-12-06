@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"Background Remover","item":"https://studio.luumiya.com/background-remover"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luumiya AI Background Remover","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my photos uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The AI model runs in your browser, and your image is processed on your device."}},{"@type":"Question","name":"Which formats are supported?","acceptedAnswer":{"@type":"Answer","text":"PNG, JPG and WEBP files up to 25 MB."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"Background Remover","item":"https://studio.luumiya.com/background-remover"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luumiya AI Background Remover","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my photos uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The model runs in your browser, and your image stays on your device during processing."}}, {"@type": "Question", "name": "Which file formats can I use?", "acceptedAnswer": {"@type": "Answer", "text": "You can upload PNG, JPG and WEBP files up to 25 MB. The result always downloads as PNG."}}, {"@type": "Question", "name": "Why does the first run take longer?", "acceptedAnswer": {"@type": "Answer", "text": "The background-removal model downloads once and your browser caches it. Later runs start faster."}}, {"@type": "Question", "name": "Will every background be removed perfectly?", "acceptedAnswer": {"@type": "Answer", "text": "No. Fine hair, glass, smoke and busy patterns can leave soft or rough edges, so review the result before you publish it."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main-content">Skip to main content</a>
@@ -51,11 +51,35 @@ $(crumb "Background Remover")
 <figure><figcaption>Result</figcaption><div id="stage" class="stage checker"><img id="out" alt="Image with background removed" width="400" height="300"></div></figure>
 </div>
 </section>
-<section aria-labelledby="how"><h2 id="how">How to use</h2>
-<ol><li>Choose or drop an image.</li><li>Wait while the model processes it. The first run downloads the model once.</li><li>Pick a background colour, then download the PNG.</li></ol></section>
-<section aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2>
-<h3>Are my photos uploaded to a server?</h3><p>No. The AI model runs in your browser, and your image is processed on your device.</p>
-<h3>Which formats are supported?</h3><p>PNG, JPG and WEBP files up to 25 MB.</p></section>
+<section aria-labelledby="how"><h2 id="how">How to use the background remover</h2>
+<ol>
+<li>Drop a photo into the box or pick one with the file picker. PNG, JPG and WEBP files up to 25 MB work well. Sharp, evenly lit photos with a clear subject separate most cleanly.</li>
+<li>Wait for the progress bar. The first run downloads the background-removal model once, and your browser keeps a cached copy. Later runs start faster.</li>
+<li>Compare the Original and Result panels. Check edges around hair, fur, glasses and transparent objects.</li>
+<li>Choose a background: Transparent (shown on a checkerboard), White, Slate, Soft yellow or Sky blue.</li>
+<li>Press Download PNG. A solid colour is added to the file, while a transparent result keeps its alpha channel.</li>
+</ol></section>
+<section aria-labelledby="features"><h2 id="features">Key features and supported formats</h2>
+<p>The tool accepts PNG, JPG and WEBP images up to 25 MB. The result always downloads as PNG, so transparency is preserved whenever you need it. Segmentation runs on your device with a browser-based AI model, which means the photo never has to leave your computer or phone.</p>
+<p>The preview shows the subject on a checkerboard pattern, so you can judge transparency at a glance. Background colour changes appear instantly in the preview and are applied to the file when you download it. Nothing is stored on our servers, and nothing needs an account.</p></section>
+<section aria-labelledby="use-cases"><h2 id="use-cases">Practical use cases</h2>
+<h3>E-commerce sellers</h3>
+<p>Product photos on a plain white or soft colour background tend to look tidy on marketplaces and small storefronts. Take a shot on a kitchen table, remove the background, then place every item on the same colour so the whole catalogue looks consistent.</p>
+<h3>YouTubers and thumbnail designers</h3>
+<p>Cut a presenter out of a webcam still and place them over a bold colour or a scene you designed yourself. Only edit images you took or have permission to use. Keep your thumbnail text large and readable on a phone screen.</p>
+<h3>Teachers and students</h3>
+<p>Prepare clean diagrams, specimen photos or portraits for slides, posters and assignments. A transparent PNG sits neatly on a presentation template without a distracting box around it.</p>
+<h3>Small businesses and freelancers</h3>
+<p>Create profile photos, staff headshots and simple flyers without booking a studio session. A consistent background across a team page makes a small business look more established.</p></section>
+<section aria-labelledby="tips"><h2 id="tips">Tips for best results and browser performance</h2>
+<ul>
+<li>Pick photos where the subject contrasts clearly with the background. A dark jacket against a pale wall works far better than a subject that blends into the scene.</li>
+<li>Crop tightly before uploading very large camera files. A 4000-pixel photo takes longer on a phone than a cropped version.</li>
+<li>Close heavy tabs while processing, especially on older laptops, and keep the page open until the progress bar finishes.</li>
+<li>Check the result at full zoom before using it for anything important, since edges are where small errors show up.</li>
+<li>Avoid relying on automatic output alone for legal, medical or identification images. Review them yourself first.</li>
+</ul></section>
+<section aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2><h3>Are my photos uploaded to a server?</h3><p>No. The model runs in your browser, and your image stays on your device during processing.</p><h3>Which file formats can I use?</h3><p>You can upload PNG, JPG and WEBP files up to 25 MB. The result always downloads as PNG.</p><h3>Why does the first run take longer?</h3><p>The background-removal model downloads once and your browser caches it. Later runs start faster.</p><h3>Will every background be removed perfectly?</h3><p>No. Fine hair, glass, smoke and busy patterns can leave soft or rough edges, so review the result before you publish it.</p></section>
 <div class="ad-slot" aria-hidden="true"></div>
 <script type="module" src="/assets/background-remover.js"></script>
 </div></main>
