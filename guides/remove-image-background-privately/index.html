@@ -5,15 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to Remove Image Backgrounds Privately Without Cloud Uploads — Luumiya Studio</title>
 <meta name="description" content="Step-by-step guide to removing photo backgrounds directly in your browser without uploading private images to external servers.">
+<meta name="keywords" content="remove image background privately, browser background remover, offline background removal, transparent PNG cutout, client side image segmentation">
+<meta name="author" content="Parveen Kumar">
 <link rel="canonical" href="https://studio.luumiya.com/guides/remove-image-background-privately">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:title" content="How to Remove Image Backgrounds Privately Without Cloud Uploads — Luumiya Studio">
 <meta property="og:description" content="Step-by-step guide to removing photo backgrounds directly in your browser without uploading private images to external servers.">
 <meta property="og:url" content="https://studio.luumiya.com/guides/remove-image-background-privately">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="Luumiya Studio">
 <meta property="og:image" content="https://studio.luumiya.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Remove Image Backgrounds Privately Without Cloud Uploads — Luumiya Studio">
+<meta name="twitter:description" content="Create transparent PNG cutouts and studio backdrops locally in your browser with zero server uploads.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
@@ -22,8 +26,93 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"About","item":"https://studio.luumiya.com/about"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Remove Image Backgrounds Privately Without Cloud Uploads","author":{"@type":"Person","name":"Parveen Kumar"},"publisher":{"@type":"Organization","name":"Luumiya Studio"},"datePublished":"2026-12-07","dateModified":"2026-12-07"}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://studio.luumiya.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://studio.luumiya.com/guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Remove Image Backgrounds Privately",
+          "item": "https://studio.luumiya.com/guides/remove-image-background-privately"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://studio.luumiya.com/guides/remove-image-background-privately#article",
+      "headline": "How to Remove Image Backgrounds Privately Without Cloud Uploads",
+      "description": "Step-by-step guide to removing photo backgrounds directly in your browser without uploading private images to external servers.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "mainEntityOfPage": "https://studio.luumiya.com/guides/remove-image-background-privately",
+      "author": {
+        "@type": "Person",
+        "name": "Parveen Kumar"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://studio.luumiya.com/#organization",
+        "name": "Luumiya Studio",
+        "url": "https://studio.luumiya.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Luumiya Studio reduce my image resolution?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your cutout is composited back onto your original image dimensions and exported as a lossless PNG so your subject retains crisp detail."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which image formats are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can load PNG, JPG/JPEG, and WEBP files up to 25 MB directly from your desktop or mobile gallery."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I combine this workflow with other studio tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. If you are producing video content, you can also generate captions using Audio to Text and polish your narration with the Voice Cleaner."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I choose a solid background colour instead of transparency?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can inspect the transparent checkerboard cutout or switch to solid studio backdrops before exporting your final image."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>/* Luumiya Studio – Ultimate Animated & SEO Studio Theme */
 :root{
   --bg:#050711;
@@ -210,84 +299,46 @@ p,li{color:var(--text)}
 }
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 0 rgba(56,189,248,.7);animation:pulseDot 2s infinite}
 
-/* Hero */
-.hero{position:relative;isolation:isolate;padding:32px 0 42px;border-bottom:1px solid var(--border);margin-bottom:14px}
-.hero-grid{display:grid;grid-template-columns:1.2fr .9fr;gap:30px;align-items:center}
-.hero .lead{margin-bottom:24px}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.trust{display:flex;gap:10px 18px;flex-wrap:wrap;list-style:none;padding:0;margin:24px 0 0;color:var(--muted);font-size:.9rem;font-weight:600}
-.trust li{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);padding:5px 12px;border-radius:999px}
-.trust li::before{content:"✦";color:#ec4899;font-weight:800}
-
-.hero-panel{
-  position:relative;background:var(--surface);backdrop-filter:blur(16px);
-  border:1px solid var(--border-strong);border-radius:22px;padding:24px;
-  box-shadow:var(--shadow),var(--glow);animation:floatCard 6s ease-in-out infinite;
-}
-.hero-panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
-.hero-panel-title{font-weight:800;font-size:1rem;margin:0;display:flex;align-items:center;gap:8px}
-.win-dots{display:inline-flex;gap:5px}
-.win-dots i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.win-dots i:nth-child(1){background:#fb7185}
-.win-dots i:nth-child(2){background:#fbbf24}
-.win-dots i:nth-child(3){background:#34d399}
-.hero-panel-tag{font-size:.74rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--grad);color:#ffffff;letter-spacing:.03em}
-.mini-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.mini-item{
-  display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:14px;
-  background:var(--surface-2);border:1px solid var(--border);text-decoration:none;color:var(--text) !important;
-  transition:all .28s var(--ease);
-}
-.mini-item:hover{transform:translateX(5px);border-color:#ec4899;box-shadow:0 10px 25px -12px rgba(236,72,153,.4)}
-.mini-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex-shrink:0}
-.mini-icon svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2.1}
-.mini-icon.c1{background:var(--grad-cyan)}
-.mini-icon.c2{background:var(--grad-pink)}
-.mini-icon.c3{background:var(--grad-emerald)}
-.mini-item strong{display:block;font-size:.95rem;line-height:1.25}
-.mini-item span{display:block;font-size:.82rem;color:var(--muted);margin-top:2px}
-
-.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin:2.8rem 0 1.2rem}
-.sec-head h2{margin:0}
-.sec-sub{color:var(--muted);font-size:.94rem;margin:0}
-
-/* Cards & Grids */
-.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.card{
-  position:relative;background:var(--surface);backdrop-filter:blur(12px);
-  border:1px solid var(--border);border-radius:var(--radius);padding:26px;
-  box-shadow:var(--shadow);transition:transform .32s var(--ease),border-color .32s var(--ease),box-shadow .32s var(--ease);
-  overflow:hidden;
-}
-.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);opacity:.78;transition:opacity .3s}
-.card:hover{transform:translateY(-5px);border-color:var(--border-strong);box-shadow:var(--shadow),var(--glow)}
-.card:hover::before{opacity:1}
-.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.card-pill{font-size:.75rem;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--surface-2);color:var(--text);border:1px solid var(--border-strong)}
-.card h3{margin-top:16px}
-.card h3 a{color:var(--text) !important;text-decoration:none}
-.card h3 a:hover{color:#38bdf8 !important}
-html[data-theme="light"] .card h3 a:hover{color:#4f46e5 !important}
-.card p{color:var(--muted);margin:.4rem 0 1.1rem}
-
-.more{font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;color:#38bdf8 !important}
-html[data-theme="light"] .more{color:#4f46e5 !important}
-.more::after{content:"→";transition:transform .25s var(--ease)}
-.more:hover::after{transform:translateX(5px)}
-
-.icon{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;box-shadow:0 12px 24px -10px rgba(99,102,241,.65)}
-.icon.ic-cyan{background:var(--grad-cyan)}
-.icon.ic-pink{background:var(--grad-pink)}
-.icon.ic-emerald{background:var(--grad-emerald)}
-.icon.ic-violet{background:var(--grad-violet)}
-.icon svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-
 .info-box{
   background:linear-gradient(135deg,rgba(56,189,248,.10),rgba(236,72,153,.10));
   border:1px solid var(--border-strong);border-left:4px solid #ec4899;
-  border-radius:var(--radius);padding:22px 26px;box-shadow:var(--shadow);margin:18px 0;
+  border-radius:var(--radius);padding:20px 24px;margin:18px 0;
 }
 .info-box p:last-child{margin-bottom:0}
+
+/* Table Styling */
+.table-wrap{
+  overflow-x:auto;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  margin:18px 0;
+}
+table.guide-table{
+  width:100%;
+  border-collapse:collapse;
+  text-align:left;
+  font-size:.92rem;
+}
+table.guide-table th, table.guide-table td{
+  padding:12px 15px;
+  border-bottom:1px solid var(--border);
+}
+table.guide-table th{
+  background:var(--surface-3);
+  font-weight:800;
+  color:var(--text);
+}
+table.guide-table tr:last-child td{
+  border-bottom:none;
+}
+table.guide-table td:first-child{
+  font-weight:700;
+  color:var(--text);
+}
+table.guide-table td{
+  color:var(--muted);
+}
 
 /* Article / Guide Editorial Layout */
 .article-shell{
@@ -314,7 +365,7 @@ html[data-theme="light"] .more{color:#4f46e5 !important}
 /* Interactive Accordion FAQ */
 .faq-list{display:grid;gap:12px;margin-top:14px}
 details.faq-item{
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);
+  background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);
   padding:16px 20px;transition:border-color .25s var(--ease),box-shadow .25s var(--ease);
 }
 details.faq-item[open]{border-color:#ec4899;box-shadow:0 12px 30px -18px rgba(236,72,153,.45)}
@@ -329,7 +380,7 @@ details.faq-item summary::after{
 details.faq-item[open] summary::after{content:"−";color:#ec4899}
 details.faq-item p{margin:12px 0 2px;color:var(--muted);font-size:.96rem}
 
-/* Buttons — High-Contrast Guaranteed in Both Dark & Light Mode */
+/* Buttons */
 .btn,a.btn,button.btn,html[data-theme="light"] .btn,html[data-theme="light"] a.btn,html[data-theme="light"] button.btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   background:var(--grad-btn);background-size:200% auto;
@@ -354,38 +405,6 @@ details.faq-item p{margin:12px 0 2px;color:var(--muted);font-size:.96rem}
   background:var(--surface-2) !important;border-color:#4f46e5;color:var(--text) !important;-webkit-text-fill-color:var(--text);
 }
 
-/* Tool Controls & Forms */
-label{display:block;font-weight:700;margin:14px 0 6px;font-size:.95rem}
-input,select,textarea{
-  font:inherit;padding:11px 14px;border-radius:11px;border:1px solid var(--border-strong);
-  background:var(--surface-2);color:var(--text);width:100%;max-width:460px;transition:border-color .2s,box-shadow .2s;
-}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.22)}
-input[type=range]{padding:0;accent-color:#ec4899;max-width:100%}
-textarea{max-width:100%;min-height:165px}
-progress{width:100%;height:10px;margin:14px 0;accent-color:#ec4899;border-radius:999px}
-.dropzone{
-  border:2px dashed var(--border-strong);border-radius:var(--radius);padding:36px 22px;text-align:center;
-  background:linear-gradient(135deg,rgba(56,189,248,.06),rgba(236,72,153,.06));transition:all .25s var(--ease);
-}
-.dropzone:hover,.dropzone.over{border-color:#ec4899;background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(236,72,153,.14));transform:scale(1.01)}
-.dropzone label{margin-top:0}
-.status{min-height:1.5em;margin:10px 0;color:var(--muted);font-size:.94rem}
-.error{color:var(--danger);font-weight:700}
-.preview{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
-.preview figure{margin:0;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:14px}
-.preview figcaption{font-weight:700;margin-bottom:10px;color:var(--muted);font-size:.9rem}
-.preview img{border-radius:10px;display:block;max-width:100%;height:auto}
-.stage{border-radius:10px;padding:10px;min-height:120px}
-.checker{
-  background-color:#e5e7eb;
-  background-image:linear-gradient(45deg,#c7cbd3 25%,transparent 25%),linear-gradient(-45deg,#c7cbd3 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#c7cbd3 75%),linear-gradient(-45deg,transparent 75%,#c7cbd3 75%);
-  background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;
-}
-.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:16px}
-audio{width:100%;max-width:100%}
-section.card{margin-top:12px}
-.ad-slot{min-height:96px;margin:48px 0;display:flex;align-items:center;justify-content:center}
 [hidden]{display:none!important}
 
 /* Multi-Column Footer */
@@ -406,20 +425,12 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 /* Animations */
 @keyframes gradShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @keyframes orbFloat{0%{transform:translate(0,0) scale(1)}100%{transform:translate(40px,30px) scale(1.12)}}
-@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-
-.hero-copy>*{animation:fadeUp .75s var(--ease) both}
-.hero-copy>*:nth-child(2){animation-delay:.08s}
-.hero-copy>*:nth-child(3){animation-delay:.16s}
-.hero-copy>*:nth-child(4){animation-delay:.24s}
-.hero-copy>*:nth-child(5){animation-delay:.32s}
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
 .js .reveal.in{opacity:1;transform:none}
 
 @media (max-width:960px){
-  .hero-grid,.article-shell{grid-template-columns:1fr}
+  .article-shell{grid-template-columns:1fr}
   .article-sidebar{position:static}
   .footer-top{grid-template-columns:1fr 1fr}
 }
@@ -429,8 +440,6 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
   .brand-tag{display:none}
 }
 @media (max-width:640px){
-  .preview{grid-template-columns:1fr}
-  .hero{padding-top:24px}
   h1{font-size:1.95rem}
   .article-body{padding:22px}
   .footer-top{grid-template-columns:1fr;gap:22px;padding:32px 0 24px}
@@ -491,18 +500,18 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 <div class="article-meta">
   <span>By <strong>Parveen Kumar</strong></span>
   <span>Updated: December 7, 2026</span>
-  <span>Reading time: ~5 minutes</span>
+  <span>Reading time: ~7 minutes</span>
 </div>
 
 <div class="article-shell">
   <article class="article-body">
     <p class="lead">Whether you are preparing product listings for an online marketplace, designing a YouTube thumbnail, or updating a professional profile picture, removing a cluttered background is one of the most common photo editing tasks. Yet many free online background removers require you to upload your original images to remote servers before returning a result.</p>
 
-    <h2>Why privacy matters when editing personal and product photos</h2>
+    <h2>Why Privacy Matters When Editing Personal and Product Photos</h2>
     <p>Uploading raw photographs to third-party servers introduces real privacy and workflow concerns. Personal portraits, family photographs, ID-style headshots, and unreleased product prototypes often contain sensitive visual details or embedded EXIF metadata such as camera model, timestamp, and GPS coordinates. When a tool runs in the cloud, you have little visibility into how long those files remain cached on external storage or whether automated pipelines inspect them.</p>
-    <p>Browser-local AI solves this problem at the architectural level. Instead of sending your image across the internet, the <a href="/background-remover">Luumiya Studio AI Background Remover</a> downloads a compact neural segmentation model into your browser cache and runs the inference directly on your own computer or smartphone. Your image stays inside your device memory from start to finish.</p>
+    <p>Browser-local AI solves this problem at the architectural level. Instead of sending your image across the internet, the <a href="/background-remover">Luumiya Studio AI Background Remover</a> downloads a compact neural segmentation model into your browser cache and runs the inference directly on your own computer or smartphone. Your image stays inside your device memory from start to finish, aligned with our <a href="/privacy-policy">Privacy Policy</a>.</p>
 
-    <h2>How client-side AI background segmentation works</h2>
+    <h2>How Client-Side AI Background Segmentation Works</h2>
     <p>Modern background removal relies on semantic image segmentation—a computer vision technique that evaluates every pixel in an image and predicts whether it belongs to the foreground subject or the surrounding environment. When you select a PNG, JPG, or WEBP file in Luumiya Studio, three steps happen locally:</p>
     <ol>
       <li><strong>Model initialization and caching:</strong> On your first run, your browser fetches the segmentation weights and stores them in local cache storage. On subsequent sessions, initialization completes in moments without re-downloading the model.</li>
@@ -510,7 +519,32 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
       <li><strong>Alpha compositing and studio preview:</strong> Your browser applies that transparency mask to the full-resolution image, letting you inspect the cutout against a classic transparent checkerboard or preview solid studio colours before saving.</li>
     </ol>
 
-    <h2>Step-by-step workflow for clean transparent cutouts</h2>
+    <h2>Choosing Between Transparent PNG and Solid Backdrops</h2>
+    <div class="table-wrap">
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th>Output Choice</th>
+            <th>Best For</th>
+            <th>Key Advantage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Transparent PNG cutout</td>
+            <td>Collages, banners, overlays, multi-channel graphics</td>
+            <td>Keeps alpha transparency so you can place subjects over any layer later.</td>
+          </tr>
+          <tr>
+            <td>Solid studio backdrop</td>
+            <td>Product catalogues, avatars, clean profile cards</td>
+            <td>Provides a uniform, distraction-free look right out of the tool.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Step-by-Step Workflow for Clean Transparent Cutouts</h2>
     <p>Follow this practical workflow to get reliable results in less than a minute:</p>
     <ol>
       <li>Open the <a href="/background-remover">AI Background Remover tool</a> in a modern browser such as Chrome, Edge, Brave, Firefox, or Safari.</li>
@@ -520,7 +554,11 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
       <li>Switch between transparent background and solid colour backdrops if you need a ready-to-use profile or catalogue image, then click download to save a lossless PNG file.</li>
     </ol>
 
-    <h2>Five tips to improve edge accuracy before you shoot</h2>
+    <div class="info-box">
+      <p><strong>Performance Note:</strong> Very large high-resolution images require more browser memory during segmentation and compositing. If a tab feels sluggish on an older device, closing extra heavy tabs helps keep processing responsive.</p>
+    </div>
+
+    <h2>Five Tips to Improve Edge Accuracy Before You Shoot</h2>
     <p>Even the smartest segmentation models perform dramatically better when the source photograph has clean visual separation. Keep these habits in mind when capturing photos:</p>
     <ul>
       <li><strong>Create tonal contrast:</strong> Avoid wearing dark clothes in front of a dark wall or placing a white product on a pure white table without shadow separation.</li>
@@ -530,7 +568,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
       <li><strong>Start with high-resolution originals:</strong> Compressed social media screenshots contain JPEG artifacts that reduce edge smoothness compared to original camera files.</li>
     </ul>
 
-    <h2>Frequently asked questions about background removal</h2>
+    <h2>Frequently Asked Questions About Background Removal</h2>
     <div class="faq-list">
       <details class="faq-item" open>
         <summary>Does Luumiya Studio reduce my image resolution?</summary>
@@ -543,6 +581,10 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
       <details class="faq-item">
         <summary>Can I combine this workflow with other studio tools?</summary>
         <p>Yes. If you are producing video content, you can also generate captions using <a href="/audio-to-text">Audio to Text</a> and polish your narration with the <a href="/voice-cleaner">Voice Cleaner</a>.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I choose a solid background colour instead of transparency?</summary>
+        <p>Yes. You can inspect the transparent checkerboard cutout or switch to solid studio backdrops before exporting your final image.</p>
       </details>
     </div>
   </article>
