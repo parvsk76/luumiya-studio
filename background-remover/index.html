@@ -26,7 +26,7 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"Background Remover","item":"https://studio.luumiya.com/background-remover"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luumiya AI Background Remover","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my photos uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The model runs in your browser, and your image stays on your device during processing."}}, {"@type": "Question", "name": "Which file formats can I use?", "acceptedAnswer": {"@type": "Answer", "text": "You can upload PNG, JPG and WEBP files up to 25 MB. The result always downloads as PNG."}}, {"@type": "Question", "name": "Why does the first run take longer?", "acceptedAnswer": {"@type": "Answer", "text": "The background-removal model downloads once and your browser caches it. Later runs start faster."}}, {"@type": "Question", "name": "Will every background be removed perfectly?", "acceptedAnswer": {"@type": "Answer", "text": "No. Fine hair, glass, smoke and busy patterns can leave soft or rough edges, so review the result before you publish it."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my photos uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The model runs in your browser, and your image stays on your device during processing."}}, {"@type": "Question", "name": "Which file formats can I use?", "acceptedAnswer": {"@type":"Answer", "text": "You can upload PNG, JPG and WEBP files up to 25 MB. The result always downloads as PNG."}}, {"@type": "Question", "name": "Why does the first run take longer?", "acceptedAnswer": {"@type": "Answer", "text": "The background-removal model downloads once and your browser caches it. Later runs start faster."}}, {"@type": "Question", "name": "Will every background be removed perfectly?", "acceptedAnswer": {"@type": "Answer", "text": "No. Fine hair, glass, smoke and busy patterns can leave soft or rough edges, so review the result before you publish it."}}]}</script>
 <style>/* Luumiya Studio – Ultimate Animated & SEO Studio Theme */
 :root{
   --bg:#050711;
@@ -309,12 +309,36 @@ progress{width:100%;height:10px;margin:14px 0;accent-color:#ec4899;border-radius
 .preview figure{margin:0;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:14px}
 .preview figcaption{font-weight:700;margin-bottom:10px;color:var(--muted);font-size:.9rem}
 .preview img{border-radius:10px;display:block;max-width:100%;height:auto}
-.stage{border-radius:10px;padding:10px;min-height:120px}
+.stage{position:relative;border-radius:10px;padding:10px;min-height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .checker{
   background-color:#e5e7eb;
   background-image:linear-gradient(45deg,#c7cbd3 25%,transparent 25%),linear-gradient(-45deg,#c7cbd3 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#c7cbd3 75%),linear-gradient(-45deg,transparent 75%,#c7cbd3 75%);
   background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;
 }
+
+/* Colorful Processing Symbol Inside Result Box */
+.result-loader{
+  position:absolute;inset:0;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  padding:18px;text-align:center;
+  background:radial-gradient(circle at center,rgba(15,23,42,.82),rgba(15,23,42,.92));
+  backdrop-filter:blur(6px);border-radius:10px;
+}
+html[data-theme="light"] .result-loader{
+  background:radial-gradient(circle at center,rgba(255,255,255,.88),rgba(238,242,255,.95));
+}
+.rainbow-ring{
+  width:56px;height:56px;border-radius:50%;
+  background:conic-gradient(#38bdf8,#818cf8,#ec4899,#f59e0b,#10b981,#38bdf8);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
+  animation:spinRing .85s linear infinite;
+  box-shadow:0 0 24px rgba(236,72,153,.45);
+}
+.loader-label{font-weight:800;font-size:.94rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.loader-sub{font-size:.82rem;color:var(--muted)}
+@keyframes spinRing{to{transform:rotate(360deg)}}
+
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:16px}
 section.card{margin-top:12px}
 .ad-slot{min-height:96px;margin:48px 0;display:flex;align-items:center;justify-content:center}
@@ -428,12 +452,22 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 <div class="row">
 <div><label for="bg">Background</label>
 <select id="bg"><option value="transparent">Transparent</option><option value="#ffffff">White</option><option value="#1e293b">Slate</option><option value="#fde68a">Soft yellow</option><option value="#bfdbfe">Sky blue</option></select></div>
-<label class="speed-opt"><input id="fastMode" type="checkbox" checked> Fast mode (auto-resize large photos &gt; 1400px)</label>
+<label class="speed-opt"><input id="fastMode" type="checkbox" checked> Turbo mode (auto-resize &gt; 960px for ~10–15s runs)</label>
 <button class="btn" id="dl" type="button" disabled>Download PNG</button>
 </div>
 <div class="preview">
 <figure><figcaption>Original</figcaption><img id="before" alt="Original image preview" width="400" height="300"></figure>
-<figure><figcaption>Result</figcaption><div id="stage" class="stage checker"><img id="out" alt="Image with background removed" width="400" height="300"></div></figure>
+<figure>
+  <figcaption>Result</figcaption>
+  <div id="stage" class="stage checker">
+    <div id="resultLoader" class="result-loader" hidden>
+      <div class="rainbow-ring" aria-hidden="true"></div>
+      <div id="loaderTitle" class="loader-label">Removing background…</div>
+      <div id="loaderSub" class="loader-sub">0.0s elapsed</div>
+    </div>
+    <img id="out" alt="Image with background removed" width="400" height="300">
+  </div>
+</figure>
 </div>
 </section>
 <section class="reveal" aria-labelledby="how"><h2 id="how">How to use the background remover</h2>
@@ -558,14 +592,46 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     </div>
   </div>
 </footer>
+<script>
+(() => {
+  const origWarn = console.warn.bind(console);
+  console.warn = (...args) => {
+    const first = String(args[0] ?? '');
+    if (first.includes('env.wasm.numThreads') && first.includes('crossOriginIsolated')) return;
+    origWarn(...args);
+  };
+})();
+</script>
 <script type="module">
 const $ = (id) => document.getElementById(id);
 const status = $('status'), prog = $('prog'), dz = $('dz'), out = $('out'), before = $('before'), dl = $('dl');
 const fileInfo = $('fileInfo'), fileNameEl = $('fileName'), fileMetaEl = $('fileMeta'), removeImgBtn = $('removeImg'), fastModeEl = $('fastMode');
-let beforeUrl = null, resultUrl = null, removeBgFn = null, hfSegmenter = null, baseName = 'luumiya-background-removed', busy = false, jobId = 0;
+const resultLoader = $('resultLoader'), loaderTitle = $('loaderTitle'), loaderSub = $('loaderSub');
+
+let beforeUrl = null, resultUrl = null, hfSegmenter = null, imglyRemover = null;
+let baseName = 'luumiya-background-removed', busy = false, jobId = 0, timerId = null;
 
 const say = (msg, isError = false) => { status.textContent = msg; status.classList.toggle('error', isError); };
 const fmtBytes = (bytes) => bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+
+function setResultLoading(active, title = 'Removing background…', sub = '') {
+  resultLoader.hidden = !active;
+  loaderTitle.textContent = title;
+  if (sub) loaderSub.textContent = sub;
+}
+
+function stopElapsedTimer() {
+  if (timerId) { clearInterval(timerId); timerId = null; }
+}
+
+function startElapsedTimer(startedAt, currentJob) {
+  stopElapsedTimer();
+  timerId = setInterval(() => {
+    if (currentJob !== jobId || !busy) return stopElapsedTimer();
+    const sec = ((performance.now() - startedAt) / 1000).toFixed(1);
+    loaderSub.textContent = `${sec}s elapsed (target ~10–15s)`;
+  }, 200);
+}
 
 async function inspectImage(file) {
   const url = URL.createObjectURL(file);
@@ -579,7 +645,7 @@ async function inspectImage(file) {
   }
 }
 
-async function maybeDownscaleForSpeed(file, maxDim = 1400) {
+async function maybeDownscaleForSpeed(file, maxDim = 960) {
   if (!fastModeEl?.checked) return file;
   const url = URL.createObjectURL(file);
   try {
@@ -590,11 +656,13 @@ async function maybeDownscaleForSpeed(file, maxDim = 1400) {
     if (Math.max(w, h) <= maxDim) return file;
     const scale = maxDim / Math.max(w, h);
     const canvas = document.createElement('canvas');
-    canvas.width = Math.round(w * scale);
-    canvas.height = Math.round(h * scale);
+    canvas.width = Math.max(1, Math.round(w * scale));
+    canvas.height = Math.max(1, Math.round(h * scale));
     const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    const resizedBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png', 0.92));
+    const resizedBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.9));
     return resizedBlob || file;
   } finally {
     URL.revokeObjectURL(url);
@@ -604,6 +672,8 @@ async function maybeDownscaleForSpeed(file, maxDim = 1400) {
 function clearSelection() {
   jobId += 1;
   busy = false;
+  stopElapsedTimer();
+  setResultLoading(false);
   $('file').value = '';
   $('file').disabled = false;
   if (beforeUrl) { URL.revokeObjectURL(beforeUrl); beforeUrl = null; }
@@ -619,21 +689,12 @@ function clearSelection() {
   say('');
 }
 
-async function getImglyRemover() {
-  if (removeBgFn) return removeBgFn;
-  try {
-    const mod = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm');
-    removeBgFn = mod.removeBackground || mod.default;
-  } catch {
-    const mod = await import('https://esm.sh/@imgly/background-removal@1.5.5?bundle');
-    removeBgFn = mod.removeBackground || mod.default;
+async function removeWithTransformers(file, currentJob) {
+  const { pipeline, RawImage, env } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/+esm');
+  if (env?.backends?.onnx?.wasm) {
+    env.backends.onnx.wasm.numThreads = 1;
+    env.backends.onnx.wasm.proxy = false;
   }
-  if (typeof removeBgFn !== 'function') throw new Error('removeBackground export not found');
-  return removeBgFn;
-}
-
-async function removeWithTransformersFallback(file, currentJob) {
-  const { pipeline, RawImage } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/+esm');
   hfSegmenter ??= await pipeline('background-removal', 'Xenova/modnet', {
     device: 'wasm',
     dtype: 'q8',
@@ -641,8 +702,9 @@ async function removeWithTransformersFallback(file, currentJob) {
       if (currentJob !== jobId) return;
       if (p?.status === 'progress' && typeof p.progress === 'number') {
         prog.max = 100;
-        prog.value = Math.max(prog.value, Math.min(90, Math.round(p.progress)));
+        prog.value = Math.max(prog.value, Math.min(85, Math.round(p.progress)));
       }
+      loaderTitle.textContent = 'Loading fast AI model…';
       say('Loading fast AI model…');
     },
   });
@@ -651,7 +713,9 @@ async function removeWithTransformersFallback(file, currentJob) {
   try {
     const image = await RawImage.fromURL(fileUrl);
     if (currentJob !== jobId) return null;
+    loaderTitle.textContent = 'Removing background…';
     say('Removing background on your device…');
+    prog.value = Math.max(prog.value, 88);
     const outList = await hfSegmenter(image);
     if (currentJob !== jobId) return null;
     const mask = Array.isArray(outList) ? outList[0] : outList;
@@ -678,6 +742,33 @@ async function removeWithTransformersFallback(file, currentJob) {
   }
 }
 
+async function removeWithImglyFallback(file, currentJob, startedAt) {
+  if (!imglyRemover) {
+    try {
+      const mod = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm');
+      imglyRemover = mod.removeBackground || mod.default;
+    } catch {
+      const mod = await import('https://esm.sh/@imgly/background-removal@1.5.5?bundle');
+      imglyRemover = mod.removeBackground || mod.default;
+    }
+  }
+  return imglyRemover(file, {
+    debug: false,
+    model: 'isnet_quint8',
+    output: { format: 'image/png', quality: 0.9 },
+    onnxruntime: { numThreads: 1, simd: true },
+    progress: (_key, current, total) => {
+      if (currentJob !== jobId) return;
+      if (total > 0) {
+        prog.max = total;
+        prog.value = Math.max(prog.value, current);
+      }
+      const elapsed = ((performance.now() - startedAt) / 1000).toFixed(1);
+      say(`Processing on your device… (${elapsed}s)`);
+    },
+  });
+}
+
 $('file').addEventListener('change', (e) => {
   const f = e.target.files[0];
   e.target.value = '';
@@ -691,6 +782,7 @@ dz.addEventListener('drop', (e) => handle(e.dataTransfer.files[0]));
 $('bg').addEventListener('change', applyBackground);
 dl.addEventListener('click', download);
 window.addEventListener('pagehide', () => {
+  stopElapsedTimer();
   if (beforeUrl) URL.revokeObjectURL(beforeUrl);
   if (resultUrl) URL.revokeObjectURL(resultUrl);
 });
@@ -732,44 +824,25 @@ async function handle(file) {
   fileInfo.hidden = false;
 
   prog.max = 100;
-  prog.value = 8;
+  prog.value = 10;
   dl.disabled = true;
   const startedAt = performance.now();
+  setResultLoading(true, 'Preparing fast AI…', '0.0s elapsed (target ~10–15s)');
+  startElapsedTimer(startedAt, currentJob);
 
   try {
-    say('Preparing image & loading AI model…');
-    const inputForModel = await maybeDownscaleForSpeed(file, 1400);
+    say('Optimizing image & running fast local background removal…');
+    const inputForModel = await maybeDownscaleForSpeed(file, 960);
     if (currentJob !== jobId) return;
 
     let blob;
     try {
-      const removeBackground = await getImglyRemover();
+      blob = await removeWithTransformers(inputForModel, currentJob);
+    } catch (fastErr) {
       if (currentJob !== jobId) return;
-      say('Removing background on your device…');
-      blob = await removeBackground(inputForModel, {
-        debug: false,
-        model: 'isnet_quint8',
-        output: { format: 'image/png', quality: 0.9 },
-        onnxruntime: {
-          numThreads: 1,
-          simd: true,
-        },
-        progress: (_key, current, total) => {
-          if (currentJob !== jobId) return;
-          if (total > 0) {
-            prog.max = total;
-            prog.value = Math.max(prog.value, current);
-          }
-          const elapsed = ((performance.now() - startedAt) / 1000).toFixed(1);
-          say(`Processing on your device… (${elapsed}s)`);
-        },
-      });
-    } catch (primaryErr) {
-      if (currentJob !== jobId) return;
-      console.warn('Primary remover failed, using fast fallback:', primaryErr);
-      prog.max = 100;
-      prog.value = 20;
-      blob = await removeWithTransformersFallback(inputForModel, currentJob);
+      console.warn('Fast segmenter unavailable, trying backup model:', fastErr);
+      loaderTitle.textContent = 'Running backup model…';
+      blob = await removeWithImglyFallback(inputForModel, currentJob, startedAt);
     }
 
     if (!blob || currentJob !== jobId) return;
@@ -786,6 +859,8 @@ async function handle(file) {
     console.error(err);
     say(`Could not process this image: ${err?.message || 'Unknown error'}`, true);
   } finally {
+    stopElapsedTimer();
+    setResultLoading(false);
     if (currentJob === jobId) {
       busy = false;
       $('file').disabled = false;
