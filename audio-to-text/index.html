@@ -314,6 +314,9 @@ audio{width:100%;max-width:100%;margin-top:6px}
 section.card{margin-top:12px}
 .ad-slot{min-height:96px;margin:48px 0;display:flex;align-items:center;justify-content:center}
 [hidden]{display:none!important}
+.notice{padding:12px 16px;border-radius:12px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.55);color:var(--text);font-size:.92rem;font-weight:600}
+.hint{font-size:.84rem;color:var(--muted);margin:2px 0 0}
+
 
 footer.site{border-top:1px solid var(--border);background:var(--surface-solid);color:var(--muted);font-size:.9rem;margin-top:64px}
 .footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;padding:46px 0 34px}
@@ -464,9 +467,17 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
         </div>
         <div>
           <label for="file">Upload Audio File (MP3, WAV, M4A, OGG, WEBM — max 50 MB)</label>
-          <input id="file" type="file" accept=".mp3,.wav,.m4a,.ogg,.webm,audio/*">
+          <input id="file" type="file" accept=".mp3,.wav,.m4a,.ogg,.opus,.webm,.aac,.flac,audio/*">
+        </div>
+        <div>
+          <label for="modelQuality">Accuracy Mode</label>
+          <select id="modelQuality">
+            <option value="small" selected>High Accuracy (recommended for Hindi / Punjabi, ~250 MB first time)</option>
+            <option value="base">Fast (smaller model, lower accuracy)</option>
+          </select>
         </div>
       </div>
+      <p class="hint">Tip: for best results select the exact spoken language. You can also drag &amp; drop an audio file here. First run downloads the AI model once and then works from cache.</p>
 
       <div id="filePill" class="file-pill" hidden>
         <div><strong id="fileName"></strong> <span id="fileSize" class="status"></span></div>
@@ -477,12 +488,15 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 
       <div class="row">
         <button class="btn" id="generateTextBtn" type="button" disabled>Generate Text (Same Language)</button>
+        <button class="btn ghost" id="micBtn" type="button">Live Dictation (Mic)</button>
         <button class="btn ghost" id="copySourceBtn" type="button" disabled>Copy Text</button>
         <button class="btn ghost" id="dlSourceTxt" type="button" disabled>Download .txt</button>
         <button class="btn ghost" id="dlSourceSrt" type="button" disabled>Download .srt</button>
         <button class="btn ghost" id="dlSourceVtt" type="button" disabled>Download .vtt</button>
       </div>
 
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div class="row"><button class="btn" id="fixScriptBtn" type="button" hidden>Convert to Gurmukhi (ਪੰਜਾਬੀ)</button></div>
       <label for="ta">Generated / Editable Text (Same Language)</label>
       <textarea id="ta" placeholder="Upload an audio file, select language if needed, and click 'Generate Text (Same Language)', or type/paste text here…"></textarea>
       <div id="wc" class="meta-line"><span>0 words &middot; 0 characters</span></div>
@@ -522,6 +536,15 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
         </div>
       </div>
 
+      <div class="ctrl-grid">
+        <div>
+          <label for="translateEngine">Translation Engine</label>
+          <select id="translateEngine">
+            <option value="ai" selected>Offline AI (best quality, ~600 MB first time)</option>
+            <option value="online">Online (instant, good for short text)</option>
+          </select>
+        </div>
+      </div>
       <div class="row">
         <button class="btn" id="translateBtn" type="button" disabled>Translate Text</button>
         <button class="btn ghost" id="copyTranslatedBtn" type="button" disabled>Copy Translated</button>
@@ -755,123 +778,118 @@ let ttsDownloadUrl = null;
 let segments = [];
 let initialSourceText = '';
 let detectedLang = '';
+let audioDuration = 0;
 let availableVoices = [];
 let busy = false;
 let aiWorker = null;
 let workerReqId = 0;
 const pendingWorkerJobs = new Map();
+let recog = null;
+let micOn = false;
 
 const LANG_LABELS = {
   auto: 'Auto Detect (Same as Voice)',
-  hi: 'Hindi (हिन्दी)',
-  pa: 'Punjabi (ਪੰਜਾਬੀ)',
-  en: 'English',
-  bn: 'Bengali (বাংলা)',
-  mr: 'Marathi (मराठी)',
-  gu: 'Gujarati (ગુજરાતી)',
-  ta: 'Tamil (தமிழ்)',
-  te: 'Telugu (తెలుగు)',
-  kn: 'Kannada (ಕನ್ನಡ)',
-  ml: 'Malayalam (മലയാളം)',
-  ur: 'Urdu (اردو)',
-  es: 'Spanish (Español)',
-  fr: 'French (Français)',
-  de: 'German (Deutsch)',
-  ar: 'Arabic (العربية)',
-  ja: 'Japanese (日本語)',
-  ko: 'Korean (한국어)',
-  zh: 'Chinese (中文)',
-  pt: 'Portuguese (Português)',
-  ru: 'Russian (Русский)',
+  hi: 'Hindi (हिन्दी)', pa: 'Punjabi (ਪੰਜਾਬੀ)', en: 'English', bn: 'Bengali (বাংলা)',
+  mr: 'Marathi (मराठी)', gu: 'Gujarati (ગુજરાતી)', ta: 'Tamil (தமிழ்)', te: 'Telugu (తెలుగు)',
+  kn: 'Kannada (ಕನ್ನಡ)', ml: 'Malayalam (മലയാളം)', ur: 'Urdu (اردو)', es: 'Spanish (Español)',
+  fr: 'French (Français)', de: 'German (Deutsch)', ar: 'Arabic (العربية)', ja: 'Japanese (日本語)',
+  ko: 'Korean (한국어)', zh: 'Chinese (中文)', pt: 'Portuguese (Português)', ru: 'Russian (Русский)',
 };
 
 const NLLB_CODES = {
-  en: 'eng_Latn',
-  hi: 'hin_Deva',
-  pa: 'pan_Guru',
-  bn: 'ben_Beng',
-  mr: 'mar_Deva',
-  gu: 'guj_Gujr',
-  ta: 'tam_Taml',
-  te: 'tel_Telu',
-  kn: 'kan_Knda',
-  ml: 'mal_Mlym',
-  ur: 'urd_Arab',
-  es: 'spa_Latn',
-  fr: 'fra_Latn',
-  de: 'deu_Latn',
-  ar: 'arb_Arab',
-  ja: 'jpn_Jpan',
-  ko: 'kor_Hang',
-  zh: 'zho_Hans',
-  pt: 'por_Latn',
-  ru: 'rus_Cyrl',
+  en: 'eng_Latn', hi: 'hin_Deva', pa: 'pan_Guru', bn: 'ben_Beng', mr: 'mar_Deva', gu: 'guj_Gujr',
+  ta: 'tam_Taml', te: 'tel_Telu', kn: 'kan_Knda', ml: 'mal_Mlym', ur: 'urd_Arab', es: 'spa_Latn',
+  fr: 'fra_Latn', de: 'deu_Latn', ar: 'arb_Arab', ja: 'jpn_Jpan', ko: 'kor_Hang', zh: 'zho_Hans',
+  pt: 'por_Latn', ru: 'rus_Cyrl',
 };
 
 const TTS_LOCALE_TO_SHORT = {
-  'hi-IN': 'hi',
-  'pa-IN': 'pa',
-  'en-IN': 'en',
-  'en-US': 'en',
-  'en-GB': 'en',
-  'bn-IN': 'bn',
-  'mr-IN': 'mr',
-  'gu-IN': 'gu',
-  'ta-IN': 'ta',
-  'te-IN': 'te',
-  'kn-IN': 'kn',
-  'ml-IN': 'ml',
-  'es-ES': 'es',
-  'fr-FR': 'fr',
-  'de-DE': 'de',
-  'ar-SA': 'ar',
-  'ja-JP': 'ja',
-  'ko-KR': 'ko',
-  'zh-CN': 'zh',
-  'pt-BR': 'pt',
-  'ru-RU': 'ru',
+  'hi-IN': 'hi', 'pa-IN': 'pa', 'en-IN': 'en', 'en-US': 'en', 'en-GB': 'en', 'bn-IN': 'bn',
+  'mr-IN': 'mr', 'gu-IN': 'gu', 'ta-IN': 'ta', 'te-IN': 'te', 'kn-IN': 'kn', 'ml-IN': 'ml',
+  'es-ES': 'es', 'fr-FR': 'fr', 'de-DE': 'de', 'ar-SA': 'ar', 'ja-JP': 'ja', 'ko-KR': 'ko',
+  'zh-CN': 'zh', 'pt-BR': 'pt', 'ru-RU': 'ru',
 };
 
 const SHORT_TO_TTS_LOCALE = {
-  hi: 'hi-IN',
-  pa: 'pa-IN',
-  en: 'en-IN',
-  bn: 'bn-IN',
-  mr: 'mr-IN',
-  gu: 'gu-IN',
-  ta: 'ta-IN',
-  te: 'te-IN',
-  kn: 'kn-IN',
-  ml: 'ml-IN',
-  es: 'es-ES',
-  fr: 'fr-FR',
-  de: 'de-DE',
-  ar: 'ar-SA',
-  ja: 'ja-JP',
-  ko: 'ko-KR',
-  zh: 'zh-CN',
-  pt: 'pt-BR',
-  ru: 'ru-RU',
+  hi: 'hi-IN', pa: 'pa-IN', en: 'en-IN', bn: 'bn-IN', mr: 'mr-IN', gu: 'gu-IN', ta: 'ta-IN',
+  te: 'te-IN', kn: 'kn-IN', ml: 'ml-IN', ur: 'ur-PK', es: 'es-ES', fr: 'fr-FR', de: 'de-DE',
+  ar: 'ar-SA', ja: 'ja-JP', ko: 'ko-KR', zh: 'zh-CN', pt: 'pt-BR', ru: 'ru-RU',
+};
+
+const MYMEMORY_CODES = { zh: 'zh-CN' };
+
+// Which writing system each language is expected to use
+const LANG_SCRIPT = {
+  hi: 'deva', mr: 'deva', pa: 'guru', bn: 'beng', gu: 'gujr', ta: 'taml', te: 'telu', kn: 'knda',
+  ml: 'mlym', ur: 'arab', ar: 'arab', ja: 'jpan', ko: 'hang', zh: 'hani', ru: 'cyrl',
+  en: 'latn', es: 'latn', fr: 'latn', de: 'latn', pt: 'latn',
+};
+
+const SCRIPT_NAMES = {
+  latn: 'Latin', deva: 'Devanagari', guru: 'Gurmukhi', arab: 'Arabic/Urdu (Shahmukhi)', beng: 'Bengali',
+  gujr: 'Gujarati', taml: 'Tamil', telu: 'Telugu', knda: 'Kannada', mlym: 'Malayalam', jpan: 'Japanese',
+  hang: 'Korean', hani: 'Chinese', cyrl: 'Cyrillic',
 };
 
 const COMMON_WHISPER_HALLUCINATIONS = [
-  'i will be there in the next video',
-  'thank you for watching',
-  'thanks for watching',
-  'subscribe to my channel',
-  'please subscribe',
-  'subtitles by',
-  'amara.org',
-  'you',
-  '.'
+  'i will be there in the next video', 'thank you for watching', 'thanks for watching',
+  'subscribe to my channel', 'please subscribe', 'subtitles by', 'amara.org', 'you', '.',
 ];
 
-// Dedicated Web Worker so heavy ONNX/Whisper inference NEVER freezes the page UI
+/* ---------- script helpers ---------- */
+function dominantScript(text) {
+  const counts = { latn: 0, deva: 0, guru: 0, arab: 0, beng: 0, gujr: 0, taml: 0, telu: 0, knda: 0, mlym: 0, jpan: 0, hang: 0, hani: 0, cyrl: 0 };
+  let total = 0;
+  for (const ch of text || '') {
+    const c = ch.codePointAt(0);
+    let k = null;
+    if ((c >= 0x41 && c <= 0x5A) || (c >= 0x61 && c <= 0x7A) || (c >= 0xC0 && c <= 0x24F)) k = 'latn';
+    else if (c >= 0x900 && c <= 0x97F) k = 'deva';
+    else if (c >= 0xA00 && c <= 0xA7F) k = 'guru';
+    else if ((c >= 0x600 && c <= 0x6FF) || (c >= 0x750 && c <= 0x77F) || (c >= 0xFB50 && c <= 0xFEFF)) k = 'arab';
+    else if (c >= 0x980 && c <= 0x9FF) k = 'beng';
+    else if (c >= 0xA80 && c <= 0xAFF) k = 'gujr';
+    else if (c >= 0xB80 && c <= 0xBFF) k = 'taml';
+    else if (c >= 0xC00 && c <= 0xC7F) k = 'telu';
+    else if (c >= 0xC80 && c <= 0xCFF) k = 'knda';
+    else if (c >= 0xD00 && c <= 0xD7F) k = 'mlym';
+    else if (c >= 0x3040 && c <= 0x30FF) k = 'jpan';
+    else if (c >= 0xAC00 && c <= 0xD7AF) k = 'hang';
+    else if (c >= 0x4E00 && c <= 0x9FFF) k = 'hani';
+    else if (c >= 0x400 && c <= 0x4FF) k = 'cyrl';
+    if (k) { counts[k]++; total++; }
+  }
+  if (!total) return 'latn';
+  if (counts.jpan > 0 && counts.hani > 0) counts.jpan += counts.hani;
+  return Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+}
+
+function langForScript(script, hint) {
+  if (script === 'latn') return LANG_SCRIPT[hint] === 'latn' ? hint : 'en';
+  const map = { deva: hint === 'mr' ? 'mr' : 'hi', guru: 'pa', arab: hint === 'ar' ? 'ar' : 'ur', beng: 'bn', gujr: 'gu', taml: 'ta', telu: 'te', knda: 'kn', mlym: 'ml', jpan: 'ja', hang: 'ko', hani: 'zh', cyrl: 'ru' };
+  return map[script] || hint || 'en';
+}
+
+// Decide the REAL source language from the text itself, so translation never gets a wrong source script
+function resolveSourceLang(text, hint) {
+  const script = dominantScript(text);
+  const h = hint && hint !== 'auto' ? hint : '';
+  if (h && LANG_SCRIPT[h] === script) return h;
+  if (h === 'ja' && script === 'hani') return 'ja';
+  return langForScript(script, h);
+}
+
+function guessShortLang(text) {
+  return langForScript(dominantScript(text), '');
+}
+
+/* ---------- Web Worker (AI models run off the main thread) ---------- */
 function getAiWorker() {
   if (aiWorker) return aiWorker;
   const workerCode = `
-    import { pipeline } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/+esm';
-    let asrPipe = null;
+    import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/+esm';
+    env.allowLocalModels = false;
+    const asrPipes = {};
     let transPipe = null;
 
     function collapseRepeatedTokens(text) {
@@ -896,9 +914,10 @@ function getAiWorker() {
       const { id, type, payload } = e.data;
       try {
         if (type === 'transcribe') {
-          if (!asrPipe) {
-            self.postMessage({ id, type: 'status', text: 'Loading Whisper speech model (q8 quantized)…' });
-            asrPipe = await pipeline('automatic-speech-recognition', 'Xenova/whisper-base', {
+          const modelId = payload.model === 'base' ? 'Xenova/whisper-base' : 'Xenova/whisper-small';
+          if (!asrPipes[modelId]) {
+            self.postMessage({ id, type: 'status', text: 'Downloading speech AI model (one-time, cached for next visits)…' });
+            asrPipes[modelId] = await pipeline('automatic-speech-recognition', modelId, {
               dtype: 'q8',
               progress_callback: (p) => {
                 if (p && p.status === 'progress' && typeof p.progress === 'number') {
@@ -907,34 +926,28 @@ function getAiWorker() {
               },
             });
           }
+          self.postMessage({ id, type: 'status', text: 'Transcribing your audio… please keep this tab open.' });
           const pcm = new Float32Array(payload.pcmBuffer);
           const opts = {
             return_timestamps: true,
             chunk_length_s: 30,
             stride_length_s: 5,
             task: 'transcribe',
-            repetition_penalty: 1.25,
-            no_repeat_ngram_size: 3,
           };
           if (payload.language && payload.language !== 'auto') {
             opts.language = payload.language;
           }
-          const res = await asrPipe(pcm, opts);
+          const res = await asrPipes[modelId](pcm, opts);
           const chunks = (res.chunks || []).map((c) => ({
             start: c.timestamp?.[0] ?? 0,
             end: c.timestamp?.[1] ?? ((c.timestamp?.[0] ?? 0) + 2.5),
             text: collapseRepeatedTokens((c.text || '').trim()),
           })).filter((c) => c.text);
-
           const cleanText = collapseRepeatedTokens((res.text || '').trim());
-          self.postMessage({
-            id,
-            type: 'result',
-            data: { text: cleanText, chunks, language: res.language || '' },
-          });
+          self.postMessage({ id, type: 'result', data: { text: cleanText, chunks, language: res.language || '' } });
         } else if (type === 'translate') {
           if (!transPipe) {
-            self.postMessage({ id, type: 'status', text: 'Loading translation model (q8 quantized)…' });
+            self.postMessage({ id, type: 'status', text: 'Downloading translation AI (~600 MB, one-time, cached)…' });
             transPipe = await pipeline('translation', 'Xenova/nllb-200-distilled-600M', {
               dtype: 'q8',
               progress_callback: (p) => {
@@ -944,9 +957,11 @@ function getAiWorker() {
               },
             });
           }
+          self.postMessage({ id, type: 'status', text: 'Translating…' });
           const out = await transPipe(payload.text, {
             src_lang: payload.srcNllb,
             tgt_lang: payload.tgtNllb,
+            max_new_tokens: 400,
           });
           const translated = Array.isArray(out) ? out[0]?.translation_text : out?.translation_text;
           self.postMessage({ id, type: 'result', data: { translated: (translated || '').trim() } });
@@ -977,6 +992,13 @@ function getAiWorker() {
       job.reject(new Error(error || 'Worker processing error'));
     }
   };
+  aiWorker.onerror = (ev) => {
+    const err = new Error(ev?.message || 'AI engine failed to start. Check your internet connection and try again.');
+    for (const job of pendingWorkerJobs.values()) job.reject(err);
+    pendingWorkerJobs.clear();
+    try { aiWorker.terminate(); } catch (_) {}
+    aiWorker = null;
+  };
   return aiWorker;
 }
 
@@ -989,10 +1011,22 @@ function runWorkerTask(type, payload, transfer = [], onProgress = null, onStatus
   });
 }
 
+/* ---------- UI helpers ---------- */
 const say = (msg, isError = false) => {
   $('status').textContent = msg;
   $('status').classList.toggle('error', isError);
 };
+
+function showNotice(msg) {
+  $('notice').textContent = msg;
+  $('notice').hidden = false;
+}
+function hideNotice() {
+  $('notice').textContent = '';
+  $('notice').hidden = true;
+}
+function setIndeterminate() { $('prog').removeAttribute('value'); }
+function setProgress(v) { $('prog').value = v; }
 
 const fmtBytes = (b) => b < 1024 * 1024 ? `${(b / 1024).toFixed(1)} KB` : `${(b / (1024 * 1024)).toFixed(2)} MB`;
 
@@ -1009,10 +1043,8 @@ function updateBadges() {
     ? (detectedLang ? `Same as Voice (${LANG_LABELS[detectedLang] || detectedLang})` : 'Auto Detect (Same as Voice)')
     : (LANG_LABELS[srcSel] || srcSel);
   $('detectedLangBadge').textContent = `Language: ${srcLabel}`;
-
   const tgtCode = $('targetLang').value;
   $('translatedLangBadge').textContent = `Target Language: ${LANG_LABELS[tgtCode] || tgtCode}`;
-
   const ttsOptText = $('ttsLang').options[$('ttsLang').selectedIndex]?.text || $('ttsLang').value;
   $('ttsLangBadge').textContent = `Voice Language: ${ttsOptText}`;
 }
@@ -1022,10 +1054,12 @@ function syncButtons() {
   const hasTranslated = $('translatedTa').value.trim().length > 0;
 
   $('generateTextBtn').disabled = !selectedFile || busy;
+  $('micBtn').disabled = busy && !micOn;
   $('copySourceBtn').disabled = !hasSource;
   $('dlSourceTxt').disabled = !hasSource;
   $('dlSourceSrt').disabled = !hasSource;
   $('dlSourceVtt').disabled = !hasSource;
+  $('fixScriptBtn').disabled = busy;
 
   $('translateBtn').disabled = !hasSource || busy;
   $('copyTranslatedBtn').disabled = !hasTranslated;
@@ -1037,11 +1071,8 @@ function syncButtons() {
 
 function syncTtsTextFromSourcePick() {
   const mode = $('ttsSourcePick').value;
-  if (mode === 'translated') {
-    $('ttsTa').value = $('translatedTa').value;
-  } else if (mode === 'source') {
-    $('ttsTa').value = $('ta').value;
-  }
+  if (mode === 'translated') $('ttsTa').value = $('translatedTa').value;
+  else if (mode === 'source') $('ttsTa').value = $('ta').value;
   countWords('ttsTa', 'vwc');
 }
 
@@ -1059,45 +1090,47 @@ function onAnyTextChange() {
   syncButtons();
 }
 
+function resetTranscriptState() {
+  hideNotice();
+  $('fixScriptBtn').hidden = true;
+}
+
 function handleFileSelect(file) {
   if (!file) return;
-  const validExt = /\.(mp3|wav|m4a|ogg|webm)$/i.test(file.name);
-  const validMime = /^audio\//i.test(file.type || '');
+  const validExt = /\.(mp3|wav|m4a|ogg|opus|webm|aac|flac)$/i.test(file.name);
+  const validMime = /^(audio|video)\//i.test(file.type || '');
   if (!validExt && !validMime) {
-    return say('Please choose an MP3, WAV, M4A, OGG or WEBM audio file.', true);
+    return say('Please choose an MP3, WAV, M4A, OGG, WEBM, AAC or FLAC audio file.', true);
   }
   if (file.size > 50 * 1024 * 1024) {
     return say('This file is larger than 50 MB. Please choose a file under 50 MB.', true);
   }
-
   selectedFile = file;
   if (playerUrl) URL.revokeObjectURL(playerUrl);
   playerUrl = URL.createObjectURL(file);
   $('player').src = playerUrl;
-
   $('fileName').textContent = file.name;
   $('fileSize').textContent = `(${fmtBytes(file.size)})`;
   $('filePill').hidden = false;
-  $('prog').value = 0;
+  setProgress(0);
+  resetTranscriptState();
   syncButtons();
-  say('Audio selected. Click "Generate Text (Same Language)" to transcribe.');
+  say('Audio ready. Select the spoken language (best accuracy) and click "Generate Text".');
 }
 
 function clearAudioSelection() {
   selectedFile = null;
   $('file').value = '';
   $('filePill').hidden = true;
-  if (playerUrl) {
-    URL.revokeObjectURL(playerUrl);
-    playerUrl = null;
-  }
+  if (playerUrl) { URL.revokeObjectURL(playerUrl); playerUrl = null; }
   $('player').removeAttribute('src');
-  $('prog').value = 0;
+  setProgress(0);
+  resetTranscriptState();
   syncButtons();
   say('Audio cleared.');
 }
 
-function mixToMono16k(buf) {
+function mixToMono(buf) {
   const ch = buf.numberOfChannels;
   if (ch === 1) return buf.getChannelData(0);
   const len = buf.length;
@@ -1109,6 +1142,7 @@ function mixToMono16k(buf) {
   return mono;
 }
 
+/* ---------- transcription quality checks ---------- */
 function hasSevereWordLoop(text) {
   const words = (text || '').trim().split(/\s+/).filter(Boolean);
   if (words.length < 6) return false;
@@ -1119,112 +1153,130 @@ function hasSevereWordLoop(text) {
     freq.set(k, (freq.get(k) || 0) + 1);
   }
   let maxCount = 0;
-  for (const count of freq.values()) {
-    if (count > maxCount) maxCount = count;
-  }
-  // If a single word makes up > 45% of a 6+ word output, it's a decoder repetition loop
+  for (const count of freq.values()) if (count > maxCount) maxCount = count;
   return maxCount >= 5 && maxCount / words.length > 0.45;
 }
 
-function isLikelyHallucination(text, chosenLang) {
-  const clean = (text || '').trim().toLowerCase().replace(/[.!?]+$/g, '');
-  if (!clean) return true;
-  if (COMMON_WHISPER_HALLUCINATIONS.includes(clean)) return true;
-  if (hasSevereWordLoop(text)) return true;
-  if ((chosenLang === 'hi' || chosenLang === 'pa') && /^[a-z0-9\s',.-]+$/i.test(clean) && clean.split(/\s+/).length >= 3) {
-    return true;
-  }
-  return false;
+// returns 'ok' | 'empty' | 'loop' | 'latin' | 'script'
+function judge(text, lang) {
+  const clean = (text || '').trim();
+  if (!clean) return 'empty';
+  const lower = clean.toLowerCase().replace(/[.!?]+$/g, '');
+  if (COMMON_WHISPER_HALLUCINATIONS.includes(lower)) return 'empty';
+  if (hasSevereWordLoop(clean)) return 'loop';
+  const expected = LANG_SCRIPT[lang];
+  if (!expected) return 'ok';
+  const actual = dominantScript(clean);
+  if (expected !== 'latn' && actual === 'latn' && clean.split(/\s+/).length >= 3) return 'latin';
+  if (expected === actual) return 'ok';
+  if (lang === 'ja' && actual === 'hani') return 'ok';
+  return 'script';
+}
+
+function transcribe(pcm, language, model) {
+  const copy = pcm.slice();
+  setProgress(0);
+  return runWorkerTask(
+    'transcribe',
+    { pcmBuffer: copy.buffer, language, model },
+    [copy.buffer],
+    (v) => { setProgress(v); say(`Downloading speech AI model (first time only): ${v}%`); },
+    (st) => { say(st); if (/Transcribing/.test(st)) setIndeterminate(); }
+  );
 }
 
 async function generateTextFromAudio() {
   if (!selectedFile || busy) return;
+  if (micOn) stopMic();
   busy = true;
   syncButtons();
-  $('prog').value = 5;
+  resetTranscriptState();
+  setProgress(3);
 
   let ctx = null;
   try {
-    say('Decoding audio file…');
+    say('Reading audio file…');
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     ctx = new AudioCtx({ sampleRate: 16000 });
     const buf = await ctx.decodeAudioData(await selectedFile.arrayBuffer());
-    const pcm = new Float32Array(mixToMono16k(buf));
-    const duration = buf.duration;
+    const pcm = new Float32Array(mixToMono(buf));
+    audioDuration = buf.duration;
 
+    // Normalise quiet recordings (e.g. WhatsApp voice notes)
     let peak = 0;
     for (let i = 0; i < pcm.length; i++) {
       const abs = Math.abs(pcm[i]);
       if (abs > peak) peak = abs;
     }
-    if (peak > 0 && peak < 0.25) {
-      const gain = Math.min(3.5, 0.65 / peak);
-      for (let i = 0; i < pcm.length; i++) {
-        pcm[i] = Math.max(-1, Math.min(1, pcm[i] * gain));
+    if (peak > 0 && peak < 0.5) {
+      const gain = Math.min(6, 0.8 / peak);
+      for (let i = 0; i < pcm.length; i++) pcm[i] = Math.max(-1, Math.min(1, pcm[i] * gain));
+    }
+
+    const chosen = $('audioLang').value;
+    let model = $('modelQuality').value;
+    let used = chosen;
+
+    let r = await transcribe(pcm, chosen, model);
+    let text = (r?.text || '').trim();
+    let verdict = judge(text, chosen);
+
+    // Auto-detect is unreliable on short/regional clips: try Hindi, then Punjabi
+    if (chosen === 'auto' && verdict !== 'ok') {
+      for (const l of ['hi', 'pa']) {
+        say(`Auto-detect was unsure. Trying ${LANG_LABELS[l]}…`);
+        const rr = await transcribe(pcm, l, model);
+        const t = (rr?.text || '').trim();
+        if (judge(t, l) === 'ok') { r = rr; text = t; verdict = 'ok'; used = l; break; }
       }
     }
 
-    const chosenLang = $('audioLang').value;
-    detectedLang = chosenLang !== 'auto' ? chosenLang : '';
-
-    say('Generating text in background worker…');
-    const pcmCopy = pcm.slice();
-    let r = await runWorkerTask(
-      'transcribe',
-      { pcmBuffer: pcmCopy.buffer, language: chosenLang },
-      [pcmCopy.buffer],
-      (v) => { $('prog').value = v; },
-      (st) => say(st)
-    );
-
-    let rawText = (r?.text || '').trim();
-    if ((!chosenLang || chosenLang === 'auto') && isLikelyHallucination(rawText, 'auto')) {
-      say('Auto-detect had repetition/uncertainty; trying Hindi pass…');
-      const hiCopy = pcm.slice();
-      const hiRes = await runWorkerTask(
-        'transcribe',
-        { pcmBuffer: hiCopy.buffer, language: 'hi' },
-        [hiCopy.buffer],
-        (v) => { $('prog').value = v; }
-      );
-      if (hiRes?.text && !isLikelyHallucination(hiRes.text, 'hi')) {
-        r = hiRes;
-        detectedLang = 'hi';
-        rawText = hiRes.text.trim();
-      }
+    // Fast model gave a poor result: automatically retry with the High Accuracy model
+    if (verdict !== 'ok' && model === 'base') {
+      say('Fast model result was weak. Retrying with High Accuracy model…');
+      model = 'small';
+      $('modelQuality').value = 'small';
+      const lang = used === 'auto' ? 'auto' : used;
+      r = await transcribe(pcm, lang, model);
+      text = (r?.text || '').trim();
+      verdict = judge(text, lang);
     }
 
-    if (r?.language) {
-      detectedLang = r.language;
-    }
-    updateBadges();
-
-    if (!rawText || isLikelyHallucination(rawText, chosenLang)) {
+    if (verdict === 'empty' || verdict === 'loop' || verdict === 'latin') {
       $('ta').value = '';
       segments = [];
       initialSourceText = '';
       onAnyTextChange();
-      say('Speech was unclear or repetitive in this clip. Select Punjabi or Hindi in "Audio Language" and try again.', true);
+      showNotice('Speech was not recognised clearly. Tips: (1) select the exact Audio Language instead of Auto, (2) keep Accuracy Mode on High Accuracy, (3) use a clip with clear voice and low background noise, or (4) try Live Dictation with your microphone.');
+      say('Could not get a reliable transcript from this clip.', true);
       return;
     }
 
-    segments = (r.chunks || []).filter((c) => c.text && !hasSevereWordLoop(c.text));
-    if (!segments.length) {
-      segments = [{ start: 0, end: duration || 3, text: rawText }];
-    }
+    detectedLang = chosen !== 'auto' ? chosen : (used !== 'auto' ? used : resolveSourceLang(text, ''));
+    updateBadges();
 
+    segments = (r.chunks || []).filter((c) => c.text && !hasSevereWordLoop(c.text));
+    if (!segments.length) segments = [{ start: 0, end: audioDuration || 3, text }];
     initialSourceText = segments.map((s) => s.text).join(' ').trim();
     $('ta').value = initialSourceText;
-    if ($('ttsSourcePick').value === 'source') {
-      $('ttsTa').value = initialSourceText;
-    }
-    $('prog').value = 100;
+    setProgress(100);
     onAnyTextChange();
-    const langText = LANG_LABELS[detectedLang] || 'the spoken language';
-    say(`Text generated in ${langText}. You can now translate or download it.`);
+
+    const actualScript = dominantScript(initialSourceText);
+    if (verdict === 'script') {
+      if (detectedLang === 'pa' && actualScript === 'arab') {
+        $('fixScriptBtn').hidden = false;
+        showNotice('Punjabi speech came out in Shahmukhi (Urdu) script. Click "Convert to Gurmukhi" below to get Punjabi (ਪੰਜਾਬੀ) script, or edit the text manually. Translation will still work correctly because the tool reads the real script.');
+      } else {
+        showNotice(`The text came out in ${SCRIPT_NAMES[actualScript] || 'a different'} script instead of the usual script for ${LANG_LABELS[detectedLang] || 'this language'}. You can edit it, or re-run with a different Audio Language.`);
+      }
+      say('Text generated. Please review the note below.');
+    } else {
+      say(`Text generated in ${LANG_LABELS[detectedLang] || 'the spoken language'}. You can now edit, translate or download it.`);
+    }
   } catch (err) {
     console.error(err);
-    say(`Could not generate text: ${err?.message || 'Unknown error'}`, true);
+    say(`Could not generate text: ${err?.message || 'Unknown error'}. If this keeps happening, check your internet (the AI model downloads once) or use a different browser such as Chrome.`, true);
   } finally {
     if (ctx) await ctx.close().catch(() => {});
     busy = false;
@@ -1232,52 +1284,135 @@ async function generateTextFromAudio() {
   }
 }
 
-function guessShortLang(text) {
-  if (/[\u0900-\u097F]/.test(text)) return 'hi';
-  if (/[\u0A00-\u0A7F]/.test(text)) return 'pa';
-  if (/[\u0980-\u09FF]/.test(text)) return 'bn';
-  if (/[\u0A80-\u0AFF]/.test(text)) return 'gu';
-  if (/[\u0B80-\u0BFF]/.test(text)) return 'ta';
-  if (/[\u0C00-\u0C7F]/.test(text)) return 'te';
-  if (/[\u0C80-\u0CFF]/.test(text)) return 'kn';
-  if (/[\u0D00-\u0D7F]/.test(text)) return 'ml';
-  if (/[\u0600-\u06FF]/.test(text)) return 'ar';
-  if (/[\u3040-\u30FF]/.test(text)) return 'ja';
-  if (/[\uAC00-\uD7AF]/.test(text)) return 'ko';
-  if (/[\u4E00-\u9FFF]/.test(text)) return 'zh';
-  return 'en';
+/* ---------- live microphone dictation (browser speech recognition) ---------- */
+function stopMic() {
+  try { recog && recog.stop(); } catch (_) {}
 }
 
-async function translatePiece(text, srcCode, tgtCode) {
-  if (srcCode === tgtCode) return text;
-  const srcNllb = NLLB_CODES[srcCode] || 'eng_Latn';
-  const tgtNllb = NLLB_CODES[tgtCode];
+function toggleMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return say('Live Dictation works in Chrome or Edge. Please open this page there.', true);
+  if (micOn) return stopMic();
+  if (busy) return;
 
-  if (tgtNllb) {
-    try {
-      const out = await runWorkerTask(
-        'translate',
-        { text, srcNllb, tgtNllb },
-        [],
-        (v) => { $('prog').value = v; },
-        (st) => say(st)
-      );
-      if (out?.translated && out.translated.trim()) {
-        return out.translated.trim();
+  const sel = $('audioLang').value;
+  const lang = sel === 'auto' ? 'hi-IN' : (SHORT_TO_TTS_LOCALE[sel] || 'en-IN');
+  recog = new SR();
+  recog.lang = lang;
+  recog.continuous = true;
+  recog.interimResults = true;
+
+  const base = $('ta').value.trim() ? $('ta').value.trim() + ' ' : '';
+  segments = [];
+  initialSourceText = '';
+  hideNotice();
+
+  recog.onstart = () => {
+    micOn = true;
+    $('micBtn').textContent = 'Stop Dictation';
+    say(`Listening in ${lang}… speak now. ${sel === 'auto' ? 'Tip: choose your Audio Language first for best accuracy.' : ''}`);
+  };
+  recog.onresult = (e) => {
+    let t = '';
+    for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript + ' ';
+    $('ta').value = (base + t).trim();
+    onAnyTextChange();
+  };
+  recog.onerror = (e) => {
+    const map = {
+      'not-allowed': 'Microphone permission was blocked. Allow the microphone in your browser address bar and try again.',
+      'no-speech': 'No speech heard. Please try again closer to the microphone.',
+      'network': 'Live Dictation needs an internet connection.',
+      'language-not-supported': 'This browser does not support live dictation for the selected language.',
+    };
+    say(map[e.error] || `Dictation error: ${e.error}`, true);
+  };
+  recog.onend = () => {
+    micOn = false;
+    $('micBtn').textContent = 'Live Dictation (Mic)';
+    detectedLang = sel !== 'auto' ? sel : resolveSourceLang($('ta').value, '');
+    updateBadges();
+    onAnyTextChange();
+    if (!$('status').classList.contains('error')) say('Dictation stopped. You can edit, translate or download the text.');
+  };
+  try { recog.start(); } catch (err) { say(`Could not start dictation: ${err.message}`, true); }
+}
+
+/* ---------- translation ---------- */
+function splitForTranslation(text, max) {
+  const sentences = text.split(/(?<=[.!?।॥؟\n])\s+/).map((s) => s.trim()).filter(Boolean);
+  const out = [];
+  let cur = '';
+  const push = () => { if (cur.trim()) out.push(cur.trim()); cur = ''; };
+  for (const s of sentences) {
+    if (s.length > max) {
+      push();
+      const words = s.split(/\s+/);
+      for (const w of words) {
+        if ((cur + ' ' + w).length > max) push();
+        cur += (cur ? ' ' : '') + w;
       }
-    } catch (e) {
-      console.warn('Worker translation fallback to API:', e);
+      push();
+    } else if ((cur + ' ' + s).length > max) {
+      push();
+      cur = s;
+    } else {
+      cur += (cur ? ' ' : '') + s;
     }
   }
+  push();
+  return out.length ? out : [text];
+}
 
-  const pairSrc = srcCode === 'auto' ? guessShortLang(text) : srcCode;
-  const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(pairSrc)}|${encodeURIComponent(tgtCode)}`;
-  const resp = await fetch(url);
-  if (!resp.ok) throw new Error('Translation service failed');
-  const json = await resp.json();
-  const translated = json?.responseData?.translatedText;
-  if (!translated) throw new Error('Empty translation returned');
-  return translated;
+async function translateAI(text, src, tgt) {
+  const srcNllb = NLLB_CODES[src] || 'eng_Latn';
+  const tgtNllb = NLLB_CODES[tgt];
+  if (!tgtNllb) throw new Error('Language not supported by offline AI');
+  const out = await runWorkerTask(
+    'translate',
+    { text, srcNllb, tgtNllb },
+    [],
+    (v) => { setProgress(v); say(`Downloading translation AI (first time only): ${v}%`); },
+    (st) => { say(st); if (/^Translating/.test(st)) setIndeterminate(); }
+  );
+  if (!out?.translated) throw new Error('Empty translation returned');
+  return out.translated;
+}
+
+async function translateOnline(text, src, tgt) {
+  const parts = splitForTranslation(text, 140);
+  const res = [];
+  const s = MYMEMORY_CODES[src] || src;
+  const t = MYMEMORY_CODES[tgt] || tgt;
+  for (const p of parts) {
+    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(p)}&langpair=${encodeURIComponent(s)}|${encodeURIComponent(t)}`;
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error('Online translation service failed');
+    const json = await resp.json();
+    const tr = json?.responseData?.translatedText;
+    if (!tr || /MYMEMORY WARNING|INVALID/i.test(tr) || (json.responseStatus && Number(json.responseStatus) !== 200)) {
+      throw new Error('Online translation limit reached or unavailable');
+    }
+    res.push(tr);
+  }
+  return res.join(' ');
+}
+
+async function translatePiece(text, srcCode, tgtCode, engineOverride) {
+  if (srcCode === tgtCode) return text;
+  const engine = engineOverride || $('translateEngine').value;
+  const order = engine === 'online' ? [translateOnline, translateAI] : [translateAI, translateOnline];
+  let lastErr = null;
+  for (const fn of order) {
+    try {
+      const out = await fn(text, srcCode, tgtCode);
+      if (out && out.trim()) return out.trim();
+    } catch (e) {
+      console.warn('Translation engine failed:', e);
+      lastErr = e;
+    }
+  }
+  throw lastErr || new Error('Translation failed');
 }
 
 async function translateCurrentText() {
@@ -1287,79 +1422,125 @@ async function translateCurrentText() {
   busy = true;
   syncButtons();
   const tgtCode = $('targetLang').value;
-  let srcCode = $('audioLang').value;
-  if (srcCode === 'auto') {
-    srcCode = detectedLang || guessShortLang(srcText);
+  const hint = $('audioLang').value === 'auto' ? detectedLang : $('audioLang').value;
+  const srcCode = resolveSourceLang(srcText, hint);
+
+  if (srcCode === tgtCode) {
+    busy = false;
+    syncButtons();
+    return say(`Your text is already in ${LANG_LABELS[tgtCode]}. Choose a different "Translate Into Language".`, true);
   }
 
-  say(`Translating into ${LANG_LABELS[tgtCode] || tgtCode}…`);
+  say(`Translating ${LANG_LABELS[srcCode] || srcCode} → ${LANG_LABELS[tgtCode] || tgtCode}…`);
   try {
-    const chunks = srcText.match(/.{1,420}(?:\s+|$)/g) || [srcText];
+    const chunks = splitForTranslation(srcText, 350);
     const results = [];
     for (let i = 0; i < chunks.length; i++) {
-      const part = chunks[i].trim();
-      if (!part) continue;
-      $('prog').value = Math.round(((i + 0.5) / chunks.length) * 100);
-      results.push(await translatePiece(part, srcCode, tgtCode));
+      setProgress(Math.round(((i + 0.5) / chunks.length) * 100));
+      results.push(await translatePiece(chunks[i], srcCode, tgtCode));
     }
     const finalTranslated = results.join('\n').trim();
     $('translatedTa').value = finalTranslated;
 
     if (SHORT_TO_TTS_LOCALE[tgtCode]) {
       $('ttsLang').value = SHORT_TO_TTS_LOCALE[tgtCode];
+      refreshVoiceList();
       updateBadges();
     }
-    if ($('ttsSourcePick').value === 'translated') {
-      $('ttsTa').value = finalTranslated;
-    }
-
-    $('prog').value = 100;
+    setProgress(100);
     onAnyTextChange();
-    say(`Translated into ${LANG_LABELS[tgtCode] || tgtCode}. You can download it or generate voice.`);
+    say(`Translated into ${LANG_LABELS[tgtCode] || tgtCode}. Download it or click "Use in Text-to-Voice".`);
   } catch (err) {
     console.error(err);
-    say(`Translation error: ${err?.message || 'Unknown error'}`, true);
+    say(`Translation error: ${err?.message || 'Unknown error'}. Try switching "Translation Engine" and click Translate again.`, true);
   } finally {
     busy = false;
     syncButtons();
   }
 }
 
-function loadVoices() {
+async function convertToGurmukhi() {
+  const txt = $('ta').value.trim();
+  if (!txt || busy) return;
+  busy = true;
+  syncButtons();
+  try {
+    say('Converting to Gurmukhi (Punjabi script)…');
+    const chunks = splitForTranslation(txt, 350);
+    const out = [];
+    for (let i = 0; i < chunks.length; i++) {
+      setProgress(Math.round(((i + 0.5) / chunks.length) * 100));
+      out.push(await translatePiece(chunks[i], 'ur', 'pa', 'ai'));
+    }
+    $('ta').value = out.join('\n').trim();
+    segments = [];
+    initialSourceText = '';
+    detectedLang = 'pa';
+    $('fixScriptBtn').hidden = true;
+    hideNotice();
+    setProgress(100);
+    updateBadges();
+    onAnyTextChange();
+    say('Converted to Gurmukhi. Please proofread, then translate or download.');
+  } catch (err) {
+    console.error(err);
+    say(`Conversion failed: ${err?.message || 'Unknown error'}`, true);
+  } finally {
+    busy = false;
+    syncButtons();
+  }
+}
+
+/* ---------- text to voice ---------- */
+function refreshVoiceList() {
   if (!('speechSynthesis' in window)) return;
   availableVoices = window.speechSynthesis.getVoices() || [];
   const sel = $('voiceSelect');
-  const prev = sel.value;
+  const locale = $('ttsLang').value;
+  const shortLang = locale.split('-')[0].toLowerCase();
   sel.innerHTML = '<option value="">Auto Best Voice for Selected Language</option>';
+
+  const match = document.createElement('optgroup');
+  match.label = `Voices for ${locale.split('-')[0].toUpperCase()}`;
+  const others = document.createElement('optgroup');
+  others.label = 'Other voices';
   availableVoices.forEach((v, i) => {
     const opt = document.createElement('option');
     opt.value = String(i);
-    opt.textContent = `${v.name} (${v.lang})${v.default ? ' — Default' : ''}`;
-    sel.appendChild(opt);
+    opt.textContent = `${v.name} (${v.lang})`;
+    (v.lang.toLowerCase().startsWith(shortLang) ? match : others).appendChild(opt);
   });
-  if (prev && availableVoices[Number(prev)]) {
-    sel.value = prev;
-  }
+  if (match.children.length) sel.appendChild(match);
+  if (others.children.length) sel.appendChild(others);
 }
 
 function pickVoiceForLocale(locale) {
   const idx = $('voiceSelect').value;
-  if (idx !== '' && availableVoices[Number(idx)]) {
-    return availableVoices[Number(idx)];
-  }
+  if (idx !== '' && availableVoices[Number(idx)]) return availableVoices[Number(idx)];
   const shortLang = locale.split('-')[0].toLowerCase();
   return (
-    availableVoices.find((v) => v.lang.toLowerCase() === locale.toLowerCase()) ||
+    availableVoices.find((v) => v.lang.toLowerCase().replace('_', '-') === locale.toLowerCase()) ||
     availableVoices.find((v) => v.lang.toLowerCase().startsWith(shortLang + '-')) ||
     availableVoices.find((v) => v.lang.toLowerCase() === shortLang) ||
     null
   );
 }
 
-function stopSpeech() {
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
+function hasVoiceOrWarn(locale) {
+  if (!('speechSynthesis' in window)) {
+    say('This browser does not support text-to-speech. Please use Chrome or Edge.', true);
+    return false;
   }
+  if (!availableVoices.length) refreshVoiceList();
+  if (availableVoices.length && !pickVoiceForLocale(locale)) {
+    say(`No ${locale} voice is installed on this device, so it would sound wrong. Open this page in Chrome/Edge, or install that language voice in your system speech settings, then reload. You can also pick another entry in "Voice Speaker / Accent".`, true);
+    return false;
+  }
+  return true;
+}
+
+function stopSpeech() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   $('stopSpeechBtn').disabled = true;
 }
 
@@ -1373,14 +1554,18 @@ async function prepareTextInTtsLanguage() {
 
   const ttsLocale = $('ttsLang').value;
   const desiredShort = TTS_LOCALE_TO_SHORT[ttsLocale];
-  const currentShort = guessShortLang(text);
-
-  if (desiredShort && desiredShort !== currentShort && currentShort === 'en') {
-    say(`Converting text into ${LANG_LABELS[desiredShort] || ttsLocale} before generating voice…`);
-    const converted = await translatePiece(text, currentShort, desiredShort);
-    $('ttsTa').value = converted;
-    countWords('ttsTa', 'vwc');
-    return converted;
+  const actualScript = dominantScript(text);
+  if (desiredShort && LANG_SCRIPT[desiredShort] !== actualScript && !(desiredShort === 'ja' && actualScript === 'hani')) {
+    const currentShort = resolveSourceLang(text, '');
+    if (currentShort !== desiredShort) {
+      say(`Converting text into ${LANG_LABELS[desiredShort] || ttsLocale} before generating voice…`);
+      const converted = (await Promise.all(
+        splitForTranslation(text, 350).map((p) => translatePiece(p, currentShort, desiredShort))
+      )).join('\n');
+      $('ttsTa').value = converted;
+      countWords('ttsTa', 'vwc');
+      return converted;
+    }
   }
   return text;
 }
@@ -1400,9 +1585,7 @@ function setDownloadReady(blob, ext) {
 function floatTo16BitWav(samples, sampleRate) {
   const buffer = new ArrayBuffer(44 + samples.length * 2);
   const view = new DataView(buffer);
-  const writeStr = (offset, str) => {
-    for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
-  };
+  const writeStr = (offset, str) => { for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i)); };
   writeStr(0, 'RIFF');
   view.setUint32(4, 36 + samples.length * 2, true);
   writeStr(8, 'WAVE');
@@ -1416,7 +1599,6 @@ function floatTo16BitWav(samples, sampleRate) {
   view.setUint16(34, 16, true);
   writeStr(36, 'data');
   view.setUint32(40, samples.length * 2, true);
-
   let offset = 44;
   for (let i = 0; i < samples.length; i++) {
     const s = Math.max(-1, Math.min(1, samples[i]));
@@ -1431,8 +1613,7 @@ async function webmBlobToWavBlob(webmBlob) {
   const ctx = new AudioCtx();
   try {
     const decoded = await ctx.decodeAudioData(await webmBlob.arrayBuffer());
-    const mono = mixToMono16k(decoded);
-    return floatTo16BitWav(mono, decoded.sampleRate);
+    return floatTo16BitWav(mixToMono(decoded), decoded.sampleRate);
   } finally {
     await ctx.close().catch(() => {});
   }
@@ -1445,10 +1626,8 @@ function speakChunksPromise(text, locale, voice, rate, pitch) {
     }
     stopSpeech();
     $('stopSpeechBtn').disabled = false;
-
     const chunks = text.match(/[^.!?।\n]+[.!?।\n]*|[^.!?।\n]+$/g) || [text];
     let idx = 0;
-
     const next = () => {
       if (idx >= chunks.length) {
         $('stopSpeechBtn').disabled = true;
@@ -1456,21 +1635,19 @@ function speakChunksPromise(text, locale, voice, rate, pitch) {
       }
       const part = chunks[idx++].trim();
       if (!part) return next();
-
       const utter = new SpeechSynthesisUtterance(part);
       utter.lang = voice?.lang || locale;
       if (voice) utter.voice = voice;
       utter.rate = rate;
       utter.pitch = pitch;
-
       utter.onend = next;
       utter.onerror = (e) => {
         $('stopSpeechBtn').disabled = true;
+        if (e?.error === 'canceled' || e?.error === 'interrupted') return resolve();
         reject(new Error(e?.error || 'Could not synthesize voice.'));
       };
       window.speechSynthesis.speak(utter);
     };
-
     next();
   });
 }
@@ -1483,12 +1660,13 @@ async function previewVoiceLive() {
     const text = await prepareTextInTtsLanguage();
     if (!text) return say('Please enter text to speak.', true);
     const locale = $('ttsLang').value;
+    if (!hasVoiceOrWarn(locale)) return;
     const voice = pickVoiceForLocale(locale);
     const rate = Number($('rateRange').value) || 1;
     const pitch = Number($('pitchRange').value) || 1;
     say(`Playing voice preview (${voice?.lang || locale})…`);
     await speakChunksPromise(text, locale, voice, rate, pitch);
-    say('Voice preview finished.');
+    say('Voice preview finished. Click "Generate Voice" to save it as a file.');
   } catch (err) {
     console.error(err);
     say(`Voice preview error: ${err?.message || 'Unknown error'}`, true);
@@ -1505,71 +1683,69 @@ async function generateAndDownloadVoice() {
 
   try {
     const text = await prepareTextInTtsLanguage();
-    if (!text) {
-      return say('Please enter or generate text first before generating voice.', true);
-    }
+    if (!text) return say('Please enter or generate text first before generating voice.', true);
 
     const format = $('audioFormat').value;
     const locale = $('ttsLang').value;
+    if (!hasVoiceOrWarn(locale)) return;
     const voice = pickVoiceForLocale(locale);
     const rate = Number($('rateRange').value) || 1;
     const pitch = Number($('pitchRange').value) || 1;
 
     if (navigator.mediaDevices && typeof navigator.mediaDevices.getDisplayMedia === 'function' && typeof MediaRecorder !== 'undefined') {
-      say(`Select this browser tab in the share prompt to record & export .${format.toUpperCase()} voice…`);
-      const stream = await navigator.mediaDevices.getDisplayMedia({
-        video: { frameRate: 5 },
-        audio: {
-          echoCancellation: false,
-          noiseSuppression: false,
-          autoGainControl: false,
-        },
-      });
+      say('A share window will open: choose "This Tab" and tick "Share tab audio", then click Share. The voice is recorded while it plays.');
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getDisplayMedia({
+          video: { frameRate: 5 },
+          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+          preferCurrentTab: true,
+        });
+      } catch (e) {
+        if (e && (e.name === 'NotAllowedError' || e.name === 'AbortError')) {
+          return say('Sharing was cancelled, so the file could not be recorded. Click Generate Voice again and choose "This Tab" with "Share tab audio" ticked. Use Preview Live Voice to just listen.', true);
+        }
+        throw e;
+      }
 
       const audioTracks = stream.getAudioTracks();
       if (!audioTracks.length) {
         stream.getTracks().forEach((t) => t.stop());
-        throw new Error('No tab audio track captured. Please check "Share tab audio" in the browser share dialog.');
+        throw new Error('No tab audio captured. Please tick "Share tab audio" in the share dialog.');
       }
 
       const audioOnlyStream = new MediaStream(audioTracks);
       const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
         ? 'audio/webm;codecs=opus'
         : (MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '');
-
-      const recorder = mimeType
-        ? new MediaRecorder(audioOnlyStream, { mimeType })
-        : new MediaRecorder(audioOnlyStream);
-
+      const recorder = mimeType ? new MediaRecorder(audioOnlyStream, { mimeType }) : new MediaRecorder(audioOnlyStream);
       const recordedChunks = [];
-      recorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) recordedChunks.push(e.data);
-      };
-
-      const stoppedPromise = new Promise((resolve) => {
-        recorder.onstop = resolve;
-      });
+      recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
+      const stoppedPromise = new Promise((resolve) => { recorder.onstop = resolve; });
 
       recorder.start();
+      say('Recording voice… keep this tab open until it finishes.');
       await speakChunksPromise(text, locale, voice, rate, pitch);
-      await new Promise((r) => setTimeout(r, 350));
+      await new Promise((r) => setTimeout(r, 450));
       recorder.stop();
       await stoppedPromise;
       stream.getTracks().forEach((t) => t.stop());
 
       const rawWebm = new Blob(recordedChunks, { type: mimeType || 'audio/webm' });
+      if (rawWebm.size < 1500) {
+        throw new Error('Recording came out empty. Make sure you shared THIS tab with audio, and the tab/system is not muted.');
+      }
       if (format === 'wav') {
         say('Encoding .WAV file…');
-        const wavBlob = await webmBlobToWavBlob(rawWebm);
-        setDownloadReady(wavBlob, 'wav');
+        setDownloadReady(await webmBlobToWavBlob(rawWebm), 'wav');
       } else {
         setDownloadReady(rawWebm, 'webm');
       }
-      say(`Voice generated in ${locale}. Ready to play and download as .${format.toUpperCase()}!`);
+      say(`Voice ready in ${locale}. Press play to check it, then click "Download Voice File" (.${format.toUpperCase()}).`);
     } else {
       say('Playing voice in browser…');
       await speakChunksPromise(text, locale, voice, rate, pitch);
-      say('Voice played. For file export, use a desktop browser supporting tab audio capture.');
+      say('Voice played. File download needs desktop Chrome or Edge (tab audio capture).');
     }
   } catch (err) {
     console.error(err);
@@ -1581,6 +1757,7 @@ async function generateAndDownloadVoice() {
   }
 }
 
+/* ---------- subtitle / text export ---------- */
 const pad = (n, l = 2) => String(Math.max(0, Math.floor(n))).padStart(l, '0');
 function ts(sec, sep) {
   const ms = Math.max(0, Math.round(sec * 1000));
@@ -1590,18 +1767,20 @@ function ts(sec, sep) {
 function buildSegmentsForText(text, isSource) {
   const clean = (text || '').trim();
   if (!clean) return [];
-  if (isSource && clean === initialSourceText && segments.length) {
-    return segments;
-  }
-  const lines = clean.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+  if (isSource && clean === initialSourceText && segments.length) return segments;
+  let lines = clean.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+  if (lines.length === 1 && clean.length > 90) lines = splitForTranslation(clean, 80);
   const startBase = segments.length ? segments[0].start : 0;
-  const endBase = segments.length ? segments[segments.length - 1].end : Math.max(2, lines.length * 3);
-  const step = Math.max(1, endBase - startBase) / lines.length;
-  return lines.map((line, i) => ({
-    start: startBase + i * step,
-    end: startBase + (i + 1) * step,
-    text: line,
-  }));
+  const endBase = segments.length ? segments[segments.length - 1].end : (audioDuration || Math.max(2, lines.length * 3));
+  const total = lines.reduce((a, l) => a + l.length, 0) || 1;
+  const span = Math.max(1, endBase - startBase);
+  let cursor = startBase;
+  return lines.map((line) => {
+    const dur = span * (line.length / total);
+    const seg = { start: cursor, end: cursor + dur, text: line };
+    cursor += dur;
+    return seg;
+  });
 }
 
 function toSRT(text, isSource) {
@@ -1618,7 +1797,7 @@ function toVTT(text, isSource) {
 
 function downloadTextFile(filename, content, mime = 'text/plain;charset=utf-8') {
   if (!content || !content.trim()) return;
-  const url = URL.createObjectURL(new Blob([content], { type: mime }));
+  const url = URL.createObjectURL(new Blob(['\ufeff' + content], { type: mime }));
   const a = document.createElement('a');
   a.href = url;
   a.download = filename;
@@ -1632,7 +1811,6 @@ async function copyText(text, doneMsg) {
   if (!text.trim()) return;
   try {
     await navigator.clipboard.writeText(text);
-    say(doneMsg);
   } catch {
     const el = document.createElement('textarea');
     el.value = text;
@@ -1640,16 +1818,19 @@ async function copyText(text, doneMsg) {
     el.select();
     document.execCommand('copy');
     el.remove();
-    say(doneMsg);
   }
+  say(doneMsg);
 }
 
+/* ---------- events ---------- */
 $('file').addEventListener('change', (e) => handleFileSelect(e.target.files[0]));
 $('clearAudioBtn').addEventListener('click', clearAudioSelection);
 $('generateTextBtn').addEventListener('click', generateTextFromAudio);
+$('micBtn').addEventListener('click', toggleMic);
+$('fixScriptBtn').addEventListener('click', convertToGurmukhi);
 $('audioLang').addEventListener('change', updateBadges);
 $('targetLang').addEventListener('change', updateBadges);
-$('ttsLang').addEventListener('change', updateBadges);
+$('ttsLang').addEventListener('change', () => { refreshVoiceList(); updateBadges(); });
 $('ttsSourcePick').addEventListener('change', syncTtsTextFromSourcePick);
 
 $('ta').addEventListener('input', onAnyTextChange);
@@ -1661,12 +1842,12 @@ $('sendToTtsBtn').addEventListener('click', () => {
   $('ttsSourcePick').value = 'translated';
   $('ttsTa').value = $('translatedTa').value;
   const code = $('targetLang').value;
-  if (SHORT_TO_TTS_LOCALE[code]) {
-    $('ttsLang').value = SHORT_TO_TTS_LOCALE[code];
-  }
+  if (SHORT_TO_TTS_LOCALE[code]) $('ttsLang').value = SHORT_TO_TTS_LOCALE[code];
+  refreshVoiceList();
   updateBadges();
   countWords('ttsTa', 'vwc');
-  say('Translated text sent to Text-to-Voice generator.');
+  say('Translated text sent to Text-to-Voice. Scroll down and click Generate Voice.');
+  $('ttsTa').scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
 
 $('copySourceBtn').addEventListener('click', () => copyText($('ta').value, 'Original text copied.'));
@@ -1680,34 +1861,39 @@ $('dlTransTxt').addEventListener('click', () => downloadTextFile(`transcript-${$
 $('dlTransSrt').addEventListener('click', () => downloadTextFile(`subtitles-${$('targetLang').value}.srt`, toSRT($('translatedTa').value, false), 'application/x-subrip;charset=utf-8'));
 $('dlTransVtt').addEventListener('click', () => downloadTextFile(`subtitles-${$('targetLang').value}.vtt`, toVTT($('translatedTa').value, false), 'text/vtt;charset=utf-8'));
 
-$('rateRange').addEventListener('input', () => {
-  $('rateVal').textContent = `${Number($('rateRange').value).toFixed(2)}x`;
-});
-$('pitchRange').addEventListener('input', () => {
-  $('pitchVal').textContent = Number($('pitchRange').value).toFixed(2);
-});
+$('rateRange').addEventListener('input', () => { $('rateVal').textContent = `${Number($('rateRange').value).toFixed(2)}x`; });
+$('pitchRange').addEventListener('input', () => { $('pitchVal').textContent = Number($('pitchRange').value).toFixed(2); });
 
 $('previewSpeechBtn').addEventListener('click', previewVoiceLive);
 $('genVoiceBtn').addEventListener('click', generateAndDownloadVoice);
 $('stopSpeechBtn').addEventListener('click', stopSpeech);
 
+// drag & drop audio anywhere on the first panel
+const dropPanel = $('file').closest('.panel');
+['dragover', 'dragenter'].forEach((ev) => dropPanel.addEventListener(ev, (e) => { e.preventDefault(); dropPanel.style.borderColor = '#ec4899'; }));
+['dragleave', 'drop'].forEach((ev) => dropPanel.addEventListener(ev, () => { dropPanel.style.borderColor = ''; }));
+dropPanel.addEventListener('drop', (e) => {
+  e.preventDefault();
+  const f = e.dataTransfer?.files?.[0];
+  if (f) handleFileSelect(f);
+});
+
 window.addEventListener('pagehide', () => {
   stopSpeech();
-  if (aiWorker) {
-    aiWorker.terminate();
-    aiWorker = null;
-  }
+  stopMic();
+  if (aiWorker) { aiWorker.terminate(); aiWorker = null; }
   if (playerUrl) URL.revokeObjectURL(playerUrl);
   if (ttsDownloadUrl) URL.revokeObjectURL(ttsDownloadUrl);
 });
 
 if ('speechSynthesis' in window) {
-  loadVoices();
-  window.speechSynthesis.onvoiceschanged = loadVoices;
+  refreshVoiceList();
+  window.speechSynthesis.onvoiceschanged = refreshVoiceList;
 }
 
 updateBadges();
 onAnyTextChange();
+
 </script>
 
 <script>
