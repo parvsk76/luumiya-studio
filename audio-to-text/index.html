@@ -32,7 +32,6 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it generate text in the same language as the uploaded audio?","acceptedAnswer":{"@type":"Answer","text":"Yes. Upload your audio, click Generate Text, and it generates text in the speaker's language when set to Auto Detect or your chosen source language."}},{"@type":"Question","name":"Can I translate the generated text into another language and download it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select your target language, click Translate Text, and download the text as TXT, SRT, or VTT."}},{"@type":"Question","name":"Can I convert text to voice in any language and download the audio file?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose your target language, generate voice in that language, preview it on the audio player, and download in your selected format such as WAV or WEBM."}},{"@type":"Question","name":"Which audio and text formats can I export?","acceptedAnswer":{"@type":"Answer","text":"You can export text as TXT, SRT, or VTT, and export generated voice audio as WAV or WEBM depending on browser support."}}]}</script>
 
 <style>
-/* Luumiya Studio – Ultimate Animated & SEO Studio Theme */
 :root{
   --bg:#050711;
   --bg-2:#0a0e1d;
@@ -88,7 +87,7 @@ body{
   min-height:100vh;
   line-height:1.72;
   color:var(--text);
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari","Noto Sans Gurmukhi",sans-serif;
   background-color:var(--bg);
   background-image:
     radial-gradient(920px 540px at 10% 6%,rgba(56,189,248,.16),transparent 60%),
@@ -113,7 +112,6 @@ a:not(.btn):not(.brand):not(.mini-item):hover{color:var(--text)}
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:14px;top:14px;background:var(--surface-solid);color:var(--text);padding:10px 16px;border-radius:10px;z-index:60;box-shadow:var(--shadow);font-weight:700}
 
-/* Top Utility Bar */
 .topbar{
   background:var(--topbar-bg);
   background-size:200% 200%;
@@ -130,7 +128,6 @@ a:not(.btn):not(.brand):not(.mini-item):hover{color:var(--text)}
 .topbar .topbar-links a,html[data-theme="light"] .topbar .topbar-links a{color:#e0e7ff !important;text-decoration:none;font-weight:600}
 .topbar .topbar-links a:hover,html[data-theme="light"] .topbar .topbar-links a:hover{color:#ffffff !important;text-decoration:underline}
 
-/* Sticky Glass Header */
 header.site{
   position:sticky;top:0;z-index:40;
   background:var(--header-bg);
@@ -181,7 +178,6 @@ nav.primary-nav a[aria-current="page"]{
 }
 .nav-toggle svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2}
 
-/* Mobile Drawer */
 .mobile-drawer{border-top:1px solid var(--border);background:var(--surface-solid);padding:14px 22px 22px;box-shadow:var(--shadow)}
 .mobile-drawer ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
 .mobile-drawer a:not(.btn){
@@ -191,7 +187,6 @@ nav.primary-nav a[aria-current="page"]{
 .mobile-drawer a:not(.btn)[aria-current="page"]{border-color:#ec4899;background:linear-gradient(135deg,rgba(99,102,241,.2),rgba(236,72,153,.18))}
 .mobile-drawer .drawer-cta{margin-top:12px;width:100%;justify-content:center}
 
-/* Typography & Layout */
 main{padding:34px 0 30px}
 h1{font-size:clamp(2.1rem,4.4vw,3.3rem);line-height:1.12;letter-spacing:-.03em;margin:.5rem 0 .9rem;font-weight:800}
 h2{font-size:1.58rem;letter-spacing:-.018em;margin:2.6rem 0 .9rem;font-weight:800}
@@ -213,7 +208,6 @@ p,li{color:var(--text)}
 }
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 0 rgba(56,189,248,.7);animation:pulseDot 2s infinite}
 
-/* Cards & Grids */
 .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .card{
   position:relative;background:var(--surface);backdrop-filter:blur(12px);
@@ -230,7 +224,6 @@ p,li{color:var(--text)}
 html[data-theme="light"] .card h3 a:hover{color:#4f46e5 !important}
 .card p{color:var(--muted);margin:.4rem 0 .8rem}
 
-/* Studio Workflow UI */
 .workflow-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 20px}
 .step-chip{
   background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px 14px;
@@ -266,7 +259,6 @@ html[data-theme="light"] .step-num{color:#4f46e5}
 .panel textarea{min-height:170px;max-width:none;width:100%;resize:vertical;line-height:1.65}
 .meta-line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
 
-/* Interactive Accordion FAQ */
 .faq-list{display:grid;gap:12px;margin-top:14px}
 details.faq-item{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);
@@ -284,7 +276,6 @@ details.faq-item summary::after{
 details.faq-item[open] summary::after{content:"−";color:#ec4899}
 details.faq-item p{margin:12px 0 2px;color:var(--muted);font-size:.96rem}
 
-/* Buttons */
 .btn,a.btn,button.btn,html[data-theme="light"] .btn,html[data-theme="light"] a.btn,html[data-theme="light"] button.btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   background:var(--grad-btn);background-size:200% auto;
@@ -309,7 +300,6 @@ details.faq-item p{margin:12px 0 2px;color:var(--muted);font-size:.96rem}
   background:var(--surface-2) !important;border-color:#4f46e5;color:var(--text) !important;-webkit-text-fill-color:var(--text);
 }
 
-/* Tool Controls & Forms */
 label{display:block;font-weight:700;margin:12px 0 6px;font-size:.95rem}
 input,select,textarea{
   font:inherit;padding:11px 14px;border-radius:11px;border:1px solid var(--border-strong);
@@ -325,7 +315,6 @@ section.card{margin-top:12px}
 .ad-slot{min-height:96px;margin:48px 0;display:flex;align-items:center;justify-content:center}
 [hidden]{display:none!important}
 
-/* Multi-Column Footer */
 footer.site{border-top:1px solid var(--border);background:var(--surface-solid);color:var(--muted);font-size:.9rem;margin-top:64px}
 .footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;padding:46px 0 34px}
 .footer-brand-desc{color:var(--muted);font-size:.9rem;margin:12px 0 14px;max-width:36ch}
@@ -340,7 +329,6 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 .footer-bottom-links a{color:var(--muted) !important;text-decoration:none}
 .footer-bottom-links a:hover{color:var(--text) !important}
 
-/* Animations */
 @keyframes gradShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @keyframes orbFloat{0%{transform:translate(0,0) scale(1)}100%{transform:translate(40px,30px) scale(1.12)}}
 @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
@@ -441,7 +429,6 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
   <progress id="prog" max="100" value="0" aria-label="Processing progress"></progress>
 
   <div class="studio-stack">
-    <!-- STEP 1: AUDIO UPLOAD -> GENERATE TEXT (SAME LANGUAGE) -->
     <div class="panel" aria-labelledby="step1Title">
       <div class="panel-head">
         <h3 id="step1Title" class="panel-title">1. Audio to Same-Language Text</h3>
@@ -454,9 +441,9 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
           <select id="audioLang">
             <option value="auto" selected>Auto Detect (Same as Voice)</option>
             <option value="hi">Hindi (हिन्दी)</option>
+            <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
             <option value="en">English</option>
             <option value="bn">Bengali (বাংলা)</option>
-            <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
             <option value="mr">Marathi (मराठी)</option>
             <option value="gu">Gujarati (ગુજરાતી)</option>
             <option value="ta">Tamil (தமிழ்)</option>
@@ -497,11 +484,10 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
       </div>
 
       <label for="ta">Generated / Editable Text (Same Language)</label>
-      <textarea id="ta" placeholder="Upload an audio file and click 'Generate Text (Same Language)', or type/paste text here…"></textarea>
+      <textarea id="ta" placeholder="Upload an audio file, select language if needed, and click 'Generate Text (Same Language)', or type/paste text here…"></textarea>
       <div id="wc" class="meta-line"><span>0 words &middot; 0 characters</span></div>
     </div>
 
-    <!-- STEP 2: TRANSLATE TEXT TO ANY LANGUAGE & DOWNLOAD -->
     <div class="panel" aria-labelledby="step2Title">
       <div class="panel-head">
         <h3 id="step2Title" class="panel-title">2. Translate Text Into Any Language &amp; Download</h3>
@@ -514,8 +500,8 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
           <select id="targetLang">
             <option value="hi" selected>Hindi (हिन्दी)</option>
             <option value="en">English</option>
-            <option value="bn">Bengali (বাংলা)</option>
             <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+            <option value="bn">Bengali (বাংলা)</option>
             <option value="mr">Marathi (मराठी)</option>
             <option value="gu">Gujarati (ગુજરાતી)</option>
             <option value="ta">Tamil (தமிழ்)</option>
@@ -550,7 +536,6 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
       <div id="twc" class="meta-line"><span>0 words &middot; 0 characters</span></div>
     </div>
 
-    <!-- STEP 3: TEXT TO VOICE (ANY LANGUAGE) + FORMAT SELECT + DOWNLOAD -->
     <div class="panel" aria-labelledby="step3Title">
       <div class="panel-head">
         <h3 id="step3Title" class="panel-title">3. Text-to-Voice Generator (Any Language) &amp; Download</h3>
@@ -571,11 +556,11 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
           <label for="ttsLang">Voice Language (Target Language)</label>
           <select id="ttsLang">
             <option value="hi-IN" selected>Hindi (hi-IN)</option>
+            <option value="pa-IN">Punjabi (pa-IN)</option>
             <option value="en-IN">English — India (en-IN)</option>
             <option value="en-US">English — US (en-US)</option>
             <option value="en-GB">English — UK (en-GB)</option>
             <option value="bn-IN">Bengali (bn-IN)</option>
-            <option value="pa-IN">Punjabi (pa-IN)</option>
             <option value="mr-IN">Marathi (mr-IN)</option>
             <option value="gu-IN">Gujarati (gu-IN)</option>
             <option value="ta-IN">Tamil (ta-IN)</option>
@@ -622,7 +607,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
       </div>
 
       <label for="ttsTa">Text for Voice Generation (Converts to Selected Language Before Generating Voice)</label>
-      <textarea id="ttsTa" placeholder="Type or edit text here, choose your language and format above, and click 'Generate Voice & Download'…"></textarea>
+      <textarea id="ttsTa" placeholder="Type or edit text here, choose your language and format above, and click 'Generate Voice (Selected Language)'…"></textarea>
       <div id="vwc" class="meta-line"><span>0 words &middot; 0 characters</span></div>
 
       <div class="row">
@@ -659,7 +644,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 
 <section class="reveal" aria-labelledby="tips"><h2 id="tips">Tips for clean transcripts, accurate translations &amp; clear voice output</h2>
 <ul>
-<li>If auto-detection misidentifies a short clip, pick the exact <strong>Audio Language</strong> before clicking <strong>Generate Text</strong>.</li>
+<li>If auto-detection misidentifies a short clip or regional accent (such as Punjabi or Hindi), pick the exact <strong>Audio Language</strong> before clicking <strong>Generate Text</strong>.</li>
 <li>For voice generation in a specific language, make sure your text is in that target language (use <strong>Translate Text</strong> first if converting from another language).</li>
 <li>Browser voice availability depends on your device and OS—test different entries in <strong>Voice Speaker / Accent</strong> and adjust speed or pitch as needed.</li>
 <li>Keep the browser tab active while generating voice audio so tab capture completes smoothly from start to finish.</li>
@@ -780,9 +765,9 @@ let busy = false;
 const LANG_LABELS = {
   auto: 'Auto Detect (Same as Voice)',
   hi: 'Hindi (हिन्दी)',
+  pa: 'Punjabi (ਪੰਜਾਬੀ)',
   en: 'English',
   bn: 'Bengali (বাংলা)',
-  pa: 'Punjabi (ਪੰਜਾਬੀ)',
   mr: 'Marathi (मराठी)',
   gu: 'Gujarati (ગુજરાતી)',
   ta: 'Tamil (தமிழ்)',
@@ -804,8 +789,8 @@ const LANG_LABELS = {
 const NLLB_CODES = {
   en: 'eng_Latn',
   hi: 'hin_Deva',
-  bn: 'ben_Beng',
   pa: 'pan_Guru',
+  bn: 'ben_Beng',
   mr: 'mar_Deva',
   gu: 'guj_Gujr',
   ta: 'tam_Taml',
@@ -826,11 +811,11 @@ const NLLB_CODES = {
 
 const TTS_LOCALE_TO_SHORT = {
   'hi-IN': 'hi',
+  'pa-IN': 'pa',
   'en-IN': 'en',
   'en-US': 'en',
   'en-GB': 'en',
   'bn-IN': 'bn',
-  'pa-IN': 'pa',
   'mr-IN': 'mr',
   'gu-IN': 'gu',
   'ta-IN': 'ta',
@@ -850,9 +835,9 @@ const TTS_LOCALE_TO_SHORT = {
 
 const SHORT_TO_TTS_LOCALE = {
   hi: 'hi-IN',
+  pa: 'pa-IN',
   en: 'en-IN',
   bn: 'bn-IN',
-  pa: 'pa-IN',
   mr: 'mr-IN',
   gu: 'gu-IN',
   ta: 'ta-IN',
@@ -869,6 +854,18 @@ const SHORT_TO_TTS_LOCALE = {
   pt: 'pt-BR',
   ru: 'ru-RU',
 };
+
+const COMMON_WHISPER_HALLUCINATIONS = [
+  'i will be there in the next video',
+  'thank you for watching',
+  'thanks for watching',
+  'subscribe to my channel',
+  'please subscribe',
+  'subtitles by',
+  'amara.org',
+  'you',
+  '.'
+];
 
 const say = (msg, isError = false) => {
   $('status').textContent = msg;
@@ -894,8 +891,7 @@ function updateBadges() {
   const tgtCode = $('targetLang').value;
   $('translatedLangBadge').textContent = `Target Language: ${LANG_LABELS[tgtCode] || tgtCode}`;
 
-  const ttsLocale = $('ttsLang').value;
-  const ttsOptText = $('ttsLang').options[$('ttsLang').selectedIndex]?.text || ttsLocale;
+  const ttsOptText = $('ttsLang').options[$('ttsLang').selectedIndex]?.text || $('ttsLang').value;
   $('ttsLangBadge').textContent = `Voice Language: ${ttsOptText}`;
 }
 
@@ -941,7 +937,6 @@ function onAnyTextChange() {
   syncButtons();
 }
 
-// --- Audio File Selection ---
 function handleFileSelect(file) {
   if (!file) return;
   const validExt = /\.(mp3|wav|m4a|ogg|webm)$/i.test(file.name);
@@ -992,7 +987,16 @@ function mixToMono16k(buf) {
   return mono;
 }
 
-// --- Step 1: Generate Text in Same Language ---
+function isLikelyHallucination(text, chosenLang) {
+  const clean = (text || '').trim().toLowerCase().replace(/[.!?]+$/g, '');
+  if (!clean) return true;
+  if (COMMON_WHISPER_HALLUCINATIONS.includes(clean)) return true;
+  if ((chosenLang === 'hi' || chosenLang === 'pa') && /^[a-z0-9\s',.-]+$/i.test(clean) && clean.split(/\s+/).length >= 3) {
+    return true;
+  }
+  return false;
+}
+
 async function generateTextFromAudio() {
   if (!selectedFile || busy) return;
   busy = true;
@@ -1001,8 +1005,8 @@ async function generateTextFromAudio() {
 
   let ctx = null;
   try {
-    say('Loading multilingual speech recognition model…');
-    asr ??= await pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny', {
+    say('Loading speech recognition model (whisper-base for better multilingual accuracy)…');
+    asr ??= await pipeline('automatic-speech-recognition', 'Xenova/whisper-base', {
       progress_callback: (p) => {
         if (p?.status === 'progress' && typeof p.progress === 'number') {
           $('prog').value = Math.round(p.progress);
@@ -1017,6 +1021,18 @@ async function generateTextFromAudio() {
     const pcm = mixToMono16k(buf);
     const duration = buf.duration;
 
+    let peak = 0;
+    for (let i = 0; i < pcm.length; i++) {
+      const abs = Math.abs(pcm[i]);
+      if (abs > peak) peak = abs;
+    }
+    if (peak > 0 && peak < 0.25) {
+      const gain = Math.min(4, 0.7 / peak);
+      for (let i = 0; i < pcm.length; i++) {
+        pcm[i] = Math.max(-1, Math.min(1, pcm[i] * gain));
+      }
+    }
+
     const chosenLang = $('audioLang').value;
     const opts = {
       return_timestamps: true,
@@ -1024,6 +1040,7 @@ async function generateTextFromAudio() {
       stride_length_s: 5,
       task: 'transcribe',
     };
+
     if (chosenLang && chosenLang !== 'auto') {
       opts.language = chosenLang;
       detectedLang = chosenLang;
@@ -1032,7 +1049,20 @@ async function generateTextFromAudio() {
     }
 
     say('Generating text in the voice language…');
-    const r = await asr(pcm, opts);
+    let r = await asr(pcm, opts);
+    let rawText = (r?.text || '').trim();
+
+    if ((!chosenLang || chosenLang === 'auto') && isLikelyHallucination(rawText, 'auto')) {
+      say('Auto-detect was uncertain; trying Hindi speech pass…');
+      const hiResult = await asr(pcm, { ...opts, language: 'hi' });
+      const hiText = (hiResult?.text || '').trim();
+      if (hiText && !isLikelyHallucination(hiText, 'hi')) {
+        r = hiResult;
+        detectedLang = 'hi';
+        rawText = hiText;
+      }
+    }
+
     if (r?.language) {
       detectedLang = r.language;
     }
@@ -1046,11 +1076,18 @@ async function generateTextFromAudio() {
       }))
       .filter((s) => s.text);
 
-    if (!segments.length && (r.text || '').trim()) {
-      segments = [{ start: 0, end: duration || 3, text: r.text.trim() }];
+    if (!segments.length && rawText) {
+      segments = [{ start: 0, end: duration || 3, text: rawText }];
     }
 
     initialSourceText = segments.map((s) => s.text).join(' ').trim();
+    if (!initialSourceText || isLikelyHallucination(initialSourceText, chosenLang)) {
+      $('ta').value = '';
+      onAnyTextChange();
+      say('Could not clearly detect speech in this clip. Try selecting Punjabi or Hindi in "Audio Language" and click Generate Text again.', true);
+      return;
+    }
+
     $('ta').value = initialSourceText;
     if ($('ttsSourcePick').value === 'source') {
       $('ttsTa').value = initialSourceText;
@@ -1069,11 +1106,10 @@ async function generateTextFromAudio() {
   }
 }
 
-// --- Step 2: Translate Text Into Any Language ---
 function guessShortLang(text) {
   if (/[\u0900-\u097F]/.test(text)) return 'hi';
-  if (/[\u0980-\u09FF]/.test(text)) return 'bn';
   if (/[\u0A00-\u0A7F]/.test(text)) return 'pa';
+  if (/[\u0980-\u09FF]/.test(text)) return 'bn';
   if (/[\u0A80-\u0AFF]/.test(text)) return 'gu';
   if (/[\u0B80-\u0BFF]/.test(text)) return 'ta';
   if (/[\u0C00-\u0C7F]/.test(text)) return 'te';
@@ -1143,7 +1179,6 @@ async function translateCurrentText() {
     const finalTranslated = results.join('\n').trim();
     $('translatedTa').value = finalTranslated;
 
-    // Auto-sync TTS language to translated language
     if (SHORT_TO_TTS_LOCALE[tgtCode]) {
       $('ttsLang').value = SHORT_TO_TTS_LOCALE[tgtCode];
       updateBadges();
@@ -1164,7 +1199,6 @@ async function translateCurrentText() {
   }
 }
 
-// --- Step 3: Text to Voice (Any Language) + Download in Selected Format ---
 function loadVoices() {
   if (!('speechSynthesis' in window)) return;
   availableVoices = window.speechSynthesis.getVoices() || [];
@@ -1248,8 +1282,8 @@ function floatTo16BitWav(samples, sampleRate) {
   writeStr(8, 'WAVE');
   writeStr(12, 'fmt ');
   view.setUint32(16, 16, true);
-  view.setUint16(20, 1, true); // PCM
-  view.setUint16(22, 1, true); // mono
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
   view.setUint32(24, sampleRate, true);
   view.setUint32(28, sampleRate * 2, true);
   view.setUint16(32, 2, true);
@@ -1349,7 +1383,7 @@ async function generateAndDownloadVoice() {
       return say('Please enter or generate text first before generating voice.', true);
     }
 
-    const format = $('audioFormat').value; // 'wav' | 'webm'
+    const format = $('audioFormat').value;
     const locale = $('ttsLang').value;
     const voice = pickVoiceForLocale(locale);
     const rate = Number($('rateRange').value) || 1;
@@ -1421,7 +1455,6 @@ async function generateAndDownloadVoice() {
   }
 }
 
-// --- Subtitle & Text Downloads ---
 const pad = (n, l = 2) => String(Math.max(0, Math.floor(n))).padStart(l, '0');
 function ts(sec, sep) {
   const ms = Math.max(0, Math.round(sec * 1000));
@@ -1485,7 +1518,6 @@ async function copyText(text, doneMsg) {
   }
 }
 
-// --- Bind Events ---
 $('file').addEventListener('change', (e) => handleFileSelect(e.target.files[0]));
 $('clearAudioBtn').addEventListener('click', clearAudioSelection);
 $('generateTextBtn').addEventListener('click', generateTextFromAudio);
