@@ -45,10 +45,8 @@
   --radius:20px;
   --radius-sm:13px;
   --shadow:0 24px 55px -20px rgba(0,0,0,.85);
-  --glow:0 0 45px -10px rgba(99,102,241,.48);
   --grad:linear-gradient(135deg,#38bdf8 0%,#818cf8 45%,#ec4899 100%);
   --grad-btn:linear-gradient(135deg,#4f46e5 0%,#9333ea 52%,#ec4899 100%);
-  --ease:cubic-bezier(.22,1,.36,1);
 }
 html[data-theme="light"]{
   --bg:#f4f7ff;
@@ -63,7 +61,6 @@ html[data-theme="light"]{
   --border:rgba(79,70,229,.20);
   --border-strong:rgba(79,70,229,.36);
   --shadow:0 20px 45px -20px rgba(30,27,75,.14);
-  --glow:0 12px 35px -12px rgba(79,70,229,.22);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -125,7 +122,6 @@ p,li{color:var(--text)}
 .crumbs a{color:var(--muted) !important;text-decoration:none;font-weight:600}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 15px;border:1px solid var(--border-strong);border-radius:999px;font-size:.84rem;font-weight:700;color:var(--text);background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(236,72,153,.14))}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#38bdf8;animation:pulseDot 2s infinite}
-.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .card{position:relative;background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);overflow:hidden;margin-top:12px}
 .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);opacity:.78}
 .workflow-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 20px}
@@ -191,7 +187,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 <div class="topbar" role="region" aria-label="Studio status and quick links">
   <div class="wrap topbar-inner">
     <div class="topbar-pills">
-      <span class="topbar-pill"><span class="dot" aria-hidden="true"></span>Any-Language Audio to Text &middot; Translate &middot; Text to Voice</span>
+      <span class="topbar-pill"><span class="dot" aria-hidden="true"></span>Fast Cloud AI &middot; Translate &middot; Text to Voice</span>
       <span class="topbar-pill">TXT &middot; SRT &middot; VTT &middot; WAV &middot; WEBM Export</span>
     </div>
     <div class="topbar-links">
@@ -247,7 +243,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 
 <main id="main-content"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Audio to Text</span></nav>
-<span class="eyebrow">Any-Language Speech &middot; Translate &middot; Text-to-Voice + Download</span>
+<span class="eyebrow">Fast Cloud Speech &middot; Translate &middot; Text-to-Voice + Download</span>
 <h1>AI Audio-to-Text, Translator &amp; Text-to-Voice Studio</h1>
 <p class="lead">Upload audio in any language, click Generate Text to get text in that same language, translate into any language, and convert text to downloadable voice in your selected language and format.</p>
 
@@ -310,18 +306,18 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
           </select>
         </div>
         <div>
-          <label for="file">Upload Audio File (MP3, WAV, M4A, OGG, WEBM — max 50 MB)</label>
+          <label for="file">Upload Audio File (MP3, WAV, M4A, OGG, WEBM — max 25 MB)</label>
           <input id="file" type="file" accept=".mp3,.wav,.m4a,.ogg,.opus,.webm,.aac,.flac,audio/*">
         </div>
         <div>
-          <label for="modelQuality">Accuracy Mode</label>
-          <select id="modelQuality">
-            <option value="base" selected>Fast &amp; Balanced (faster download, good accuracy)</option>
-            <option value="small">High Accuracy (recommended for Hindi / Punjabi, larger model)</option>
+          <label for="engineMode">Transcription Engine</label>
+          <select id="engineMode">
+            <option value="cloud" selected>Fast Cloud AI (recommended, no browser hang)</option>
+            <option value="browser">Browser AI (offline fallback, slower on long audio)</option>
           </select>
         </div>
       </div>
-      <p class="hint">Tip: for Hindi or Punjabi audio, select <strong>Hindi</strong> or <strong>Punjabi</strong> explicitly and choose <strong>High Accuracy</strong> for best results.</p>
+      <p class="hint">Tip: Select <strong>Hindi</strong> or <strong>Punjabi</strong> when known for fast and accurate same-language text.</p>
 
       <div id="filePill" class="file-pill" hidden>
         <div><strong id="fileName"></strong> <span id="fileSize" class="status"></span></div>
@@ -340,7 +336,6 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       </div>
 
       <div id="notice" class="notice" role="status" hidden></div>
-      <div class="row"><button class="btn" id="fixScriptBtn" type="button" hidden>Convert to Gurmukhi (ਪੰਜਾਬੀ)</button></div>
       <label for="ta">Generated / Editable Text (Same Language)</label>
       <textarea id="ta" placeholder="Upload an audio file, select language if needed, and click 'Generate Text (Same Language)', or type/paste text here…"></textarea>
       <div id="wc" class="meta-line"><span>0 words &middot; 0 characters</span></div>
@@ -381,7 +376,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
         <div>
           <label for="translateEngine">Translation Engine</label>
           <select id="translateEngine">
-            <option value="online" selected>Online (fast, good for short/medium text)</option>
+            <option value="online" selected>Fast Online Translation</option>
             <option value="ai">Offline AI (NLLB-200 model, one-time download)</option>
           </select>
         </div>
@@ -488,15 +483,19 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 </section>
 
 <section class="card" aria-labelledby="faq">
-  <h2 id="faq">Troubleshooting &amp; Frequently Asked Questions</h2>
+  <h2 id="faq">Creator Guide &amp; Frequently Asked Questions</h2>
   <div class="faq-list">
     <details class="faq-item" open>
-      <summary>Why does transcription fail or return empty text on long Hindi/book audio?</summary>
-      <p>Long audio clips with background music or long pauses can cause Whisper chunks to repeat or skip. Select <strong>Hindi (हिन्दी)</strong> explicitly in Audio Language, use <strong>High Accuracy</strong> mode, or split long recordings into 2–5 minute clips.</p>
+      <summary>How does Fast Cloud AI work without hanging my browser?</summary>
+      <p>Your audio file is sent securely over HTTPS to our Cloudflare Worker endpoint (`luumiya-audio-api.parvsk76.workers.dev`), transcribed via cloud speech AI, and returned as text and timed segments—keeping your browser tab fast and responsive.</p>
     </details>
     <details class="faq-item">
-      <summary>Why is Hindi voice (hi-IN) missing in Text-to-Voice?</summary>
-      <p>Browser voices come from your operating system. On Windows, open Settings &rarr; Time &amp; language &rarr; Speech &rarr; Add voices and install Hindi, or use <strong>Preview Live Voice</strong> / <strong>Generate Voice</strong> with an available voice in the dropdown.</p>
+      <summary>Which audio files and languages are supported?</summary>
+      <p>Upload MP3, WAV, M4A, OGG, OPUS, WEBM, AAC, or FLAC files up to 25 MB across Hindi, Punjabi, English, and many Indian and global languages, then export TXT, SRT, VTT, WAV, or WEBM.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What should I keep in mind regarding copyright and privacy?</summary>
+      <p>Only process audio and text that you own or have permission to use. Please review our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms">Terms of Service</a> for data handling details.</p>
     </details>
   </div>
 </section>
@@ -512,8 +511,8 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
           </span>
           <span class="brand-text">Luumiya Studio</span>
         </a>
-        <p class="footer-brand-desc">Browser-based AI tools for audio transcription, translation, text-to-voice generation, voice cleaning, and background removal.</p>
-        <p class="footer-meta">Publisher: Parveen Kumar &middot; Hansi, Haryana, India</p>
+        <p class="footer-brand-desc">Fast browser-based AI tools for audio transcription, translation, text-to-voice generation, voice cleaning, and background removal.</p>
+        <p class="footer-meta">Publisher: Parveen Kumar &middot; India</p>
       </div>
       <div class="footer-col">
         <h4>AI Tools</h4>
@@ -558,6 +557,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 if (!window.__LUUMIYA_AT_INIT__) {
 window.__LUUMIYA_AT_INIT__ = true;
 
+const WORKER_TRANSCRIBE_URL = 'https://luumiya-audio-api.parvsk76.workers.dev';
 const $ = (id) => document.getElementById(id);
 
 let selectedFile = null;
@@ -612,17 +612,6 @@ const LANG_SCRIPT = {
   en: 'latn', es: 'latn', fr: 'latn', de: 'latn', pt: 'latn',
 };
 
-const SCRIPT_NAMES = {
-  latn: 'Latin', deva: 'Devanagari', guru: 'Gurmukhi', arab: 'Arabic/Urdu', beng: 'Bengali',
-  gujr: 'Gujarati', taml: 'Tamil', telu: 'Telugu', knda: 'Kannada', mlym: 'Malayalam', jpan: 'Japanese',
-  hang: 'Korean', hani: 'Chinese', cyrl: 'Cyrillic',
-};
-
-const COMMON_WHISPER_HALLUCINATIONS = [
-  'i will be there in the next video', 'thank you for watching', 'thanks for watching',
-  'subscribe to my channel', 'please subscribe', 'subtitles by', 'amara.org', 'you', '.',
-];
-
 function dominantScript(text) {
   const counts = { latn: 0, deva: 0, guru: 0, arab: 0, beng: 0, gujr: 0, taml: 0, telu: 0, knda: 0, mlym: 0, jpan: 0, hang: 0, hani: 0, cyrl: 0 };
   let total = 0;
@@ -669,48 +658,8 @@ function getAiWorker() {
   const workerCode = `
     import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/+esm';
     env.allowLocalModels = false;
-    const asrPipes = {};
+    let asrPipe = null;
     let transPipe = null;
-
-    function collapseRepeatedTokens(text) {
-      if (!text) return '';
-      const words = text.trim().split(/\\s+/);
-      const out = [];
-      let streak = 0;
-      for (const w of words) {
-        const prev = out[out.length - 1];
-        if (prev && prev.toLowerCase() === w.toLowerCase()) {
-          streak += 1;
-          if (streak >= 2) continue;
-        } else {
-          streak = 0;
-        }
-        out.push(w);
-      }
-      return out.join(' ');
-    }
-
-    async function loadAsr(modelId, onStatus, onProgress) {
-      if (asrPipes[modelId]) return asrPipes[modelId];
-      onStatus('Downloading speech AI model (one-time, cached for next visits)…');
-      try {
-        asrPipes[modelId] = await pipeline('automatic-speech-recognition', modelId, {
-          dtype: 'q8',
-          progress_callback: (p) => {
-            if (p && p.status === 'progress' && typeof p.progress === 'number') onProgress(Math.round(p.progress));
-          },
-        });
-        return asrPipes[modelId];
-      } catch (_) {
-        asrPipes[modelId] = await pipeline('automatic-speech-recognition', modelId, {
-          dtype: 'fp32',
-          progress_callback: (p) => {
-            if (p && p.status === 'progress' && typeof p.progress === 'number') onProgress(Math.round(p.progress));
-          },
-        });
-        return asrPipes[modelId];
-      }
-    }
 
     self.onmessage = async (e) => {
       const { id, type, payload } = e.data;
@@ -718,32 +667,24 @@ function getAiWorker() {
       const sendProg = (value) => self.postMessage({ id, type: 'progress', value });
       try {
         if (type === 'transcribe') {
-          const modelId = payload.model === 'small' ? 'Xenova/whisper-small' : 'Xenova/whisper-base';
-          const pipe = await loadAsr(modelId, sendStatus, sendProg);
-          sendStatus('Transcribing your audio… please keep this tab open.');
-          const pcm = new Float32Array(payload.pcmBuffer);
-          const opts = {
-            return_timestamps: true,
-            chunk_length_s: 25,
-            stride_length_s: 4,
-            task: 'transcribe',
-            repetition_penalty: 1.25,
-            no_repeat_ngram_size: 3,
-          };
-          if (payload.language && payload.language !== 'auto') {
-            opts.language = payload.language;
+          if (!asrPipe) {
+            sendStatus('Loading browser speech model (one-time download)…');
+            asrPipe = await pipeline('automatic-speech-recognition', 'Xenova/whisper-base', {
+              dtype: 'q8',
+              progress_callback: (p) => {
+                if (p && p.status === 'progress' && typeof p.progress === 'number') sendProg(Math.round(p.progress));
+              },
+            });
           }
-          const res = await pipe(pcm, opts);
-          const chunks = (res.chunks || []).map((c) => ({
-            start: c.timestamp?.[0] ?? 0,
-            end: c.timestamp?.[1] ?? ((c.timestamp?.[0] ?? 0) + 2.5),
-            text: collapseRepeatedTokens((c.text || '').trim()),
-          })).filter((c) => c.text);
-          const cleanText = collapseRepeatedTokens((res.text || '').trim());
-          self.postMessage({ id, type: 'result', data: { text: cleanText, chunks, language: res.language || '' } });
+          sendStatus('Transcribing in browser…');
+          const pcm = new Float32Array(payload.pcmBuffer);
+          const opts = { return_timestamps: false, chunk_length_s: 25, stride_length_s: 4, task: 'transcribe' };
+          if (payload.language && payload.language !== 'auto') opts.language = payload.language;
+          const res = await asrPipe(pcm, opts);
+          self.postMessage({ id, type: 'result', data: { text: (res.text || '').trim(), segments: [] } });
         } else if (type === 'translate') {
           if (!transPipe) {
-            sendStatus('Downloading translation AI (one-time, cached)…');
+            sendStatus('Downloading offline translation model (one-time)…');
             transPipe = await pipeline('translation', 'Xenova/nllb-200-distilled-600M', {
               dtype: 'q8',
               progress_callback: (p) => {
@@ -787,7 +728,7 @@ function getAiWorker() {
     }
   };
   aiWorker.onerror = (ev) => {
-    const err = new Error(ev?.message || 'AI engine failed to start. Check your internet connection and try again.');
+    const err = new Error(ev?.message || 'AI worker failed');
     for (const job of pendingWorkerJobs.values()) job.reject(err);
     pendingWorkerJobs.clear();
     try { aiWorker.terminate(); } catch (_) {}
@@ -845,7 +786,6 @@ function syncButtons() {
   $('dlSourceTxt').disabled = !hasSource;
   $('dlSourceSrt').disabled = !hasSource;
   $('dlSourceVtt').disabled = !hasSource;
-  $('fixScriptBtn').disabled = busy;
 
   $('translateBtn').disabled = !hasSource || busy;
   $('copyTranslatedBtn').disabled = !hasTranslated;
@@ -870,11 +810,6 @@ function onAnyTextChange() {
   syncButtons();
 }
 
-function resetTranscriptState() {
-  hideNotice();
-  $('fixScriptBtn').hidden = true;
-}
-
 function handleFileSelect(file) {
   if (!file) return;
   const validExt = /\.(mp3|wav|m4a|ogg|opus|webm|aac|flac)$/i.test(file.name);
@@ -882,8 +817,8 @@ function handleFileSelect(file) {
   if (!validExt && !validMime) {
     return say('Please choose an MP3, WAV, M4A, OGG, WEBM, AAC or FLAC audio file.', true);
   }
-  if (file.size > 50 * 1024 * 1024) {
-    return say('This file is larger than 50 MB. Please choose a file under 50 MB.', true);
+  if (file.size > 25 * 1024 * 1024) {
+    return say('This file is larger than 25 MB. Please choose a file under 25 MB.', true);
   }
   selectedFile = file;
   if (playerUrl) URL.revokeObjectURL(playerUrl);
@@ -893,9 +828,9 @@ function handleFileSelect(file) {
   $('fileSize').textContent = `(${fmtBytes(file.size)})`;
   $('filePill').hidden = false;
   setProgress(0);
-  resetTranscriptState();
+  hideNotice();
   syncButtons();
-  say('Audio ready. Select the spoken language (best accuracy) and click "Generate Text".');
+  say('Audio ready. Click "Generate Text (Same Language)".');
 }
 
 function clearAudioSelection() {
@@ -905,9 +840,29 @@ function clearAudioSelection() {
   if (playerUrl) { URL.revokeObjectURL(playerUrl); playerUrl = null; }
   $('player').removeAttribute('src');
   setProgress(0);
-  resetTranscriptState();
+  hideNotice();
   syncButtons();
   say('Audio cleared.');
+}
+
+async function transcribeViaCloudWorker(file, language) {
+  const fd = new FormData();
+  fd.append('file', file, file.name || 'audio.mp3');
+  if (language && language !== 'auto') fd.append('language', language);
+
+  const resp = await fetch(WORKER_TRANSCRIBE_URL, {
+    method: 'POST',
+    body: fd,
+  });
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok) {
+    throw new Error(data?.error || `Cloud transcription error (${resp.status})`);
+  }
+  return {
+    text: String(data?.text || '').trim(),
+    language: String(data?.language || language || '').trim(),
+    segments: Array.isArray(data?.segments) ? data.segments : [],
+  };
 }
 
 function mixToMono(buf) {
@@ -922,45 +877,27 @@ function mixToMono(buf) {
   return mono;
 }
 
-function hasSevereWordLoop(text) {
-  const words = (text || '').trim().split(/\s+/).filter(Boolean);
-  if (words.length < 6) return false;
-  const freq = new Map();
-  for (const w of words) {
-    const k = w.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
-    if (!k) continue;
-    freq.set(k, (freq.get(k) || 0) + 1);
+async function transcribeInBrowserFallback(file, language) {
+  let ctx = null;
+  try {
+    say('Decoding audio for browser AI…');
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    ctx = new AudioCtx({ sampleRate: 16000 });
+    const buf = await ctx.decodeAudioData(await file.arrayBuffer());
+    audioDuration = buf.duration || 0;
+    const pcm = new Float32Array(mixToMono(buf));
+    const copy = pcm.slice();
+    setProgress(0);
+    return await runWorkerTask(
+      'transcribe',
+      { pcmBuffer: copy.buffer, language },
+      [copy.buffer],
+      (v) => { setProgress(v); say(`Downloading browser speech model: ${v}%`); },
+      (st) => { say(st); if (/Transcribing/.test(st)) setIndeterminate(); }
+    );
+  } finally {
+    if (ctx) await ctx.close().catch(() => {});
   }
-  let maxCount = 0;
-  for (const count of freq.values()) if (count > maxCount) maxCount = count;
-  return maxCount >= 5 && maxCount / words.length > 0.45;
-}
-
-function judge(text, lang) {
-  const clean = (text || '').trim();
-  if (!clean) return 'empty';
-  const lower = clean.toLowerCase().replace(/[.!?]+$/g, '');
-  if (COMMON_WHISPER_HALLUCINATIONS.includes(lower)) return 'empty';
-  if (hasSevereWordLoop(clean)) return 'loop';
-  const expected = LANG_SCRIPT[lang];
-  if (!expected) return 'ok';
-  const actual = dominantScript(clean);
-  if (expected !== 'latn' && actual === 'latn' && clean.split(/\s+/).length >= 3) return 'latin';
-  if (expected === actual) return 'ok';
-  if (lang === 'ja' && actual === 'hani') return 'ok';
-  return 'script';
-}
-
-function transcribe(pcm, language, model) {
-  const copy = pcm.slice();
-  setProgress(0);
-  return runWorkerTask(
-    'transcribe',
-    { pcmBuffer: copy.buffer, language, model },
-    [copy.buffer],
-    (v) => { setProgress(v); say(`Downloading speech AI model (first time only): ${v}%`); },
-    (st) => { say(st); if (/Transcribing/.test(st)) setIndeterminate(); }
-  );
 }
 
 async function generateTextFromAudio() {
@@ -968,92 +905,57 @@ async function generateTextFromAudio() {
   if (micOn) stopMic();
   busy = true;
   syncButtons();
-  resetTranscriptState();
-  setProgress(3);
+  hideNotice();
 
-  let ctx = null;
   try {
-    say('Reading audio file…');
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    ctx = new AudioCtx({ sampleRate: 16000 });
-    const buf = await ctx.decodeAudioData(await selectedFile.arrayBuffer());
-    const pcm = new Float32Array(mixToMono(buf));
-    audioDuration = buf.duration;
+    const chosenLang = $('audioLang').value;
+    const engine = $('engineMode').value;
+    let result;
 
-    let peak = 0;
-    for (let i = 0; i < pcm.length; i++) {
-      const abs = Math.abs(pcm[i]);
-      if (abs > peak) peak = abs;
-    }
-    if (peak > 0 && peak < 0.5) {
-      const gain = Math.min(6, 0.8 / peak);
-      for (let i = 0; i < pcm.length; i++) pcm[i] = Math.max(-1, Math.min(1, pcm[i] * gain));
-    }
-
-    const chosen = $('audioLang').value;
-    let model = $('modelQuality').value;
-    let used = chosen;
-
-    let r = await transcribe(pcm, chosen, model);
-    let text = (r?.text || '').trim();
-    let verdict = judge(text, chosen);
-
-    if (chosen === 'auto' && verdict !== 'ok') {
-      for (const l of ['hi', 'pa']) {
-        say(`Auto-detect was unsure. Trying ${LANG_LABELS[l]}…`);
-        const rr = await transcribe(pcm, l, model);
-        const t = (rr?.text || '').trim();
-        if (judge(t, l) === 'ok') { r = rr; text = t; verdict = 'ok'; used = l; break; }
+    if (engine === 'cloud' && WORKER_TRANSCRIBE_URL) {
+      setIndeterminate();
+      say('Uploading & transcribing with Fast Cloud AI…');
+      try {
+        result = await transcribeViaCloudWorker(selectedFile, chosenLang);
+      } catch (cloudErr) {
+        showNotice(`Cloud AI note: ${cloudErr.message}. Trying browser fallback…`);
+        result = await transcribeInBrowserFallback(selectedFile, chosenLang);
       }
+    } else {
+      result = await transcribeInBrowserFallback(selectedFile, chosenLang);
     }
 
-    if (verdict !== 'ok' && model === 'base') {
-      say('Fast model result was weak. Retrying with High Accuracy model…');
-      model = 'small';
-      $('modelQuality').value = 'small';
-      const lang = used === 'auto' ? 'auto' : used;
-      r = await transcribe(pcm, lang, model);
-      text = (r?.text || '').trim();
-      verdict = judge(text, lang);
-    }
-
-    if (verdict === 'empty' || verdict === 'loop' || verdict === 'latin') {
-      $('ta').value = '';
-      segments = [];
-      initialSourceText = '';
-      onAnyTextChange();
-      showNotice('Speech was not recognised clearly. Select the exact Audio Language (e.g., Hindi) instead of Auto, try High Accuracy mode, or use a cleaner/shorter audio clip.');
-      say('Could not get a reliable transcript from this clip.', true);
+    const text = String(result?.text || '').trim();
+    if (!text) {
+      say('No speech text was returned from this audio file.', true);
       return;
     }
 
-    detectedLang = chosen !== 'auto' ? chosen : (used !== 'auto' ? used : resolveSourceLang(text, ''));
+    segments = Array.isArray(result.segments)
+      ? result.segments.filter((s) => s && s.text).map((s) => ({
+          start: Number(s.start) || 0,
+          end: Number(s.end) || ((Number(s.start) || 0) + 2.5),
+          text: String(s.text).trim(),
+        }))
+      : [];
+    if (segments.length) {
+      audioDuration = Math.max(audioDuration, segments[segments.length - 1].end || 0);
+    }
+
+    detectedLang = chosenLang !== 'auto'
+      ? chosenLang
+      : resolveSourceLang(text, result?.language || '');
     updateBadges();
 
-    segments = (r.chunks || []).filter((c) => c.text && !hasSevereWordLoop(c.text));
-    if (!segments.length) segments = [{ start: 0, end: audioDuration || 3, text }];
-    initialSourceText = segments.map((s) => s.text).join(' ').trim();
-    $('ta').value = initialSourceText;
+    initialSourceText = text;
+    $('ta').value = text;
     setProgress(100);
     onAnyTextChange();
-
-    const actualScript = dominantScript(initialSourceText);
-    if (verdict === 'script') {
-      if (detectedLang === 'pa' && actualScript === 'arab') {
-        $('fixScriptBtn').hidden = false;
-        showNotice('Punjabi speech came out in Shahmukhi script. Click "Convert to Gurmukhi" below to get Punjabi (ਪੰਜਾਬੀ) script.');
-      } else {
-        showNotice(`Text came out in ${SCRIPT_NAMES[actualScript] || 'another'} script for ${LANG_LABELS[detectedLang] || 'this language'}. You can edit it or re-run with exact Audio Language.`);
-      }
-      say('Text generated. Please review the note below.');
-    } else {
-      say(`Text generated in ${LANG_LABELS[detectedLang] || 'the spoken language'}. You can now edit, translate or download it.`);
-    }
+    say(`Text generated in ${LANG_LABELS[detectedLang] || 'the spoken language'}. Ready to edit, translate, or download.`);
   } catch (err) {
     console.error(err);
-    say(`Could not generate text: ${err?.message || 'Unknown error'}. Check internet connection or try Chrome/Edge.`, true);
+    say(`Could not generate text: ${err?.message || 'Unknown error'}`, true);
   } finally {
-    if (ctx) await ctx.close().catch(() => {});
     setProgress(0);
     busy = false;
     syncButtons();
@@ -1141,7 +1043,7 @@ async function translateAI(text, src, tgt) {
     'translate',
     { text, srcNllb, tgtNllb },
     [],
-    (v) => { setProgress(v); say(`Downloading translation AI (first time only): ${v}%`); },
+    (v) => { setProgress(v); say(`Downloading offline translation model: ${v}%`); },
     (st) => { say(st); if (/^Translating/.test(st)) setIndeterminate(); }
   );
   if (!out?.translated) throw new Error('Empty translation returned');
@@ -1219,37 +1121,6 @@ async function translateCurrentText() {
   } catch (err) {
     setProgress(0);
     say(`Translation error: ${err?.message || 'Unknown error'}. Try switching "Translation Engine".`, true);
-  } finally {
-    setProgress(0);
-    busy = false;
-    syncButtons();
-  }
-}
-
-async function convertToGurmukhi() {
-  const txt = $('ta').value.trim();
-  if (!txt || busy) return;
-  busy = true;
-  syncButtons();
-  try {
-    say('Converting to Gurmukhi (Punjabi script)…');
-    const chunks = splitForTranslation(txt, 350);
-    const out = [];
-    for (let i = 0; i < chunks.length; i++) {
-      setProgress(Math.round(((i + 0.5) / chunks.length) * 100));
-      out.push(await translatePiece(chunks[i], 'ur', 'pa', 'ai'));
-    }
-    const converted = out.join('\n').trim();
-    $('ta').value = converted;
-    initialSourceText = converted;
-    detectedLang = 'pa';
-    $('fixScriptBtn').hidden = true;
-    hideNotice();
-    updateBadges();
-    onAnyTextChange();
-    say('Converted to Gurmukhi.');
-  } catch (err) {
-    say(`Conversion failed: ${err?.message || 'Unknown error'}`, true);
   } finally {
     setProgress(0);
     busy = false;
@@ -1550,7 +1421,6 @@ $('file').addEventListener('change', (e) => handleFileSelect(e.target.files[0]))
 $('clearAudioBtn').addEventListener('click', clearAudioSelection);
 $('generateTextBtn').addEventListener('click', generateTextFromAudio);
 $('micBtn').addEventListener('click', toggleMic);
-$('fixScriptBtn').addEventListener('click', convertToGurmukhi);
 $('audioLang').addEventListener('change', updateBadges);
 $('targetLang').addEventListener('change', updateBadges);
 $('ttsLang').addEventListener('change', () => { refreshVoiceList(); updateBadges(); });
