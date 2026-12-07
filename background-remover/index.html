@@ -608,7 +608,7 @@ const status = $('status'), prog = $('prog'), dz = $('dz'), out = $('out'), befo
 const fileInfo = $('fileInfo'), fileNameEl = $('fileName'), fileMetaEl = $('fileMeta'), removeImgBtn = $('removeImg'), fastModeEl = $('fastMode');
 const resultLoader = $('resultLoader'), loaderTitle = $('loaderTitle'), loaderSub = $('loaderSub');
 
-let beforeUrl = null, resultUrl = null, hfSegmenter = null;
+let beforeUrl = null, resultUrl = null, removeBgFn = null;
 let baseName = 'luumiya-background-removed', busy = false, jobId = 0, timerId = null;
 
 const say = (msg, isError = false) => { status.textContent = msg; status.classList.toggle('error', isError); };
@@ -689,63 +689,17 @@ function clearSelection() {
   say('');
 }
 
-async function removeWithTransformers(file, currentJob) {
-  const { pipeline, RawImage, env } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/+esm');
-  if (env?.backends?.onnx?.wasm) {
-    env.backends.onnx.wasm.numThreads = 1;
-    env.backends.onnx.wasm.proxy = false;
-  }
-  hfSegmenter ??= await pipeline('image-segmentation', 'Xenova/rmbg-1.4', {
-    device: 'wasm',
-    dtype: 'q8',
-    progress_callback: (p) => {
-      if (currentJob !== jobId) return;
-      if (p?.status === 'progress' && typeof p.progress === 'number') {
-        prog.max = 100;
-        prog.value = Math.max(prog.value, Math.min(85, Math.round(p.progress)));
-      }
-      loaderTitle.textContent = 'Loading AI model…';
-      say('Loading local AI model…');
-    },
-  });
-
-  const fileUrl = URL.createObjectURL(file);
+async function getRemover() {
+  if (removeBgFn) return removeBgFn;
   try {
-    const image = await RawImage.fromURL(fileUrl);
-    if (currentJob !== jobId) return null;
-    loaderTitle.textContent = 'Removing background…';
-    say('Removing background on your device…');
-    prog.value = Math.max(prog.value, 90);
-    const segResults = await hfSegmenter(image);
-    if (currentJob !== jobId) return null;
-
-    const chosen = Array.isArray(segResults)
-      ? (segResults.find((r) => /foreground|subject|person|object/i.test(r.label || '')) || segResults[0])
-      : segResults;
-    const mask = chosen?.mask;
-    if (!mask) throw new Error('Segmentation mask not returned');
-
-    const canvas = document.createElement('canvas');
-    canvas.width = image.width;
-    canvas.height = image.height;
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(image.toCanvas(), 0, 0);
-
-    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    const maskData = mask.data;
-    const step = mask.channels || 1;
-    for (let i = 0, p = 0; i < imgData.data.length; i += 4, p += step) {
-      const rawVal = step === 4 ? maskData[p + 3] : maskData[p];
-      const alphaVal = rawVal <= 1 ? rawVal * 255 : rawVal;
-      imgData.data[i + 3] = Math.max(0, Math.min(255, Math.round(alphaVal)));
-    }
-    ctx.putImageData(imgData, 0, 0);
-    return await new Promise((resolve, reject) => {
-      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Failed to create PNG blob'))), 'image/png');
-    });
-  } finally {
-    URL.revokeObjectURL(fileUrl);
+    const mod = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm');
+    removeBgFn = mod.removeBackground || mod.default;
+  } catch {
+    const mod = await import('https://esm.sh/@imgly/background-removal@1.5.5?bundle');
+    removeBgFn = mod.removeBackground || mod.default;
   }
+  if (typeof removeBgFn !== 'function') throw new Error('Background remover failed to load');
+  return removeBgFn;
 }
 
 $('file').addEventListener('change', (e) => {
@@ -806,7 +760,7 @@ async function handle(file) {
   prog.value = 10;
   dl.disabled = true;
   const startedAt = performance.now();
-  setResultLoading(true, 'Preparing fast AI…', '0.0s elapsed');
+  setResultLoading(true, 'Loading AI model…', '0.0s elapsed');
   startElapsedTimer(startedAt, currentJob);
 
   try {
@@ -814,9 +768,27 @@ async function handle(file) {
     const inputForModel = await resizeForSpeed(file);
     if (currentJob !== jobId) return;
 
-    const blob = await removeWithTransformers(inputForModel, currentJob);
-    if (!blob || currentJob !== jobId) return;
+    const removeBackground = await getRemover();
+    if (currentJob !== jobId) return;
 
+    loaderTitle.textContent = 'Removing background…';
+    const blob = await removeBackground(inputForModel, {
+      debug: false,
+      model: 'isnet_quint8',
+      output: { format: 'image/png', quality: 0.9 },
+      onnxruntime: { numThreads: 1, simd: true },
+      progress: (_key, current, total) => {
+        if (currentJob !== jobId) return;
+        if (total > 0) {
+          prog.max = total;
+          prog.value = Math.max(prog.value, current);
+        }
+        const elapsed = ((performance.now() - startedAt) / 1000).toFixed(1);
+        say(`Processing on your device… (${elapsed}s)`);
+      },
+    });
+
+    if (!blob || currentJob !== jobId) return;
     resultUrl = URL.createObjectURL(blob);
     out.src = resultUrl;
     prog.max = 100;
