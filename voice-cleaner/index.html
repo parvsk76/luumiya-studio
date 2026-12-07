@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fast Pro AI Voice Cleaner, Mid-Clip Cutter, Zoom, EQ, Pitch &amp; Tempo | Luumiya Studio</title>
-<meta name="description" content="Cut anywhere including mid-clip, zoom in/out on waveform, test Normalize, Pitch, Tempo, EQ and Voice Enhancer live with Play button or Space/Enter, then render and download WAV or WEBM fast.">
-<meta name="keywords" content="AI voice cleaner, audio cutter mid clip, waveform zoom audio editor, live audio normalize pitch tempo test, MPEG MP3 WAV OGG M4A WEBM editor">
+<title>Fast Pro AI Voice Cleaner, Track Cutter, Zoom, EQ, Pitch &amp; Tempo | Luumiya Studio</title>
+<meta name="description" content="Cut any part of an audio track including mid-clip, zoom into the waveform, live-test Normalize, Pitch, Tempo, EQ and Voice Enhancer with Play or Space/Enter, and render WAV or WEBM locally.">
+<meta name="keywords" content="AI voice cleaner, audio track cutter, waveform zoom editor, live audio normalize pitch tempo test, MPEG MP3 WAV OGG M4A WEBM editor">
 <meta name="author" content="Parveen Kumar">
 <link rel="canonical" href="https://studio.luumiya.com/voice-cleaner">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<meta property="og:title" content="Fast Pro AI Voice Cleaner, Mid-Clip Cutter, Zoom, EQ, Pitch &amp; Tempo | Luumiya Studio">
-<meta property="og:description" content="Cut anywhere in a track, zoom waveform, live-test Normalize, Pitch, Tempo, EQ &amp; Voice Enhancer, and render WAV or WEBM fast.">
+<meta property="og:title" content="Fast Pro AI Voice Cleaner, Track Cutter, Zoom, EQ, Pitch &amp; Tempo | Luumiya Studio">
+<meta property="og:description" content="Cut any section of a track, zoom waveform, live-test Normalize, Pitch, Tempo, EQ &amp; Voice Enhancer, and render WAV or WEBM fast.">
 <meta property="og:url" content="https://studio.luumiya.com/voice-cleaner">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Luumiya Studio">
@@ -21,21 +21,21 @@
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"Voice Cleaner","item":"https://studio.luumiya.com/voice-cleaner"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luumiya Fast Pro Voice Cleaner","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can I cut a clip from the middle or zoom into the waveform?","acceptedAnswer":{"@type":"Answer","text":"Click anywhere on the waveform or adjust the Playhead / Selection sliders, zoom in with the Zoom + button, and use Cut / Remove Selected Range or Trim to Edges to edit any part of the track."}},{"@type":"Question","name":"How do I live-test Normalize, Pitch, Tempo, EQ, and Voice Enhancer before rendering?","acceptedAnswer":{"@type":"Answer","text":"Apply Normalize or adjust Pitch, Tempo, EQ, and Voice Enhancer sliders, then press the Custom Play button or Space / Enter to audition the live Web Audio preview immediately before clicking Render & Download."}},{"@type":"Question","name":"Why was browser audio processing slow earlier and how is it faster now?","acceptedAnswer":{"text":"Real-time Web Audio live preview lets you test changes immediately without re-rendering the full file on every tweak, and optimized DSP/render logic speeds up final WAV and WEBM export."}},{"@type":"Question","name":"Are MPEG (.mpeg / .mpg) files supported?","acceptedAnswer":{"text":"Yes. You can upload MPEG, MPG, MP3, WAV, OGG, M4A, WEBM, and FLAC files up to 100 MB or record live voice when microphone permission is allowed."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I cut a middle part or trim a track cleanly?","acceptedAnswer":{"@type":"Answer","text":"Drag or click on the waveform (or adjust Selection Start and Selection End), zoom in if needed, and click Cut Mid Selection to remove the selected section or Keep Selection Only to trim to your selection."}},{"@type":"Question","name":"How do I live-test Normalize, Pitch, Tempo, EQ, and Voice Enhancer?","acceptedAnswer":{"@type":"Answer","text":"Adjust any control and press Play Live Test or hit Space / Enter to audition changes immediately in real time before clicking Render & Prepare Download."}},{"@type":"Question","name":"Are MPEG (.mpeg / .mpg) and other audio formats supported?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can upload MPEG, MPG, MP3, WAV, OGG, M4A, WEBM, and FLAC files up to 100 MB or record live voice when microphone permission is allowed."}},{"@type":"Question","name":"Do files stay private in the browser?","acceptedAnswer":{"@type":"Answer","text":"Yes. Track cutting, live DSP auditioning, rendering, and WAV/WEBM export run locally in your browser."}}]}</script>
 
 <style>
 :root{
   --bg:#050711;
-  --surface:rgba(16,21,39,.9);
+  --surface:rgba(16,21,39,.92);
   --surface-solid:#101527;
-  --surface-2:rgba(24,31,56,.94);
+  --surface-2:rgba(24,31,56,.96);
   --topbar-bg:linear-gradient(90deg,#1e1b4b 0%,#3b0764 50%,#0f172a 100%);
-  --header-bg:rgba(7,10,20,.88);
+  --header-bg:rgba(7,10,20,.9);
   --text:#f8fafc;
   --muted:#cbd5e1;
   --subtle:#94a3b8;
@@ -54,11 +54,11 @@
 }
 html[data-theme="light"]{
   --bg:#f4f7ff;
-  --surface:rgba(255,255,255,.97);
+  --surface:rgba(255,255,255,.98);
   --surface-solid:#ffffff;
   --surface-2:#eef2ff;
   --topbar-bg:linear-gradient(90deg,#1e1b4b 0%,#4c1d95 50%,#1e3a8a 100%);
-  --header-bg:rgba(255,255,255,.94);
+  --header-bg:rgba(255,255,255,.95);
   --text:#0f172a;
   --muted:#334155;
   --subtle:#475569;
@@ -69,7 +69,7 @@ html[data-theme="light"]{
   --glow:0 12px 35px -12px rgba(79,70,229,.22);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{
   margin:0;min-height:100vh;line-height:1.72;color:var(--text);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
@@ -78,95 +78,100 @@ body{
     radial-gradient(920px 540px at 10% 6%,rgba(56,189,248,.16),transparent 60%),
     radial-gradient(880px 540px at 90% 10%,rgba(236,72,153,.16),transparent 60%),
     radial-gradient(820px 520px at 50% 88%,rgba(99,102,241,.14),transparent 65%);
-  background-attachment:fixed;overflow-x:hidden;
+  background-attachment:fixed;
+  overflow-x:clip;
 }
 .bg-orbs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.bg-orbs span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.32;animation:orbFloat 18s ease-in-out infinite alternate}
-.bg-orbs span:nth-child(1){width:430px;height:430px;top:-110px;left:-90px;background:radial-gradient(circle,#38bdf8,transparent 70%)}
-.bg-orbs span:nth-child(2){width:470px;height:470px;top:15%;right:-120px;background:radial-gradient(circle,#ec4899,transparent 70%);animation-delay:-6s}
-.bg-orbs span:nth-child(3){width:390px;height:390px;bottom:-100px;left:35%;background:radial-gradient(circle,#8b5cf6,transparent 70%);animation-delay:-12s}
-a:not(.btn):not(.brand){color:#38bdf8;text-underline-offset:3px}
+.bg-orbs span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:orbFloat 18s ease-in-out infinite alternate}
+.bg-orbs span:nth-child(1){width:420px;height:420px;top:-110px;left:-90px;background:radial-gradient(circle,#38bdf8,transparent 70%)}
+.bg-orbs span:nth-child(2){width:450px;height:450px;top:15%;right:-120px;background:radial-gradient(circle,#ec4899,transparent 70%);animation-delay:-6s}
+.bg-orbs span:nth-child(3){width:380px;height:380px;bottom:-100px;left:35%;background:radial-gradient(circle,#8b5cf6,transparent 70%);animation-delay:-12s}
+
+a:not(.btn):not(.brand){color:#38bdf8;text-underline-offset:3px;overflow-wrap:anywhere}
 html[data-theme="light"] a:not(.btn):not(.brand){color:#4338ca}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px;min-width:0}
 :focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:8px}
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:14px;top:14px;background:var(--surface-solid);color:var(--text);padding:10px 16px;border-radius:10px;z-index:60;box-shadow:var(--shadow);font-weight:700}
 
 .topbar{background:var(--topbar-bg);background-size:200% 200%;animation:gradShift 10s ease infinite;border-bottom:1px solid rgba(255,255,255,.14);font-size:.82rem;color:#f1f5f9}
 .topbar-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:38px;padding:6px 0;flex-wrap:wrap}
-.topbar-pills{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.topbar-pills{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;min-width:0}
 .topbar-pill{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:#f8fafc}
-.topbar-pill .dot{width:8px;height:8px;border-radius:50%;background:#34d399;animation:pulseDot 2s infinite}
-.topbar-links{display:flex;align-items:center;gap:16px}
+.topbar-pill .dot{width:8px;height:8px;border-radius:50%;background:#34d399;animation:pulseDot 2s infinite;flex-shrink:0}
+.topbar-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .topbar .topbar-links a,html[data-theme="light"] .topbar .topbar-links a{color:#e0e7ff !important;text-decoration:none;font-weight:600}
 
-header.site{position:sticky;top:0;z-index:40;background:var(--header-bg);backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid var(--border)}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0}
-.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none;color:var(--text);flex-shrink:0}
+header.site{position:sticky;top:0;z-index:40;background:var(--header-bg);backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid var(--border);width:100%}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;min-width:0}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.12rem;letter-spacing:-.02em;text-decoration:none;color:var(--text);flex-shrink:0}
 .brand-badge{width:38px;height:38px;border-radius:12px;background:var(--grad);background-size:200% 200%;animation:gradShift 6s ease infinite;display:grid;place-items:center;flex-shrink:0}
 .brand-badge svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2}
 .brand-text{background:var(--grad);background-size:200% auto;animation:gradShift 7s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand-tag{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;padding:3px 8px;border-radius:999px;background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(236,72,153,.18));border:1px solid var(--border-strong);color:var(--text)}
-.nav-wrap{display:flex;align-items:center;gap:8px}
-nav.primary-nav ul{list-style:none;display:flex;align-items:center;gap:3px;margin:0;padding:0}
-nav.primary-nav a{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:999px;color:var(--muted) !important;text-decoration:none;font-size:.9rem;font-weight:600;white-space:nowrap}
+.nav-wrap{display:flex;align-items:center;gap:8px;min-width:0}
+nav.primary-nav ul{list-style:none;display:flex;align-items:center;gap:2px;margin:0;padding:0;flex-wrap:wrap}
+nav.primary-nav a{display:inline-flex;align-items:center;padding:7px 11px;border-radius:999px;color:var(--muted) !important;text-decoration:none;font-size:.88rem;font-weight:600;white-space:nowrap}
 nav.primary-nav a:hover,nav.primary-nav a[aria-current="page"]{background:linear-gradient(135deg,rgba(99,102,241,.24),rgba(236,72,153,.20));color:var(--text) !important}
-.theme-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.theme-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
 .theme-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
-.header-cta{padding:9px 15px;font-size:.86rem;border-radius:11px;white-space:nowrap}
-.nav-toggle{display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);cursor:pointer}
+.header-cta{padding:9px 14px;font-size:.85rem;border-radius:11px;white-space:nowrap;flex-shrink:0}
+.nav-toggle{display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);cursor:pointer;flex-shrink:0}
 .nav-toggle svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2}
-.mobile-drawer{border-top:1px solid var(--border);background:var(--surface-solid);padding:14px 22px 22px}
+.mobile-drawer{border-top:1px solid var(--border);background:var(--surface-solid);padding:14px 20px 22px}
 .mobile-drawer ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
 .mobile-drawer a:not(.btn){display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:12px;text-decoration:none;color:var(--text) !important;font-weight:600;background:var(--surface-2)}
 .mobile-drawer .drawer-cta{margin-top:12px;width:100%;justify-content:center}
 
-main{padding:34px 0 30px}
-h1{font-size:clamp(2.1rem,4.4vw,3.3rem);line-height:1.12;letter-spacing:-.03em;margin:.5rem 0 .9rem;font-weight:800}
-h2{font-size:1.58rem;letter-spacing:-.018em;margin:0 0 .9rem;font-weight:800}
-h3{font-size:1.14rem;margin:0 0 .5rem;font-weight:700}
-p,li{color:var(--text)}
-.lead{color:var(--muted);font-size:1.1rem;max-width:74ch}
+main{padding:28px 0 36px;width:100%;min-width:0}
+h1{font-size:clamp(1.9rem,4vw,3.1rem);line-height:1.14;letter-spacing:-.03em;margin:.5rem 0 .85rem;font-weight:800;overflow-wrap:break-word}
+h2{font-size:clamp(1.32rem,2.4vw,1.6rem);letter-spacing:-.018em;margin:0 0 .85rem;font-weight:800;overflow-wrap:break-word}
+h3{font-size:1.1rem;margin:0 0 .45rem;font-weight:700;overflow-wrap:break-word}
+p,li{color:var(--text);overflow-wrap:break-word}
+.lead{color:var(--muted);font-size:1.05rem;max-width:100%}
 .gradient{background:var(--grad);background-size:200% auto;animation:gradShift 6s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
-.crumbs{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:6px 14px;border-radius:999px;margin-bottom:12px;flex-wrap:wrap}
+.crumbs{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:6px 14px;border-radius:999px;margin-bottom:10px;flex-wrap:wrap;max-width:100%}
 .crumbs a{color:var(--muted) !important;text-decoration:none;font-weight:600}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 15px;border:1px solid var(--border-strong);border-radius:999px;font-size:.84rem;font-weight:700;color:var(--text);background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(236,72,153,.14))}
-.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#38bdf8;animation:pulseDot 2s infinite}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--border-strong);border-radius:999px;font-size:.82rem;font-weight:700;color:var(--text);background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(236,72,153,.14));flex-wrap:wrap;max-width:100%}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#38bdf8;animation:pulseDot 2s infinite;flex-shrink:0}
 
-.card{position:relative;background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);overflow:hidden;margin-top:26px}
+.card{position:relative;background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);overflow:hidden;margin-top:22px;width:100%;min-width:0}
 .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);opacity:.78}
 
-.workspace-stack{display:grid;gap:20px;margin-top:14px}
-.subpanel{background:var(--surface-2);border:1px solid var(--border-strong);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.badge{font-size:.76rem;font-weight:800;padding:4px 11px;border-radius:999px;background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(236,72,153,.18));border:1px solid var(--border-strong);color:var(--text)}
-.preset-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.workspace-stack{display:grid;gap:18px;margin-top:12px;width:100%;min-width:0}
+.subpanel{background:var(--surface-2);border:1px solid var(--border-strong);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;width:100%;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.badge{font-size:.76rem;font-weight:800;padding:4px 11px;border-radius:999px;background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(236,72,153,.18));border:1px solid var(--border-strong);color:var(--text);max-width:100%}
+.preset-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;width:100%}
 .preset-btn{padding:8px 13px;font-size:.84rem;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-weight:700;cursor:pointer}
 .preset-btn.active,.preset-btn:hover{border-color:#ec4899;background:linear-gradient(135deg,rgba(79,70,229,.22),rgba(236,72,153,.22))}
 
-.controls-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.slider-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
-.slider-top{display:flex;justify-content:space-between;font-size:.84rem;font-weight:700;color:var(--muted);margin-bottom:5px}
-.slider-top output{font-weight:800;color:#38bdf8}
+.controls-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;width:100%;min-width:0}
+.controls-grid > div{min-width:0}
+.slider-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px 13px;min-width:0}
+.slider-top{display:flex;justify-content:space-between;gap:8px;font-size:.84rem;font-weight:700;color:var(--muted);margin-bottom:6px;min-width:0}
+.slider-top span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slider-top output{font-weight:800;color:#38bdf8;flex-shrink:0}
 html[data-theme="light"] .slider-top output{color:#4338ca}
 
-.wave-wrap{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px}
-.wave-scroll{overflow-x:auto;border-radius:10px;background:rgba(5,7,17,.55)}
+.wave-wrap{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px;width:100%;min-width:0}
+.wave-scroll{width:100%;max-width:100%;overflow-x:auto;border-radius:10px;background:rgba(5,7,17,.6);position:relative}
 html[data-theme="light"] .wave-scroll{background:#e2e8f0}
-canvas.wave-canvas{height:126px;display:block;cursor:crosshair}
-.meter-bar{height:10px;border-radius:999px;background:var(--surface);border:1px solid var(--border);overflow:hidden}
+canvas.wave-canvas{width:100%;height:124px;display:block;cursor:crosshair}
+.meter-bar{height:10px;border-radius:999px;background:var(--surface);border:1px solid var(--border);overflow:hidden;width:100%}
 .meter-fill{height:100%;width:0%;background:var(--grad);transition:width .08s linear}
-.help-box{background:rgba(56,189,248,.09);border:1px solid var(--border);border-radius:12px;padding:12px 15px;font-size:.9rem;color:var(--muted)}
-.live-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;padding:12px 14px}
+.help-box{background:rgba(56,189,248,.09);border:1px solid var(--border);border-radius:12px;padding:11px 14px;font-size:.9rem;color:var(--muted);width:100%}
+.live-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;padding:11px 14px;width:100%;min-width:0}
 
 .btn,a.btn,button.btn,html[data-theme="light"] .btn,html[data-theme="light"] a.btn,html[data-theme="light"] button.btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   background:var(--grad-btn);background-size:200% auto;
   color:#ffffff !important;-webkit-text-fill-color:#ffffff;text-shadow:0 1px 2px rgba(0,0,0,.28);
   border:1px solid rgba(255,255,255,.18);border-radius:12px;
-  padding:10px 17px;font:inherit;font-weight:700;font-size:.9rem;
+  padding:10px 16px;font:inherit;font-weight:700;font-size:.88rem;
   cursor:pointer;text-decoration:none;box-shadow:0 12px 26px -12px rgba(236,72,153,.65);
-  transition:all .18s var(--ease);
+  transition:all .18s var(--ease);max-width:100%;
 }
 .btn:hover,a.btn:hover,button.btn:hover,html[data-theme="light"] .btn:hover,html[data-theme="light"] a.btn:hover,html[data-theme="light"] button.btn:hover{
   background-position:right center;transform:translateY(-1px);
@@ -181,62 +186,64 @@ canvas.wave-canvas{height:126px;display:block;cursor:crosshair}
   background:var(--surface-2) !important;border-color:#4f46e5;color:var(--text) !important;-webkit-text-fill-color:var(--text);
 }
 
-label{display:block;font-weight:700;margin:0 0 6px;font-size:.92rem}
+label{display:block;font-weight:700;margin:0 0 6px;font-size:.9rem}
 input,select{
-  font:inherit;padding:10px 13px;border-radius:11px;border:1px solid var(--border-strong);
-  background:var(--surface-2);color:var(--text);width:100%;
+  font:inherit;padding:9px 12px;border-radius:11px;border:1px solid var(--border-strong);
+  background:var(--surface-2);color:var(--text);width:100%;max-width:100%;min-width:0;
 }
 input[type=range]{padding:0;accent-color:#ec4899;border:none;background:transparent}
-progress{width:100%;height:10px;margin:6px 0;accent-color:#ec4899;border-radius:999px}
-.status{min-height:1.5em;margin:6px 0;color:var(--muted);font-size:.94rem;font-weight:600}
+progress{width:100%;max-width:100%;height:10px;margin:6px 0;accent-color:#ec4899;border-radius:999px}
+.status{min-height:1.5em;margin:6px 0;color:var(--muted);font-size:.93rem;font-weight:600;overflow-wrap:break-word}
 .status.ok{color:var(--ok)}
 .error{color:var(--danger);font-weight:700}
-.preview{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
-.preview figure{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px}
-.preview figcaption{font-weight:700;margin-bottom:10px;color:var(--muted);font-size:.9rem}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
-audio{width:100%;max-width:100%}
+.preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:6px;width:100%;min-width:0}
+.preview figure{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px;min-width:0}
+.preview figcaption{font-weight:700;margin-bottom:8px;color:var(--muted);font-size:.88rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px;width:100%;min-width:0}
+audio{width:100%;max-width:100%;display:block}
 [hidden]{display:none!important}
 
-.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:14px}
-.guide-box{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:20px}
-.guide-box p,.guide-box li{color:var(--muted);font-size:.95rem}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:12px;width:100%;min-width:0}
+.guide-box{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0}
+.guide-box p,.guide-box li{color:var(--muted);font-size:.94rem}
 .guide-box ul,.guide-box ol{padding-left:20px;margin:8px 0 0}
 
-.data-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.92rem;background:var(--surface-2);border-radius:14px;overflow:hidden}
-.data-table th,.data-table td{padding:12px 14px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;border-radius:14px;border:1px solid var(--border);margin-top:12px}
+.data-table{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--surface-2);min-width:600px}
+.data-table th,.data-table td{padding:11px 14px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
 .data-table th{background:var(--surface);color:var(--text);font-weight:800}
 .data-table td{color:var(--muted)}
 
-.faq-list{display:grid;gap:12px;margin-top:14px}
-details.faq-item{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px 20px}
-details.faq-item summary{cursor:pointer;font-weight:700;font-size:1.03rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--text)}
+.faq-list{display:grid;gap:12px;margin-top:12px;width:100%;min-width:0}
+details.faq-item{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:15px 18px;min-width:0}
+details.faq-item summary{cursor:pointer;font-weight:700;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--text)}
 details.faq-item summary::-webkit-details-marker{display:none}
-details.faq-item summary::after{content:"+";font-size:1.3rem;font-weight:800;color:#38bdf8}
+details.faq-item summary::after{content:"+";font-size:1.25rem;font-weight:800;color:#38bdf8;flex-shrink:0}
 details.faq-item[open] summary::after{content:"−";color:#ec4899}
-details.faq-item p{margin:12px 0 2px;color:var(--muted);font-size:.96rem}
+details.faq-item p{margin:10px 0 2px;color:var(--muted);font-size:.95rem}
 
-.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:14px}
-.mini-card{background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:20px}
-.mini-card p{color:var(--muted);margin:.4rem 0 0;font-size:.95rem}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:12px;width:100%;min-width:0}
+.mini-card{background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:18px;min-width:0}
+.mini-card p{color:var(--muted);margin:.4rem 0 0;font-size:.94rem}
 
-footer.site{border-top:1px solid var(--border);background:var(--surface-solid);color:var(--muted);font-size:.9rem;margin-top:64px}
-.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;padding:46px 0 34px}
-.footer-brand-desc{color:var(--muted);font-size:.9rem;margin:12px 0 14px;max-width:36ch}
+footer.site{border-top:1px solid var(--border);background:var(--surface-solid);color:var(--muted);font-size:.9rem;margin-top:56px;width:100%}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:24px;padding:42px 0 30px}
+.footer-col{min-width:0}
+.footer-brand-desc{color:var(--muted);font-size:.9rem;margin:12px 0 12px;max-width:100%}
 .footer-meta{font-size:.84rem;color:var(--subtle);margin:0}
-.footer-col h4{margin:0 0 12px;font-size:.84rem;text-transform:uppercase;letter-spacing:.07em;color:var(--text)}
+.footer-col h4{margin:0 0 12px;font-size:.82rem;text-transform:uppercase;letter-spacing:.07em;color:var(--text)}
 .footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .footer-col a{color:var(--muted) !important;text-decoration:none;font-size:.9rem}
-.footer-bottom{border-top:1px solid var(--border);padding:18px 0;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:.84rem;color:var(--subtle)}
-.footer-bottom-links{display:flex;gap:16px;flex-wrap:wrap}
+.footer-bottom{border-top:1px solid var(--border);padding:16px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.84rem;color:var(--subtle)}
+.footer-bottom-links{display:flex;gap:14px;flex-wrap:wrap}
 .footer-bottom-links a{color:var(--muted) !important;text-decoration:none}
 
 @keyframes gradShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-@keyframes orbFloat{0%{transform:translate(0,0) scale(1)}100%{transform:translate(40px,30px) scale(1.12)}}
+@keyframes orbFloat{0%{transform:translate(0,0) scale(1)}100%{transform:translate(32px,24px) scale(1.08)}}
 @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
 @media (max-width:960px){.footer-top{grid-template-columns:1fr 1fr}}
 @media (max-width:880px){nav.primary-nav,.header-cta{display:none}.nav-toggle{display:inline-flex}.brand-tag{display:none}}
-@media (max-width:640px){.preview{grid-template-columns:1fr}h1{font-size:1.95rem}.footer-top{grid-template-columns:1fr;gap:22px;padding:32px 0 24px}}
+@media (max-width:640px){h1{font-size:1.85rem}.card,.subpanel{padding:15px}.footer-top{grid-template-columns:1fr;gap:20px;padding:30px 0 22px}}
 </style>
 </head>
 <body>
@@ -245,7 +252,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 <div class="topbar" role="region" aria-label="Studio status and quick links">
   <div class="wrap topbar-inner">
     <div class="topbar-pills">
-      <span class="topbar-pill"><span class="dot" aria-hidden="true"></span>Instant Live DSP Test &middot; Mid-Clip Cut &middot; Waveform Zoom</span>
+      <span class="topbar-pill"><span class="dot" aria-hidden="true"></span>Instant Live DSP Test &middot; Track Cutter &middot; Waveform Zoom</span>
       <span class="topbar-pill">Space / Enter Play-Pause &middot; Fast WAV &amp; WEBM Export</span>
     </div>
     <div class="topbar-links">
@@ -301,10 +308,10 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 </header>
 
 <main id="main-content"><div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Voice Cleaner &amp; Studio Enhancer</span></nav>
-<span class="eyebrow">Fast Live Testing &middot; Mid-Clip Cut &middot; Waveform Zoom &middot; Normalize, Pitch, Tempo &amp; EQ</span>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Voice Cleaner &amp; Track Studio</span></nav>
+<span class="eyebrow">Fast Live Testing &middot; Track Cutter &middot; Waveform Zoom &middot; Normalize, Pitch, Tempo &amp; EQ</span>
 <h1>Fast Pro AI <span class="gradient">Voice Cleaner</span> &amp; Track Editor</h1>
-<p class="lead">Cut any section including mid-clip pauses or mistakes, zoom into the waveform, live-test Normalize, Pitch, Tempo, EQ, and Voice Enhancer with Custom Play or Space/Enter, then render and download WAV or WEBM fast.</p>
+<p class="lead">Cut any section including mid-clip pauses or mistakes, zoom into the waveform, live-test Normalize, Pitch, Tempo, EQ, and Voice Enhancer with Play or Space/Enter, then render and download WAV or WEBM locally.</p>
 
 <section class="card" aria-labelledby="tool">
   <h2 id="tool">Interactive Voice Studio Workspace</h2>
@@ -312,10 +319,9 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
   <progress id="prog" max="100" value="0" aria-label="Processing progress"></progress>
 
   <div class="workspace-stack">
-    <!-- 1. Capture / Upload + Zoom + Mid-Clip Cut / Trim -->
     <div class="subpanel" aria-labelledby="inTitle">
       <div class="panel-head">
-        <h3 id="inTitle">1. Capture / Upload, Zoom &amp; Mid-Clip Track Cutter</h3>
+        <h3 id="inTitle">1. Capture / Upload, Zoom &amp; Track Cutter</h3>
         <span id="clipMetaBadge" class="badge">Duration: 0.00s &middot; Zoom: 1.0x</span>
       </div>
 
@@ -343,25 +349,24 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
         <button class="btn ghost" id="recStopBtn" type="button" disabled>Stop Recording</button>
         <button class="btn ghost" id="zoomInBtn" type="button" disabled>Zoom In (+)</button>
         <button class="btn ghost" id="zoomOutBtn" type="button" disabled>Zoom Out (-)</button>
-        <button class="btn ghost" id="zoomResetBtn" type="button" disabled>Fit Track (1x)</button>
-        <button class="btn ghost" id="cutMidBtn" type="button" disabled>Cut / Delete Selected Range</button>
-        <button class="btn ghost" id="keepRangeBtn" type="button" disabled>Keep Only Selected Range</button>
+        <button class="btn ghost" id="zoomResetBtn" type="button" disabled>Fit (1x)</button>
+        <button class="btn ghost" id="cutMidBtn" type="button" disabled>Cut Mid Selection</button>
+        <button class="btn ghost" id="keepRangeBtn" type="button" disabled>Keep Selection Only</button>
         <button class="btn ghost" id="clearClipBtn" type="button" disabled>Clear Audio</button>
       </div>
 
       <div class="help-box">
-        <strong>Mid-clip editing &amp; mic tip:</strong> Click or drag on the waveform (or set <em>Selection Start</em> &amp; <em>Selection End</em>) to mark any unwanted middle part, zoom in for accuracy, and click <strong>Cut / Delete Selected Range</strong> to splice it out smoothly. If microphone shows <em>Permission denied</em>, allow Microphone for this origin in browser &amp; OS settings, or upload a file directly.
+        <strong>Track cut &amp; mic tip:</strong> Drag or click on the waveform (or set <em>Selection Start</em> &amp; <em>Selection End</em>) to pick a range, zoom in with <strong>Zoom In (+)</strong>, and use <strong>Cut Mid Selection</strong> to remove the middle or <strong>Keep Selection Only</strong> to trim outside edges. If mic shows <em>Permission denied</em>, allow Microphone for this site in browser &amp; OS settings or upload a file directly.
       </div>
 
       <div class="meter-bar" aria-label="Microphone input level"><div id="micMeter" class="meter-fill"></div></div>
       <div class="wave-wrap">
         <div id="waveScroll" class="wave-scroll">
-          <canvas id="waveCanvas" class="wave-canvas" width="1080" height="126" aria-label="Interactive waveform track with zoom, selection range, and playhead"></canvas>
+          <canvas id="waveCanvas" class="wave-canvas" width="1080" height="124" aria-label="Waveform track with selection range and playhead"></canvas>
         </div>
       </div>
     </div>
 
-    <!-- 2. Live DSP Testing: Normalize, Pitch, Tempo, EQ & Voice Enhancer -->
     <div class="subpanel" aria-labelledby="dspTitle">
       <div class="panel-head">
         <h3 id="dspTitle">2. Live DSP Testing (Normalize, Pitch, Tempo, EQ &amp; Enhancer)</h3>
@@ -422,12 +427,12 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       </div>
 
       <div class="live-bar">
-        <div class="row" style="margin-top:0">
+        <div class="row" style="margin-top:0;width:auto">
           <button class="btn" id="livePlayBtn" type="button" disabled>Play Live Test</button>
           <button class="btn ghost" id="liveStopBtn" type="button" disabled>Stop Live Test</button>
           <button class="btn ghost" id="applyNormBtn" type="button" disabled>Apply Normalize to Track</button>
         </div>
-        <span class="badge">Shortcut: Press <strong>Space</strong> or <strong>Enter</strong> to Play / Pause Live Test</span>
+        <span class="badge">Shortcut: <strong>Space</strong> or <strong>Enter</strong> Play / Pause</span>
       </div>
 
       <div class="row">
@@ -436,11 +441,10 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       </div>
     </div>
 
-    <!-- 3. A/B Preview Players -->
     <div class="subpanel" aria-labelledby="abTitle">
       <div class="panel-head">
         <h3 id="abTitle">3. A/B Listen &amp; Compare</h3>
-        <span class="badge">Source vs Rendered File</span>
+        <span class="badge">Edited Track vs Rendered File</span>
       </div>
       <div class="preview">
         <figure>
@@ -457,86 +461,88 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 </section>
 
 <section class="card" id="user-guide" aria-labelledby="how">
-  <h2 id="how">Detailed Studio Guide: Mid-Clip Cutting, Zooming, Live Testing &amp; Fast Rendering</h2>
-  <p class="lead">Designed for creators who want quick interactive editing without waiting for slow full-file re-renders on every adjustment.</p>
+  <h2 id="how">Detailed Studio Guide: Track Cutting, Zooming, Live Testing &amp; Fast Rendering</h2>
+  <p class="lead">A responsive, browser-local workflow to cut unwanted sections anywhere on a track, audition Normalize, Pitch, Tempo, EQ, and Voice Enhancer in real time, and export clean audio files.</p>
 
   <div class="guide-grid">
     <div class="guide-box">
-      <h3>1. Zoom &amp; Cut Anywhere (Including Mid-Clip)</h3>
+      <h3>1. Zoom &amp; Cut Anywhere on the Track</h3>
       <ol>
         <li>Upload an audio file (MPEG, MPG, MP3, WAV, OGG, M4A, WEBM) or record live voice.</li>
-        <li>Use <strong>Zoom In (+)</strong> / <strong>Zoom Out (-)</strong> to inspect exact breaths, silences, or mistakes.</li>
-        <li>Set <strong>Selection Start</strong> and <strong>Selection End</strong> on the waveform, then click <strong>Cut / Delete Selected Range</strong> to splice out the middle or <strong>Keep Only Selected Range</strong> to trim edges.</li>
+        <li>Click or drag on the waveform (or move <strong>Selection Start</strong> / <strong>Selection End</strong>) and use <strong>Zoom In (+)</strong> for fine placement.</li>
+        <li>Click <strong>Cut Mid Selection</strong> to remove a middle section or <strong>Keep Selection Only</strong> to trim to your selected span.</li>
       </ol>
     </div>
 
     <div class="guide-box">
       <h3>2. Live Test Normalize, Pitch, Tempo, EQ &amp; Enhancer</h3>
       <ol>
-        <li>Adjust <strong>Normalize Target Peak</strong>, <strong>Pitch Shift</strong>, <strong>Tempo / Speed</strong>, <strong>3-Band EQ</strong>, <strong>Noise Reduction</strong>, and <strong>Voice Enhancer</strong>.</li>
-        <li>Press <strong>Play Live Test</strong> (or hit <strong>Space</strong> / <strong>Enter</strong>) to audition changes in real time without waiting for a render.</li>
-        <li>Click <strong>Apply Normalize to Track</strong> if you want peak normalization baked directly into the waveform buffer.</li>
+        <li>Set <strong>Normalize Target Peak</strong>, <strong>Pitch Shift</strong>, <strong>Tempo / Speed</strong>, <strong>3-Band EQ</strong>, <strong>Noise Reduction</strong>, and <strong>Voice Enhancer</strong>.</li>
+        <li>Click <strong>Play Live Test</strong> (or press <strong>Space</strong> / <strong>Enter</strong>) to audition changes immediately without re-rendering the whole file.</li>
+        <li>Use <strong>Apply Normalize to Track</strong> if you want peak normalization applied directly to the working buffer.</li>
       </ol>
     </div>
 
     <div class="guide-box">
-      <h3>3. Fast Render &amp; Download</h3>
+      <h3>3. Render &amp; Download WAV or WEBM</h3>
       <ol>
-        <li>Once the live preview sounds right, select <strong>WAV (.wav)</strong> or <strong>WEBM (.webm)</strong>.</li>
-        <li>Click <strong>Render &amp; Prepare Download</strong> to generate the final file quickly.</li>
-        <li>Compare in the <strong>Rendered &amp; Enhanced Output</strong> player and click <strong>Download Rendered File</strong>.</li>
+        <li>Choose <strong>WAV (.wav)</strong> or <strong>WEBM (.webm)</strong> from <strong>Render Download Format</strong>.</li>
+        <li>Click <strong>Render &amp; Prepare Download</strong> to generate the processed file.</li>
+        <li>Listen in <strong>Rendered &amp; Enhanced Output</strong> and click <strong>Download Rendered File</strong>.</li>
       </ol>
     </div>
   </div>
 
   <h3 id="parameter-reference">DSP Control &amp; Speed Reference</h3>
-  <table class="data-table">
-    <thead>
-      <tr>
-        <th>Feature / Control</th>
-        <th>How It Works</th>
-        <th>Speed &amp; Quality Tip</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Live Test (Play / Space / Enter)</strong></td>
-        <td>Streams through a real-time Web Audio filter, EQ, compressor, pitch/tempo, and gain graph.</td>
-        <td>Instant response—test sliders freely before running the final render.</td>
-      </tr>
-      <tr>
-        <td><strong>Mid-Clip Cut &amp; Waveform Zoom</strong></td>
-        <td>Slices out any selected range between start and end timestamps and joins left/right audio seamlessly.</td>
-        <td>Zoom in first so cuts land cleanly during quiet pauses.</td>
-      </tr>
-      <tr>
-        <td><strong>Normalize Target Peak</strong></td>
-        <td>Scales audio amplitude toward your target peak level (0%–100%).</td>
-        <td>Keep around 85%–95% so loud peaks do not clip.</td>
-      </tr>
-      <tr>
-        <td><strong>Pitch, Tempo, EQ &amp; Enhancer</strong></td>
-        <td>Shapes low (120 Hz), mid (2.8 kHz), and high (8.5 kHz) bands, vocal clarity, noise gate, pitch (st), and tempo (x).</td>
-        <td>Use presets as a starting point and refine with small adjustments.</td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Feature / Control</th>
+          <th>Function</th>
+          <th>Practical Tip</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Live Test (Play / Space / Enter)</strong></td>
+          <td>Auditions EQ, compression, high-pass, pitch/tempo, and normalization gain in real time via Web Audio.</td>
+          <td>Test settings live first so you only render once you like the sound.</td>
+        </tr>
+        <tr>
+          <td><strong>Cut Mid Selection &amp; Keep Selection</strong></td>
+          <td>Removes a selected middle segment and joins remaining audio, or trims to your chosen range.</td>
+          <td>Zoom in first so cuts land cleanly during quiet pauses.</td>
+        </tr>
+        <tr>
+          <td><strong>Normalize Target Peak</strong></td>
+          <td>Scales peak amplitude up to your target percentage (0%–100%).</td>
+          <td>Keep around 85%–95% for consistent loudness without clipping.</td>
+        </tr>
+        <tr>
+          <td><strong>3-Band EQ &amp; Voice Enhancer</strong></td>
+          <td>Adjusts 120 Hz low warmth, 2.8 kHz speech clarity, 8.5 kHz air, dynamics compression, and noise gate.</td>
+          <td>Start with <strong>Studio Podcast</strong> or <strong>Crisp Voiceover</strong> and fine-tune gently.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <section class="card" id="use-cases-heading">
   <h2 id="use-cases-heading">Practical Workflows for Creators</h2>
   <div class="grid">
     <article class="mini-card">
-      <h3>Remove Mid-Sentence Mistakes &amp; Coughs</h3>
-      <p>Zoom in on the waveform, select the exact middle segment, press <strong>Cut / Delete Selected Range</strong>, and test with <strong>Space</strong> before exporting.</p>
+      <h3>Splice Out Mid-Clip Pauses &amp; Mistakes</h3>
+      <p>Select any middle portion on the waveform, zoom in, click <strong>Cut Mid Selection</strong>, and audition with <strong>Space</strong> or <strong>Enter</strong>.</p>
     </article>
     <article class="mini-card">
-      <h3>Podcasts &amp; Video Voiceovers</h3>
-      <p>Clean steady background hum, boost 2.8 kHz vocal clarity, normalize loudness, and pair with <a href="/audio-to-text">Audio to Text</a> for captions or transcripts.</p>
+      <h3>Podcasts, Voiceovers &amp; Captions</h3>
+      <p>Clean background hum, boost vocal clarity, render to WAV or WEBM, and generate captions or transcripts in <a href="/audio-to-text">Audio to Text</a>.</p>
     </article>
     <article class="mini-card">
-      <h3>More Creator Guides</h3>
-      <p>Browse tutorials on <a href="/guides">Creator Guides Hub</a>, <a href="/guides/clean-podcast-voice-recordings">Voice Cleaning Guide</a>, or <a href="/background-remover">AI Background Remover</a>.</p>
+      <h3>Guides &amp; Related Tools</h3>
+      <p>Explore <a href="/guides">Creator Guides Hub</a>, <a href="/guides/clean-podcast-voice-recordings">Voice Cleaning Guide</a>, or <a href="/background-remover">AI Background Remover</a>.</p>
     </article>
   </div>
 </section>
@@ -545,20 +551,16 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
   <h2 id="faq-heading">Frequently Asked Questions (FAQ)</h2>
   <div class="faq-list">
     <details class="faq-item" open>
-      <summary>Can I cut a clip from the middle and zoom into the waveform?</summary>
-      <p>Yes. Zoom in with <strong>Zoom In (+)</strong>, set <strong>Selection Start</strong> and <strong>Selection End</strong> on the waveform, and click <strong>Cut / Delete Selected Range</strong> to remove any middle section.</p>
+      <summary>How do I cut a middle part or trim a track cleanly?</summary>
+      <p>Click or drag on the waveform (or adjust <strong>Selection Start</strong> and <strong>Selection End</strong>), zoom in with <strong>Zoom In (+)</strong>, and click <strong>Cut Mid Selection</strong> to remove the selected middle section or <strong>Keep Selection Only</strong> to trim edges.</p>
     </details>
     <details class="faq-item">
-      <summary>How do I live-test Normalize, Pitch, Tempo, EQ, and Enhancer using Play, Space, or Enter?</summary>
-      <p>Change any control and click <strong>Play Live Test</strong> or press <strong>Space</strong> or <strong>Enter</strong> (when not typing in a text input) to play/pause the live processed audio immediately.</p>
+      <summary>How do I live-test Normalize, Pitch, Tempo, EQ, and Voice Enhancer?</summary>
+      <p>Change any slider and press <strong>Play Live Test</strong> or hit <strong>Space</strong> / <strong>Enter</strong> (outside text inputs) to hear changes immediately in real time before rendering.</p>
     </details>
     <details class="faq-item">
-      <summary>Why is it faster now than earlier browser builds?</summary>
-      <p>Live testing uses a real-time Web Audio graph without re-rendering the entire file on every slider move, and final rendering uses streamlined sample loops and direct export.</p>
-    </details>
-    <details class="faq-item">
-      <summary>Are MPEG files and local privacy supported?</summary>
-      <p>Yes. MPEG, MPG, MP3, WAV, OGG, M4A, and WEBM files up to 100 MB are supported, and processing runs locally in your browser. See our <a href="/privacy-policy">Privacy Policy</a>, <a href="/terms">Terms of Service</a>, and <a href="/disclaimer">Disclaimer</a>.</p>
+      <summary>Are MPEG (.mpeg / .mpg) files and local privacy supported?</summary>
+      <p>Yes. MPEG, MPG, MP3, WAV, OGG, M4A, WEBM, and FLAC files up to 100 MB are supported, and all processing runs locally in your browser. See <a href="/privacy-policy">Privacy Policy</a>, <a href="/terms">Terms of Service</a>, and <a href="/disclaimer">Disclaimer</a>.</p>
     </details>
   </div>
 </section>
@@ -567,14 +569,14 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 <footer class="site">
   <div class="wrap">
     <div class="footer-top">
-      <div>
+      <div class="footer-col">
         <a class="brand" href="/">
           <span class="brand-badge" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3l2.4 5.2L20 10.6l-5.6 2.4L12 18.2l-2.4-5.2L4 10.6l5.6-2.4L12 3z"/></svg>
           </span>
           <span class="brand-text">Luumiya Studio</span>
         </a>
-        <p class="footer-brand-desc">Fast browser-based audio cutting, waveform zoom, live DSP testing, voice enhancement, transcription, and visual creator tools.</p>
+        <p class="footer-brand-desc">Fast browser-based track cutting, waveform zoom, live DSP auditioning, voice enhancement, transcription, and visual creator tools.</p>
         <p class="footer-meta">Publisher: Parveen Kumar &middot; India</p>
       </div>
       <div class="footer-col">
@@ -628,8 +630,9 @@ let busy = false;
 
 let zoomLevel = 1;
 let playheadSec = 0;
+let isDraggingWave = false;
+let dragAnchorSec = 0;
 
-// Live Web Audio audition graph
 let liveCtx = null;
 let liveSrcNode = null;
 let liveHp = null;
@@ -643,7 +646,6 @@ let liveStartWallTime = 0;
 let liveStartOffsetSec = 0;
 let liveRaf = null;
 
-// Mic recording state
 let mediaRecorder = null;
 let recChunks = [];
 let recStream = null;
@@ -680,8 +682,7 @@ function getNormMultiplier(buf) {
   if (!buf || targetPct <= 0) return 1;
   const targetPeak = Math.min(0.99, targetPct / 100);
   const ch = buf.numberOfChannels;
-  const d = buf.getChannelData(0);
-  const stride = Math.max(1, Math.floor(d.length / 40000));
+  const stride = Math.max(1, Math.floor(buf.length / 40000));
   let peak = 0;
   for (let c = 0; c < ch; c++) {
     const arr = buf.getChannelData(c);
@@ -865,7 +866,7 @@ function syncControls() {
   $('trimStart').disabled = dis;
   $('trimEnd').disabled = dis;
   $('playheadSlider').disabled = dis;
-  $('zoomInBtn').disabled = dis || zoomLevel >= 8;
+  $('zoomInBtn').disabled = dis || zoomLevel >= 6;
   $('zoomOutBtn').disabled = dis || zoomLevel <= 1;
   $('zoomResetBtn').disabled = dis || zoomLevel === 1;
   $('cutMidBtn').disabled = dis;
@@ -907,8 +908,9 @@ function syncControls() {
 
 function drawWaveform() {
   const canvas = $('waveCanvas');
-  const containerW = Math.max(600, $('waveScroll').clientWidth || 1080);
-  const w = Math.round(containerW * zoomLevel);
+  const scroller = $('waveScroll');
+  const baseW = Math.max(280, (scroller.clientWidth || 960) - 2);
+  const w = Math.round(baseW * zoomLevel);
   const h = canvas.height;
   if (canvas.width !== w) canvas.width = w;
   canvas.style.width = `${w}px`;
@@ -932,11 +934,9 @@ function drawWaveform() {
   const xEnd = Math.max(0, Math.min(w, (eTime / dur) * w));
   const xHead = Math.max(0, Math.min(w, (playheadSec / dur) * w));
 
-  // Selected edit region highlight
   ctx.fillStyle = 'rgba(236,72,153,0.16)';
   ctx.fillRect(xStart, 0, Math.max(2, xEnd - xStart), h);
 
-  // Waveform peaks
   const len = peaksCache.length;
   for (let x = 0; x < w; x++) {
     const pIdx = Math.min(len - 1, Math.floor((x / w) * len));
@@ -946,7 +946,6 @@ function drawWaveform() {
     ctx.fillRect(x, (h - barH) / 2, 1, barH);
   }
 
-  // Selection boundaries
   ctx.strokeStyle = '#f472b6';
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -954,7 +953,6 @@ function drawWaveform() {
   ctx.moveTo(xEnd, 0); ctx.lineTo(xEnd, h);
   ctx.stroke();
 
-  // Playhead line
   ctx.strokeStyle = '#38bdf8';
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -1113,7 +1111,7 @@ function cutMidRange() {
   const cutStart = Math.max(0, Math.min(srcBuf.length, Math.floor(sSec * sr)));
   const cutEnd = Math.max(cutStart, Math.min(srcBuf.length, Math.floor(eSec * sr)));
   const cutLen = cutEnd - cutStart;
-  if (cutLen <= 1) return say('Select a wider range on the waveform to cut.', true);
+  if (cutLen <= 1) return say('Select a range on the waveform or sliders to cut.', true);
   const newLen = srcBuf.length - cutLen;
   if (newLen < Math.max(1, Math.floor(0.05 * sr))) {
     return say('Cannot delete the entire clip.', true);
@@ -1130,7 +1128,7 @@ function cutMidRange() {
   if (origUrl) URL.revokeObjectURL(origUrl);
   origUrl = URL.createObjectURL(encodeWavBlob(out));
   $('orig').src = origUrl;
-  setSourceBuffer(out, `Cut ${sSec.toFixed(2)}s – ${eSec.toFixed(2)}s out of track (${out.duration.toFixed(2)}s left).`);
+  setSourceBuffer(out, `Cut ${sSec.toFixed(2)}s – ${eSec.toFixed(2)}s out of track (${out.duration.toFixed(2)}s remaining).`);
 }
 
 function keepSelectedRange() {
@@ -1401,7 +1399,6 @@ async function renderAndPrepareDownload() {
   }
 }
 
-// Event listeners
 $('file').addEventListener('change', (e) => loadFile(e.target.files[0]));
 $('recStartBtn').addEventListener('click', startRecording);
 $('recStopBtn').addEventListener('click', stopRecording);
@@ -1414,7 +1411,7 @@ $('clearClipBtn').addEventListener('click', clearAudio);
 $('go').addEventListener('click', renderAndPrepareDownload);
 
 $('zoomInBtn').addEventListener('click', () => {
-  zoomLevel = Math.min(8, Number((zoomLevel * 1.5).toFixed(1)));
+  zoomLevel = Math.min(6, Number((zoomLevel * 1.5).toFixed(1)));
   syncControls();
   drawWaveform();
 });
@@ -1437,15 +1434,41 @@ $('playheadSlider').addEventListener('input', () => {
   else drawWaveform();
 });
 
-$('waveCanvas').addEventListener('click', (e) => {
-  if (!srcBuf) return;
+const getSecFromClientX = (clientX) => {
   const rect = $('waveCanvas').getBoundingClientRect();
-  const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-  playheadSec = ratio * srcBuf.duration;
-  $('playheadSlider').value = playheadSec.toFixed(2);
-  $('playheadVal').textContent = `${playheadSec.toFixed(2)}s`;
+  const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+  return ratio * srcBuf.duration;
+};
+
+$('waveCanvas').addEventListener('pointerdown', (e) => {
+  if (!srcBuf) return;
+  isDraggingWave = true;
+  $('waveCanvas').setPointerCapture(e.pointerId);
+  dragAnchorSec = getSecFromClientX(e.clientX);
+  playheadSec = dragAnchorSec;
+  $('trimStart').value = dragAnchorSec.toFixed(2);
+  $('trimEnd').value = dragAnchorSec.toFixed(2);
+  syncControls();
+  drawWaveform();
+});
+
+$('waveCanvas').addEventListener('pointermove', (e) => {
+  if (!isDraggingWave || !srcBuf) return;
+  const cur = getSecFromClientX(e.clientX);
+  const a = Math.min(dragAnchorSec, cur);
+  const b = Math.max(dragAnchorSec, cur);
+  $('trimStart').value = a.toFixed(2);
+  $('trimEnd').value = b.toFixed(2);
+  playheadSec = cur;
+  syncControls();
+  drawWaveform();
+});
+
+$('waveCanvas').addEventListener('pointerup', (e) => {
+  if (!isDraggingWave) return;
+  isDraggingWave = false;
+  try { $('waveCanvas').releasePointerCapture(e.pointerId); } catch (_) {}
   if (livePlaying) startLiveTest();
-  else drawWaveform();
 });
 
 ['normSlider', 'nr', 'enh', 'pitch', 'tempo', 'eqLow', 'eqMid', 'eqHigh'].forEach((id) => {
@@ -1459,8 +1482,7 @@ $('trimStart').addEventListener('input', () => {
   const s = Number($('trimStart').value);
   const e = Number($('trimEnd').value);
   if (s > e) $('trimEnd').value = String(s);
-  $('trimStartVal').textContent = `${Number($('trimStart').value).toFixed(2)}s`;
-  $('trimEndVal').textContent = `${Number($('trimEnd').value).toFixed(2)}s`;
+  syncControls();
   drawWaveform();
 });
 
@@ -1468,8 +1490,7 @@ $('trimEnd').addEventListener('input', () => {
   const s = Number($('trimStart').value);
   const e = Number($('trimEnd').value);
   if (e < s) $('trimStart').value = String(e);
-  $('trimStartVal').textContent = `${Number($('trimStart').value).toFixed(2)}s`;
-  $('trimEndVal').textContent = `${Number($('trimEnd').value).toFixed(2)}s`;
+  syncControls();
   drawWaveform();
 });
 
@@ -1477,7 +1498,6 @@ document.querySelectorAll('.preset-btn').forEach((btn) => {
   btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
 });
 
-// Space or Enter shortcut for live test play/pause
 document.addEventListener('keydown', (e) => {
   const tag = (e.target && e.target.tagName) || '';
   if (['INPUT', 'SELECT', 'TEXTAREA'].includes(tag)) return;
@@ -1489,6 +1509,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+window.addEventListener('resize', drawWaveform);
 window.addEventListener('pagehide', () => {
   stopLiveTest(false);
   stopRecording();
