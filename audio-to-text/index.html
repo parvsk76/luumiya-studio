@@ -523,7 +523,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
       </div>
 
       <div class="row">
-        <button class="btn" id="translateBtn" type="button">Translate Text</button>
+        <button class="btn" id="translateBtn" type="button" disabled>Translate Text</button>
         <button class="btn ghost" id="copyTranslatedBtn" type="button" disabled>Copy Translated</button>
         <button class="btn ghost" id="dlTransTxt" type="button" disabled>Download Translated .txt</button>
         <button class="btn ghost" id="dlTransSrt" type="button" disabled>Download Translated .srt</button>
@@ -747,12 +747,8 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 </footer>
 
 <script type="module">
-import { pipeline } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/+esm';
-
 const $ = (id) => document.getElementById(id);
 
-let asr = null;
-let translator = null;
 let selectedFile = null;
 let playerUrl = null;
 let ttsDownloadUrl = null;
@@ -761,6 +757,9 @@ let initialSourceText = '';
 let detectedLang = '';
 let availableVoices = [];
 let busy = false;
+let aiWorker = null;
+let workerReqId = 0;
+const pendingWorkerJobs = new Map();
 
 const LANG_LABELS = {
   auto: 'Auto Detect (Same as Voice)',
@@ -866,6 +865,129 @@ const COMMON_WHISPER_HALLUCINATIONS = [
   'you',
   '.'
 ];
+
+// Dedicated Web Worker so heavy ONNX/Whisper inference NEVER freezes the page UI
+function getAiWorker() {
+  if (aiWorker) return aiWorker;
+  const workerCode = `
+    import { pipeline } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/+esm';
+    let asrPipe = null;
+    let transPipe = null;
+
+    function collapseRepeatedTokens(text) {
+      if (!text) return '';
+      const words = text.trim().split(/\\s+/);
+      const out = [];
+      let streak = 0;
+      for (const w of words) {
+        const prev = out[out.length - 1];
+        if (prev && prev.toLowerCase() === w.toLowerCase()) {
+          streak += 1;
+          if (streak >= 2) continue;
+        } else {
+          streak = 0;
+        }
+        out.push(w);
+      }
+      return out.join(' ');
+    }
+
+    self.onmessage = async (e) => {
+      const { id, type, payload } = e.data;
+      try {
+        if (type === 'transcribe') {
+          if (!asrPipe) {
+            self.postMessage({ id, type: 'status', text: 'Loading Whisper speech model (q8 quantized)…' });
+            asrPipe = await pipeline('automatic-speech-recognition', 'Xenova/whisper-base', {
+              dtype: 'q8',
+              progress_callback: (p) => {
+                if (p && p.status === 'progress' && typeof p.progress === 'number') {
+                  self.postMessage({ id, type: 'progress', value: Math.round(p.progress) });
+                }
+              },
+            });
+          }
+          const pcm = new Float32Array(payload.pcmBuffer);
+          const opts = {
+            return_timestamps: true,
+            chunk_length_s: 30,
+            stride_length_s: 5,
+            task: 'transcribe',
+            repetition_penalty: 1.25,
+            no_repeat_ngram_size: 3,
+          };
+          if (payload.language && payload.language !== 'auto') {
+            opts.language = payload.language;
+          }
+          const res = await asrPipe(pcm, opts);
+          const chunks = (res.chunks || []).map((c) => ({
+            start: c.timestamp?.[0] ?? 0,
+            end: c.timestamp?.[1] ?? ((c.timestamp?.[0] ?? 0) + 2.5),
+            text: collapseRepeatedTokens((c.text || '').trim()),
+          })).filter((c) => c.text);
+
+          const cleanText = collapseRepeatedTokens((res.text || '').trim());
+          self.postMessage({
+            id,
+            type: 'result',
+            data: { text: cleanText, chunks, language: res.language || '' },
+          });
+        } else if (type === 'translate') {
+          if (!transPipe) {
+            self.postMessage({ id, type: 'status', text: 'Loading translation model (q8 quantized)…' });
+            transPipe = await pipeline('translation', 'Xenova/nllb-200-distilled-600M', {
+              dtype: 'q8',
+              progress_callback: (p) => {
+                if (p && p.status === 'progress' && typeof p.progress === 'number') {
+                  self.postMessage({ id, type: 'progress', value: Math.round(p.progress) });
+                }
+              },
+            });
+          }
+          const out = await transPipe(payload.text, {
+            src_lang: payload.srcNllb,
+            tgt_lang: payload.tgtNllb,
+          });
+          const translated = Array.isArray(out) ? out[0]?.translation_text : out?.translation_text;
+          self.postMessage({ id, type: 'result', data: { translated: (translated || '').trim() } });
+        }
+      } catch (err) {
+        self.postMessage({ id, type: 'error', error: err?.message || String(err) });
+      }
+    };
+  `;
+  const blob = new Blob([workerCode], { type: 'application/javascript' });
+  const url = URL.createObjectURL(blob);
+  aiWorker = new Worker(url, { type: 'module' });
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+  aiWorker.onmessage = (ev) => {
+    const { id, type, value, text, data, error } = ev.data;
+    const job = pendingWorkerJobs.get(id);
+    if (!job) return;
+    if (type === 'progress') {
+      if (job.onProgress) job.onProgress(value);
+    } else if (type === 'status') {
+      if (job.onStatus) job.onStatus(text);
+    } else if (type === 'result') {
+      pendingWorkerJobs.delete(id);
+      job.resolve(data);
+    } else if (type === 'error') {
+      pendingWorkerJobs.delete(id);
+      job.reject(new Error(error || 'Worker processing error'));
+    }
+  };
+  return aiWorker;
+}
+
+function runWorkerTask(type, payload, transfer = [], onProgress = null, onStatus = null) {
+  const worker = getAiWorker();
+  const id = ++workerReqId;
+  return new Promise((resolve, reject) => {
+    pendingWorkerJobs.set(id, { resolve, reject, onProgress, onStatus });
+    worker.postMessage({ id, type, payload }, transfer);
+  });
+}
 
 const say = (msg, isError = false) => {
   $('status').textContent = msg;
@@ -987,10 +1109,28 @@ function mixToMono16k(buf) {
   return mono;
 }
 
+function hasSevereWordLoop(text) {
+  const words = (text || '').trim().split(/\s+/).filter(Boolean);
+  if (words.length < 6) return false;
+  const freq = new Map();
+  for (const w of words) {
+    const k = w.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+    if (!k) continue;
+    freq.set(k, (freq.get(k) || 0) + 1);
+  }
+  let maxCount = 0;
+  for (const count of freq.values()) {
+    if (count > maxCount) maxCount = count;
+  }
+  // If a single word makes up > 45% of a 6+ word output, it's a decoder repetition loop
+  return maxCount >= 5 && maxCount / words.length > 0.45;
+}
+
 function isLikelyHallucination(text, chosenLang) {
   const clean = (text || '').trim().toLowerCase().replace(/[.!?]+$/g, '');
   if (!clean) return true;
   if (COMMON_WHISPER_HALLUCINATIONS.includes(clean)) return true;
+  if (hasSevereWordLoop(text)) return true;
   if ((chosenLang === 'hi' || chosenLang === 'pa') && /^[a-z0-9\s',.-]+$/i.test(clean) && clean.split(/\s+/).length >= 3) {
     return true;
   }
@@ -1005,20 +1145,11 @@ async function generateTextFromAudio() {
 
   let ctx = null;
   try {
-    say('Loading speech recognition model (whisper-base for better multilingual accuracy)…');
-    asr ??= await pipeline('automatic-speech-recognition', 'Xenova/whisper-base', {
-      progress_callback: (p) => {
-        if (p?.status === 'progress' && typeof p.progress === 'number') {
-          $('prog').value = Math.round(p.progress);
-        }
-      },
-    });
-
     say('Decoding audio file…');
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     ctx = new AudioCtx({ sampleRate: 16000 });
     const buf = await ctx.decodeAudioData(await selectedFile.arrayBuffer());
-    const pcm = mixToMono16k(buf);
+    const pcm = new Float32Array(mixToMono16k(buf));
     const duration = buf.duration;
 
     let peak = 0;
@@ -1027,39 +1158,39 @@ async function generateTextFromAudio() {
       if (abs > peak) peak = abs;
     }
     if (peak > 0 && peak < 0.25) {
-      const gain = Math.min(4, 0.7 / peak);
+      const gain = Math.min(3.5, 0.65 / peak);
       for (let i = 0; i < pcm.length; i++) {
         pcm[i] = Math.max(-1, Math.min(1, pcm[i] * gain));
       }
     }
 
     const chosenLang = $('audioLang').value;
-    const opts = {
-      return_timestamps: true,
-      chunk_length_s: 30,
-      stride_length_s: 5,
-      task: 'transcribe',
-    };
+    detectedLang = chosenLang !== 'auto' ? chosenLang : '';
 
-    if (chosenLang && chosenLang !== 'auto') {
-      opts.language = chosenLang;
-      detectedLang = chosenLang;
-    } else {
-      detectedLang = '';
-    }
+    say('Generating text in background worker…');
+    const pcmCopy = pcm.slice();
+    let r = await runWorkerTask(
+      'transcribe',
+      { pcmBuffer: pcmCopy.buffer, language: chosenLang },
+      [pcmCopy.buffer],
+      (v) => { $('prog').value = v; },
+      (st) => say(st)
+    );
 
-    say('Generating text in the voice language…');
-    let r = await asr(pcm, opts);
     let rawText = (r?.text || '').trim();
-
     if ((!chosenLang || chosenLang === 'auto') && isLikelyHallucination(rawText, 'auto')) {
-      say('Auto-detect was uncertain; trying Hindi speech pass…');
-      const hiResult = await asr(pcm, { ...opts, language: 'hi' });
-      const hiText = (hiResult?.text || '').trim();
-      if (hiText && !isLikelyHallucination(hiText, 'hi')) {
-        r = hiResult;
+      say('Auto-detect had repetition/uncertainty; trying Hindi pass…');
+      const hiCopy = pcm.slice();
+      const hiRes = await runWorkerTask(
+        'transcribe',
+        { pcmBuffer: hiCopy.buffer, language: 'hi' },
+        [hiCopy.buffer],
+        (v) => { $('prog').value = v; }
+      );
+      if (hiRes?.text && !isLikelyHallucination(hiRes.text, 'hi')) {
+        r = hiRes;
         detectedLang = 'hi';
-        rawText = hiText;
+        rawText = hiRes.text.trim();
       }
     }
 
@@ -1068,26 +1199,21 @@ async function generateTextFromAudio() {
     }
     updateBadges();
 
-    segments = (r.chunks || [])
-      .map((c) => ({
-        start: c.timestamp?.[0] ?? 0,
-        end: c.timestamp?.[1] ?? ((c.timestamp?.[0] ?? 0) + 2.5),
-        text: (c.text || '').trim(),
-      }))
-      .filter((s) => s.text);
+    if (!rawText || isLikelyHallucination(rawText, chosenLang)) {
+      $('ta').value = '';
+      segments = [];
+      initialSourceText = '';
+      onAnyTextChange();
+      say('Speech was unclear or repetitive in this clip. Select Punjabi or Hindi in "Audio Language" and try again.', true);
+      return;
+    }
 
-    if (!segments.length && rawText) {
+    segments = (r.chunks || []).filter((c) => c.text && !hasSevereWordLoop(c.text));
+    if (!segments.length) {
       segments = [{ start: 0, end: duration || 3, text: rawText }];
     }
 
     initialSourceText = segments.map((s) => s.text).join(' ').trim();
-    if (!initialSourceText || isLikelyHallucination(initialSourceText, chosenLang)) {
-      $('ta').value = '';
-      onAnyTextChange();
-      say('Could not clearly detect speech in this clip. Try selecting Punjabi or Hindi in "Audio Language" and click Generate Text again.', true);
-      return;
-    }
-
     $('ta').value = initialSourceText;
     if ($('ttsSourcePick').value === 'source') {
       $('ttsTa').value = initialSourceText;
@@ -1129,18 +1255,18 @@ async function translatePiece(text, srcCode, tgtCode) {
 
   if (tgtNllb) {
     try {
-      translator ??= await pipeline('translation', 'Xenova/nllb-200-distilled-600M', {
-        progress_callback: (p) => {
-          if (p?.status === 'progress' && typeof p.progress === 'number') {
-            $('prog').value = Math.round(p.progress);
-          }
-        },
-      });
-      const res = await translator(text, { src_lang: srcNllb, tgt_lang: tgtNllb });
-      const out = Array.isArray(res) ? res[0]?.translation_text : res?.translation_text;
-      if (out && out.trim()) return out.trim();
+      const out = await runWorkerTask(
+        'translate',
+        { text, srcNllb, tgtNllb },
+        [],
+        (v) => { $('prog').value = v; },
+        (st) => say(st)
+      );
+      if (out?.translated && out.translated.trim()) {
+        return out.translated.trim();
+      }
     } catch (e) {
-      console.warn('Local translation fallback to API:', e);
+      console.warn('Worker translation fallback to API:', e);
     }
   }
 
@@ -1567,6 +1693,10 @@ $('stopSpeechBtn').addEventListener('click', stopSpeech);
 
 window.addEventListener('pagehide', () => {
   stopSpeech();
+  if (aiWorker) {
+    aiWorker.terminate();
+    aiWorker = null;
+  }
   if (playerUrl) URL.revokeObjectURL(playerUrl);
   if (ttsDownloadUrl) URL.revokeObjectURL(ttsDownloadUrl);
 });
