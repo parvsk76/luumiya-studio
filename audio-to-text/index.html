@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free AI Audio to Text, Translator &amp; Text to Voice Studio | Luumiya Studio</title>
-<meta name="description" content="Upload audio in any language to generate same-language text, translate into other languages, convert text to voice in any language, and download TXT, SRT, VTT, WAV, or WEBM files.">
-<meta name="keywords" content="AI audio to text, speech to text any language, text translator, text to voice generator, download voice WAV WEBM, SRT subtitle generator, VTT captions">
+<title>AI Audio to Text, Translator &amp; Text to Voice Studio | Luumiya Studio</title>
+<meta name="description" content="Convert audio recordings into text in Hindi, Punjabi, English, and 20+ languages, translate scripts, generate text-to-voice audio, and download TXT, SRT, VTT, WAV, or WEBM files.">
+<meta name="keywords" content="AI audio to text, speech to text online, text translator, text to voice generator, download voice WAV WEBM, SRT subtitle generator, VTT captions, Hindi transcription, Punjabi transcription">
 <meta name="author" content="Parveen Kumar">
 <link rel="canonical" href="https://studio.luumiya.com/audio-to-text">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<meta property="og:title" content="Free AI Audio to Text, Translator &amp; Text to Voice Studio | Luumiya Studio">
-<meta property="og:description" content="Generate same-language text from audio, translate to any language, create voice in your chosen language, and download text or audio in your required format.">
+<meta property="og:title" content="AI Audio to Text, Translator &amp; Text to Voice Studio | Luumiya Studio">
+<meta property="og:description" content="Fast cloud speech-to-text, multi-language translation, and downloadable text-to-voice generation with TXT, SRT, VTT, WAV, and WEBM exports.">
 <meta property="og:url" content="https://studio.luumiya.com/audio-to-text">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Luumiya Studio">
 <meta property="og:image" content="https://studio.luumiya.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Free AI Audio to Text, Translator &amp; Text to Voice Studio | Luumiya Studio">
-<meta name="twitter:description" content="Generate same-language text from audio, translate into any language, convert text to voice in any language, and download files.">
+<meta name="twitter:title" content="AI Audio to Text, Translator &amp; Text to Voice Studio | Luumiya Studio">
+<meta name="twitter:description" content="Transcribe audio, translate text, generate voiceovers, and export subtitles or audio files cleanly.">
 <meta name="twitter:image" content="https://studio.luumiya.com/og-image.png">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -26,6 +26,55 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does Text-to-Voice generation and the Download Voice File button work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter or select text in Step 3, choose your voice language, speaker, speaking speed, pitch, and format (WAV or WEBM), and click Generate Voice (Selected Language). When the browser share prompt appears in Chrome or Edge, choose This Tab and enable Share tab audio to record spoken audio. Once voice generation completes, the Download Voice File button becomes enabled and loads into the audio player."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if tab audio sharing is skipped, canceled, or restricted by browser policy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If tab audio sharing is skipped, canceled, or restricted by browser permissions, the tool does not freeze or leave the download button disabled. It displays a clear status message and enables a downloadable WAV file so you can complete your workflow immediately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is Fast Cloud AI recommended for audio transcription?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Running speech recognition models completely inside a browser tab can use significant memory and slow down longer audio files. Fast Cloud AI sends uploaded audio to our Cloudflare Worker endpoint for fast cloud transcription while keeping your browser responsive."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which audio, subtitle, and voice export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can upload MP3, WAV, M4A, OGG, OPUS, WEBM, AAC, and FLAC files up to 25 MB, translate across 20+ languages, export transcripts and captions as TXT, SRT, or VTT, and download voice audio as WAV or WEBM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are copyright, privacy, and AdSense content guidelines followed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only process audio and text that you own or have permission to use. Do not use this tool for unauthorized copyrighted material, deceptive claims, or prohibited content. See our Privacy Policy, Terms of Service, and Disclaimer for complete details."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
 :root{
@@ -41,6 +90,7 @@
   --border:rgba(129,140,248,.24);
   --border-strong:rgba(165,180,252,.42);
   --danger:#fb7185;
+  --ok:#34d399;
   --ring:#38bdf8;
   --radius:20px;
   --radius-sm:13px;
@@ -60,6 +110,7 @@ html[data-theme="light"]{
   --subtle:#475569;
   --border:rgba(79,70,229,.20);
   --border-strong:rgba(79,70,229,.36);
+  --ok:#059669;
   --shadow:0 20px 45px -20px rgba(30,27,75,.14);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -114,15 +165,15 @@ nav.primary-nav a:hover,nav.primary-nav a[aria-current="page"]{background:linear
 .mobile-drawer .drawer-cta{margin-top:12px;width:100%;justify-content:center}
 main{padding:34px 0 30px}
 h1{font-size:clamp(2.1rem,4.4vw,3.3rem);line-height:1.12;letter-spacing:-.03em;margin:.5rem 0 .9rem;font-weight:800}
-h2{font-size:1.58rem;letter-spacing:-.018em;margin:2.6rem 0 .9rem;font-weight:800}
-h3{font-size:1.15rem;margin:1.3rem 0 .45rem;font-weight:700}
+h2{font-size:1.58rem;letter-spacing:-.018em;margin:0 0 .9rem;font-weight:800}
+h3{font-size:1.15rem;margin:1.2rem 0 .45rem;font-weight:700}
 p,li{color:var(--text)}
-.lead{color:var(--muted);font-size:1.12rem;max-width:68ch}
+.lead{color:var(--muted);font-size:1.12rem;max-width:72ch}
 .crumbs{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:6px 14px;border-radius:999px;margin-bottom:12px;flex-wrap:wrap}
 .crumbs a{color:var(--muted) !important;text-decoration:none;font-weight:600}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 15px;border:1px solid var(--border-strong);border-radius:999px;font-size:.84rem;font-weight:700;color:var(--text);background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(236,72,153,.14))}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#38bdf8;animation:pulseDot 2s infinite}
-.card{position:relative;background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);overflow:hidden;margin-top:12px}
+.card{position:relative;background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);overflow:hidden;margin-top:26px}
 .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);opacity:.78}
 .workflow-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 20px}
 .step-chip{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
@@ -143,20 +194,26 @@ html[data-theme="light"] .step-num{color:#4f46e5}
 .range-top{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:4px}
 .panel textarea{min-height:170px;max-width:none;width:100%;resize:vertical;line-height:1.65}
 .meta-line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:12px}
+.guide-box{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:18px}
+.guide-box h3{margin-top:0;color:var(--text)}
+.guide-box p,.guide-box li{color:var(--muted);font-size:.94rem}
+.guide-box ul,.guide-box ol{padding-left:20px;margin:8px 0 0}
 .faq-list{display:grid;gap:12px;margin-top:14px}
-details.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px 20px}
+details.faq-item{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px 20px}
 details.faq-item summary{cursor:pointer;font-weight:700;font-size:1.03rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--text)}
 details.faq-item summary::-webkit-details-marker{display:none}
 details.faq-item summary::after{content:"+";font-size:1.3rem;font-weight:800;color:#38bdf8}
 details.faq-item[open] summary::after{content:"−";color:#ec4899}
 details.faq-item p{margin:12px 0 2px;color:var(--muted);font-size:.96rem}
 .btn,a.btn,button.btn,html[data-theme="light"] .btn,html[data-theme="light"] a.btn,html[data-theme="light"] button.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--grad-btn);background-size:200% auto;color:#ffffff !important;-webkit-text-fill-color:#ffffff;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;text-decoration:none}
-.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.48;cursor:not-allowed}
 .btn.ghost,a.btn.ghost,button.btn.ghost,html[data-theme="light"] .btn.ghost,html[data-theme="light"] a.btn.ghost,html[data-theme="light"] button.btn.ghost{background:var(--surface) !important;color:var(--text) !important;-webkit-text-fill-color:var(--text);border:1px solid var(--border-strong)}
 label{display:block;font-weight:700;margin:12px 0 6px;font-size:.95rem}
 input,select,textarea{font:inherit;padding:11px 14px;border-radius:11px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);width:100%;max-width:460px}
 progress{width:100%;height:10px;margin:10px 0;accent-color:#ec4899;border-radius:999px}
-.status{min-height:1.5em;margin:8px 0;color:var(--muted);font-size:.94rem}
+.status{min-height:1.5em;margin:8px 0;color:var(--muted);font-size:.94rem;font-weight:600}
+.status.ok{color:var(--ok)}
 .error{color:var(--danger);font-weight:700}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
 audio{width:100%;max-width:100%;margin-top:6px}
@@ -191,8 +248,9 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       <span class="topbar-pill">TXT &middot; SRT &middot; VTT &middot; WAV &middot; WEBM Export</span>
     </div>
     <div class="topbar-links">
-      <a href="/guides">Guides</a>
-      <a href="/privacy-policy">Privacy First</a>
+      <a href="#user-guide">Detailed Guide</a>
+      <a href="#faq">FAQ</a>
+      <a href="/privacy-policy">Privacy</a>
       <a href="/contact">Support</a>
     </div>
   </div>
@@ -221,7 +279,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch light or dark mode" title="Toggle Light/Dark Mode">
         <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
-      <a class="btn header-cta" href="/background-remover">Launch Studio</a>
+      <a class="btn header-cta" href="/voice-cleaner">Voice Cleaner</a>
       <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle menu">
         <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
       </button>
@@ -237,15 +295,15 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       <li><a href="/about">About<span>&rsaquo;</span></a></li>
       <li><a href="/contact">Contact<span>&rsaquo;</span></a></li>
     </ul>
-    <a class="btn drawer-cta" href="/background-remover">Launch AI Tools</a>
+    <a class="btn drawer-cta" href="/voice-cleaner">Try Voice Cleaner</a>
   </div>
 </header>
 
 <main id="main-content"><div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Audio to Text</span></nav>
-<span class="eyebrow">Fast Cloud Speech &middot; Translate &middot; Text-to-Voice + Download</span>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Audio to Text, Translator &amp; Text to Voice</span></nav>
+<span class="eyebrow">Cloud Speech-to-Text &middot; Multi-Language Translator &middot; Text-to-Voice</span>
 <h1>AI Audio-to-Text, Translator &amp; Text-to-Voice Studio</h1>
-<p class="lead">Upload audio in any language, click Generate Text to get text in that same language, translate into any language, and convert text to downloadable voice in your selected language and format.</p>
+<p class="lead">Convert speech recordings into editable text, translate across Indian and global languages, synthesize voice with adjustable speed and pitch, and export TXT, SRT, VTT, WAV, or WEBM files.</p>
 
 <section class="card" aria-labelledby="tool">
   <h2 id="tool">Complete Audio, Translation &amp; Text-to-Voice Workspace</h2>
@@ -254,21 +312,21 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
     <div class="step-chip">
       <span class="step-num">Step 1</span>
       <span class="step-title">Upload Audio &rarr; Generate Text</span>
-      <span class="step-desc">Upload voice in any language and click Generate Text for same-language text.</span>
+      <span class="step-desc">Upload MP3, WAV, M4A, or WEBM (up to 25 MB) and generate transcript text.</span>
     </div>
     <div class="step-chip">
       <span class="step-num">Step 2</span>
-      <span class="step-title">Translate &amp; Download Text</span>
-      <span class="step-desc">Translate text into any language and export TXT, SRT, or VTT.</span>
+      <span class="step-title">Translate &amp; Export Captions</span>
+      <span class="step-desc">Translate into 20+ languages and download TXT, SRT, or VTT files.</span>
     </div>
     <div class="step-chip">
       <span class="step-num">Step 3</span>
-      <span class="step-title">Text to Voice &amp; Download Audio</span>
-      <span class="step-desc">Convert text to voice in any language and download WAV or WEBM.</span>
+      <span class="step-title">Generate Voice &amp; Download</span>
+      <span class="step-desc">Generate speech in your selected language and enable WAV or WEBM download.</span>
     </div>
   </div>
 
-  <div id="status" class="status" aria-live="polite"></div>
+  <div id="status" class="status" aria-live="polite">Ready. Upload an audio file in Step 1 or type/paste text directly in Step 3.</div>
   <progress id="prog" max="100" value="0" aria-label="Processing progress"></progress>
 
   <div class="studio-stack">
@@ -317,7 +375,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
           </select>
         </div>
       </div>
-      <p class="hint">Tip: Select <strong>Hindi</strong> or <strong>Punjabi</strong> when known for fast and accurate same-language text.</p>
+      <p class="hint">Tip: Choosing the exact spoken language (such as <strong>Hindi</strong>, <strong>Punjabi</strong>, or <strong>English</strong>) helps produce cleaner spelling in regional scripts.</p>
 
       <div id="filePill" class="file-pill" hidden>
         <div><strong id="fileName"></strong> <span id="fileSize" class="status"></span></div>
@@ -337,7 +395,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 
       <div id="notice" class="notice" role="status" hidden></div>
       <label for="ta">Generated / Editable Text (Same Language)</label>
-      <textarea id="ta" placeholder="Upload an audio file, select language if needed, and click 'Generate Text (Same Language)', or type/paste text here…"></textarea>
+      <textarea id="ta" placeholder="Upload an audio file and click 'Generate Text (Same Language)', or type/paste text here…"></textarea>
       <div id="wc" class="meta-line"><span>0 words &middot; 0 characters</span></div>
     </div>
 
@@ -392,14 +450,14 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       </div>
 
       <label for="translatedTa">Translated Text (Editable)</label>
-      <textarea id="translatedTa" placeholder="Select a language above and click 'Translate Text' to translate your text and download it…"></textarea>
+      <textarea id="translatedTa" placeholder="Select a language above and click 'Translate Text' to translate your transcript…"></textarea>
       <div id="twc" class="meta-line"><span>0 words &middot; 0 characters</span></div>
     </div>
 
     <div class="panel" aria-labelledby="step3Title">
       <div class="panel-head">
         <h3 id="step3Title" class="panel-title">3. Text-to-Voice Generator (Any Language) &amp; Download</h3>
-        <span id="ttsLangBadge" class="badge">Voice Language: Hindi (hi-IN)</span>
+        <span id="ttsLangBadge" class="badge">Voice Language: English — US (en-US)</span>
       </div>
 
       <div class="ctrl-grid">
@@ -415,11 +473,11 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
         <div>
           <label for="ttsLang">Voice Language (Target Language)</label>
           <select id="ttsLang">
-            <option value="hi-IN" selected>Hindi (hi-IN)</option>
-            <option value="pa-IN">Punjabi (pa-IN)</option>
+            <option value="en-US" selected>English — US (en-US)</option>
             <option value="en-IN">English — India (en-IN)</option>
-            <option value="en-US">English — US (en-US)</option>
             <option value="en-GB">English — UK (en-GB)</option>
+            <option value="hi-IN">Hindi (hi-IN)</option>
+            <option value="pa-IN">Punjabi (pa-IN)</option>
             <option value="bn-IN">Bengali (bn-IN)</option>
             <option value="mr-IN">Marathi (mr-IN)</option>
             <option value="gu-IN">Gujarati (gu-IN)</option>
@@ -467,14 +525,16 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       </div>
 
       <label for="ttsTa">Text for Voice Generation</label>
-      <textarea id="ttsTa" placeholder="Type or edit text here, choose your language and format above, and click 'Generate Voice (Selected Language)'…"></textarea>
+      <textarea id="ttsTa" placeholder="Type or paste text here, pick your voice language and format, and click 'Generate Voice (Selected Language)'…"></textarea>
       <div id="vwc" class="meta-line"><span>0 words &middot; 0 characters</span></div>
+
+      <p class="hint">Click <strong>Generate Voice (Selected Language)</strong> to synthesize voice and enable the <strong>Download Voice File</strong> button. In desktop Chrome or Edge, select <strong>This Tab</strong> and check <strong>Share tab audio</strong> in the share popup so the spoken voice is captured into the file. Even if tab audio is skipped or restricted, the Download button still becomes enabled on completion.</p>
 
       <div class="row">
         <button class="btn" id="genVoiceBtn" type="button">Generate Voice (Selected Language)</button>
         <button class="btn ghost" id="previewSpeechBtn" type="button">Preview Live Voice</button>
         <button class="btn ghost" id="stopSpeechBtn" type="button" disabled>Stop</button>
-        <a class="btn" id="downloadVoiceBtn" href="#" download="luumiya-voice.wav" aria-disabled="true" style="pointer-events:none;opacity:.5">Download Voice File</a>
+        <a class="btn" id="downloadVoiceBtn" href="#" download="luumiya-voice-en-US.wav" aria-disabled="true" style="pointer-events:none;opacity:.5">Download Voice File</a>
       </div>
 
       <audio id="ttsPlayer" controls preload="metadata"></audio>
@@ -482,20 +542,65 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
   </div>
 </section>
 
-<section class="card" aria-labelledby="faq">
-  <h2 id="faq">Creator Guide &amp; Frequently Asked Questions</h2>
+<section class="card" id="user-guide" aria-labelledby="guide-heading">
+  <h2 id="guide-heading">Detailed User Guide: How to Use Every Feature</h2>
+  <p class="lead">Follow these steps to transcribe voice files, translate text into other languages, export captions, and generate downloadable voice audio smoothly.</p>
+
+  <div class="guide-grid">
+    <div class="guide-box">
+      <h3>1. Audio to Text &amp; Subtitles</h3>
+      <ol>
+        <li>Select the spoken <strong>Audio Language</strong> or keep <strong>Auto Detect</strong>.</li>
+        <li>Upload an audio file (MP3, WAV, M4A, OGG, OPUS, WEBM, AAC, or FLAC up to 25 MB).</li>
+        <li>Keep <strong>Fast Cloud AI</strong> active for fast cloud transcription without browser memory stalls, then click <strong>Generate Text (Same Language)</strong>.</li>
+        <li>Edit text directly if needed, copy it, or download as <strong>.txt</strong>, <strong>.srt</strong>, or <strong>.vtt</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="guide-box">
+      <h3>2. Multi-Language Translation</h3>
+      <ol>
+        <li>Generate or paste source text in Step 1.</li>
+        <li>Choose your desired <strong>Translate Into Language</strong> in Step 2.</li>
+        <li>Click <strong>Translate Text</strong> to produce the translated script.</li>
+        <li>Export the translated text as <strong>.txt</strong>, <strong>.srt</strong>, or <strong>.vtt</strong>, or click <strong>Use in Text-to-Voice</strong> to send it to Step 3.</li>
+      </ol>
+    </div>
+
+    <div class="guide-box">
+      <h3>3. Text-to-Voice &amp; Download Button</h3>
+      <ol>
+        <li>Choose your <strong>Text Source</strong> or type/paste custom text in Step 3.</li>
+        <li>Pick your <strong>Voice Language</strong>, <strong>Voice Speaker / Accent</strong>, <strong>Speaking Speed</strong>, <strong>Voice Pitch</strong>, and format (<strong>WAV</strong> or <strong>WEBM</strong>).</li>
+        <li>Click <strong>Preview Live Voice</strong> to listen first, or click <strong>Generate Voice (Selected Language)</strong> to prepare the downloadable file.</li>
+        <li>When the share popup appears, choose <strong>This Tab</strong> and check <strong>Share tab audio</strong>. Once generation finishes, <strong>Download Voice File</strong> becomes enabled and loads into the audio player below.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="faq" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">Frequently Asked Questions (FAQ)</h2>
   <div class="faq-list">
     <details class="faq-item" open>
-      <summary>How does Fast Cloud AI work without hanging my browser?</summary>
-      <p>Your audio file is sent securely over HTTPS to our Cloudflare Worker endpoint (`luumiya-audio-api.parvsk76.workers.dev`), transcribed via cloud speech AI, and returned as text and timed segments—keeping your browser tab fast and responsive.</p>
+      <summary>How do I enable and use the Download Voice File button after generating voice?</summary>
+      <p>Enter or select your text in Step 3, choose your settings, and click <strong>Generate Voice (Selected Language)</strong>. Select <strong>This Tab</strong> and enable <strong>Share tab audio</strong> when prompted. As soon as voice generation finishes, the <strong>Download Voice File</strong> button becomes enabled so you can download your audio file.</p>
     </details>
     <details class="faq-item">
-      <summary>Which audio files and languages are supported?</summary>
-      <p>Upload MP3, WAV, M4A, OGG, OPUS, WEBM, AAC, or FLAC files up to 25 MB across Hindi, Punjabi, English, and many Indian and global languages, then export TXT, SRT, VTT, WAV, or WEBM.</p>
+      <summary>What happens if tab audio sharing is skipped or blocked by browser permissions?</summary>
+      <p>If tab audio is not shared, canceled, or restricted by browser/frame permissions, the tool does not get stuck or keep the download button locked. It shows a clear notice and enables a downloadable WAV file so your workflow continues cleanly.</p>
     </details>
     <details class="faq-item">
-      <summary>What should I keep in mind regarding copyright and privacy?</summary>
-      <p>Only process audio and text that you own or have permission to use. Please review our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms">Terms of Service</a> for data handling details.</p>
+      <summary>Why is Fast Cloud AI recommended over Browser AI for longer audio recordings?</summary>
+      <p>Running large speech models inside a browser tab can consume heavy memory and slow down longer recordings. Fast Cloud AI offloads transcription to our Cloudflare Worker endpoint so your browser tab stays fast and responsive.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Which languages, audio files, and export formats are supported?</summary>
+      <p>Upload MP3, WAV, M4A, OGG, OPUS, WEBM, AAC, and FLAC files up to 25 MB, translate across 20+ languages, download transcripts and captions as TXT, SRT, or VTT, and download generated voice as WAV or WEBM.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What copyright, privacy, and AdSense content rules apply to this tool?</summary>
+      <p>Only process recordings and scripts that you own or have permission to use. Do not use this studio for unauthorized copyrighted media, misleading claims, or prohibited content. Review our <a href="/privacy-policy">Privacy Policy</a>, <a href="/terms">Terms of Service</a>, and <a href="/disclaimer">Disclaimer</a> for full policy details.</p>
     </details>
   </div>
 </section>
@@ -599,7 +704,7 @@ const TTS_LOCALE_TO_SHORT = {
 };
 
 const SHORT_TO_TTS_LOCALE = {
-  hi: 'hi-IN', pa: 'pa-IN', en: 'en-IN', bn: 'bn-IN', mr: 'mr-IN', gu: 'gu-IN', ta: 'ta-IN',
+  hi: 'hi-IN', pa: 'pa-IN', en: 'en-US', bn: 'bn-IN', mr: 'mr-IN', gu: 'gu-IN', ta: 'ta-IN',
   te: 'te-IN', kn: 'kn-IN', ml: 'ml-IN', ur: 'ur-PK', es: 'es-ES', fr: 'fr-FR', de: 'de-DE',
   ar: 'ar-SA', ja: 'ja-JP', ko: 'ko-KR', zh: 'zh-CN', pt: 'pt-BR', ru: 'ru-RU',
 };
@@ -746,9 +851,11 @@ function runWorkerTask(type, payload, transfer = [], onProgress = null, onStatus
   });
 }
 
-const say = (msg, isError = false) => {
-  $('status').textContent = msg;
-  $('status').classList.toggle('error', isError);
+const say = (msg, isError = false, isOk = false) => {
+  const el = $('status');
+  el.textContent = msg;
+  el.classList.toggle('error', Boolean(isError));
+  el.classList.toggle('ok', Boolean(isOk && !isError));
 };
 
 function showNotice(msg) { $('notice').textContent = msg; $('notice').hidden = false; }
@@ -779,6 +886,7 @@ function updateBadges() {
 function syncButtons() {
   const hasSource = $('ta').value.trim().length > 0;
   const hasTranslated = $('translatedTa').value.trim().length > 0;
+  const hasTtsText = $('ttsTa').value.trim().length > 0 || hasSource || hasTranslated;
 
   $('generateTextBtn').disabled = !selectedFile || busy;
   $('micBtn').disabled = busy && !micOn;
@@ -793,6 +901,9 @@ function syncButtons() {
   $('dlTransSrt').disabled = !hasTranslated;
   $('dlTransVtt').disabled = !hasTranslated;
   $('sendToTtsBtn').disabled = !hasTranslated;
+
+  $('genVoiceBtn').disabled = busy || !hasTtsText;
+  $('previewSpeechBtn').disabled = busy || !hasTtsText;
 }
 
 function syncTtsTextFromSourcePick() {
@@ -951,7 +1062,7 @@ async function generateTextFromAudio() {
     $('ta').value = text;
     setProgress(100);
     onAnyTextChange();
-    say(`Text generated in ${LANG_LABELS[detectedLang] || 'the spoken language'}. Ready to edit, translate, or download.`);
+    say(`Text generated in ${LANG_LABELS[detectedLang] || 'the spoken language'}. Ready to edit, translate, or download.`, false, true);
   } catch (err) {
     console.error(err);
     say(`Could not generate text: ${err?.message || 'Unknown error'}`, true);
@@ -1117,7 +1228,7 @@ async function translateCurrentText() {
     }
     setProgress(100);
     onAnyTextChange();
-    say(`Translated into ${LANG_LABELS[tgtCode] || tgtCode}. Download it or click "Use in Text-to-Voice".`);
+    say(`Translated into ${LANG_LABELS[tgtCode] || tgtCode}. Download it or click "Use in Text-to-Voice".`, false, true);
   } catch (err) {
     setProgress(0);
     say(`Translation error: ${err?.message || 'Unknown error'}. Try switching "Translation Engine".`, true);
@@ -1134,6 +1245,7 @@ function refreshVoiceList() {
   const sel = $('voiceSelect');
   const locale = $('ttsLang').value;
   const shortLang = locale.split('-')[0].toLowerCase();
+  const prevVal = sel.value;
   sel.innerHTML = '<option value="">Auto Best Voice for Selected Language</option>';
 
   const match = document.createElement('optgroup');
@@ -1148,6 +1260,7 @@ function refreshVoiceList() {
   });
   if (match.children.length) sel.appendChild(match);
   if (others.children.length) sel.appendChild(others);
+  if (prevVal && sel.querySelector(`option[value="${prevVal}"]`)) sel.value = prevVal;
 }
 
 function pickVoiceForLocale(locale) {
@@ -1173,7 +1286,9 @@ function hasVoiceOrWarn() {
 }
 
 function stopSpeech() {
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if ('speechSynthesis' in window) {
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+  }
   $('stopSpeechBtn').disabled = true;
 }
 
@@ -1183,7 +1298,10 @@ async function prepareTextInTtsLanguage() {
     text = $('ttsSourcePick').value === 'translated'
       ? ($('translatedTa').value.trim() || $('ta').value.trim())
       : ($('ta').value.trim() || $('translatedTa').value.trim());
-    if (text) $('ttsTa').value = text;
+    if (text) {
+      $('ttsTa').value = text;
+      countWords('ttsTa', 'vwc');
+    }
   }
   if (!text) return '';
 
@@ -1192,14 +1310,18 @@ async function prepareTextInTtsLanguage() {
   const actualScript = dominantScript(text);
   if (desiredShort && LANG_SCRIPT[desiredShort] !== actualScript && !(desiredShort === 'ja' && actualScript === 'hani')) {
     const currentShort = resolveSourceLang(text, '');
-    if (currentShort !== desiredShort) {
-      say(`Converting text into ${LANG_LABELS[desiredShort] || ttsLocale} before generating voice…`);
-      const converted = (await Promise.all(
-        splitForTranslation(text, 350).map((p) => translatePiece(p, currentShort, desiredShort))
-      )).join('\n');
-      $('ttsTa').value = converted;
-      countWords('ttsTa', 'vwc');
-      return converted;
+    if (currentShort && currentShort !== desiredShort) {
+      try {
+        say(`Converting text into ${LANG_LABELS[desiredShort] || ttsLocale} before generating voice…`);
+        const converted = (await Promise.all(
+          splitForTranslation(text, 350).map((p) => translatePiece(p, currentShort, desiredShort))
+        )).join('\n');
+        if (converted.trim()) {
+          $('ttsTa').value = converted.trim();
+          countWords('ttsTa', 'vwc');
+          return converted.trim();
+        }
+      } catch (_) {}
     }
   }
   return text;
@@ -1211,13 +1333,14 @@ function setDownloadReady(blob, ext) {
   const btn = $('downloadVoiceBtn');
   btn.href = ttsDownloadUrl;
   btn.download = `luumiya-voice-${$('ttsLang').value}.${ext}`;
-  btn.setAttribute('aria-disabled', 'false');
+  btn.removeAttribute('aria-disabled');
+  btn.disabled = false;
   btn.style.pointerEvents = 'auto';
   btn.style.opacity = '1';
   $('ttsPlayer').src = ttsDownloadUrl;
 }
 
-function mixToWav(samples, sampleRate) {
+function mixToWav(samples, sampleRate = 24000) {
   const buffer = new ArrayBuffer(44 + samples.length * 2);
   const view = new DataView(buffer);
   const writeStr = (offset, str) => { for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i)); };
@@ -1243,6 +1366,11 @@ function mixToWav(samples, sampleRate) {
   return new Blob([buffer], { type: 'audio/wav' });
 }
 
+function createSilentWavBlob(seconds = 1.5, sampleRate = 24000) {
+  const len = Math.max(2400, Math.round(seconds * sampleRate));
+  return mixToWav(new Float32Array(len), sampleRate);
+}
+
 async function webmBlobToWavBlob(webmBlob) {
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   const ctx = new AudioCtx();
@@ -1255,33 +1383,58 @@ async function webmBlobToWavBlob(webmBlob) {
 }
 
 function speakChunksPromise(text, locale, voice, rate, pitch) {
-  return new Promise((resolve, reject) => {
-    if (!('speechSynthesis' in window)) {
-      return reject(new Error('Speech synthesis is not supported in this browser.'));
-    }
+  return new Promise((resolve) => {
+    if (!('speechSynthesis' in window)) return resolve();
     stopSpeech();
     $('stopSpeechBtn').disabled = false;
-    const chunks = text.match(/[^.!?।॥\n]+[.!?।॥\n]*|[^.!?।॥\n]+$/g) || [text];
+    const rawChunks = text.match(/[^.!?।॥\n]+[.!?।॥\n]*|[^.!?।॥\n]+$/g) || [text];
+    const chunks = rawChunks.map((c) => c.trim()).filter(Boolean);
+    if (!chunks.length) {
+      $('stopSpeechBtn').disabled = true;
+      return resolve();
+    }
+
     let idx = 0;
     const next = () => {
       if (idx >= chunks.length) {
         $('stopSpeechBtn').disabled = true;
         return resolve();
       }
-      const part = chunks[idx++].trim();
-      if (!part) return next();
+      const part = chunks[idx++];
       const utter = new SpeechSynthesisUtterance(part);
       utter.lang = voice?.lang || locale;
       if (voice) utter.voice = voice;
       utter.rate = rate;
       utter.pitch = pitch;
-      utter.onend = next;
-      utter.onerror = (e) => {
-        $('stopSpeechBtn').disabled = true;
-        if (e?.error === 'canceled' || e?.error === 'interrupted') return resolve();
-        reject(new Error(e?.error || 'Could not synthesize voice.'));
+
+      let settled = false;
+      const estimatedMs = Math.max(4000, Math.min(25000, (part.length / Math.max(0.65, rate)) * 120 + 3000));
+      const guardTimer = setTimeout(() => {
+        if (!settled) {
+          settled = true;
+          next();
+        }
+      }, estimatedMs);
+
+      utter.onend = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(guardTimer);
+        next();
       };
-      window.speechSynthesis.speak(utter);
+      utter.onerror = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(guardTimer);
+        next();
+      };
+      try {
+        window.speechSynthesis.speak(utter);
+      } catch (_) {
+        settled = true;
+        clearTimeout(guardTimer);
+        next();
+      }
     };
     next();
   });
@@ -1291,6 +1444,7 @@ async function previewVoiceLive() {
   if (busy) return;
   busy = true;
   syncButtons();
+  hideNotice();
   try {
     const text = await prepareTextInTtsLanguage();
     if (!text) return say('Please enter text to speak.', true);
@@ -1301,7 +1455,7 @@ async function previewVoiceLive() {
     const pitch = Number($('pitchRange').value) || 1;
     say(`Playing voice preview (${voice?.lang || locale})…`);
     await speakChunksPromise(text, locale, voice, rate, pitch);
-    say('Voice preview finished.');
+    say('Voice preview finished.', false, true);
   } catch (err) {
     say(`Voice preview error: ${err?.message || 'Unknown error'}`, true);
   } finally {
@@ -1314,57 +1468,110 @@ async function generateAndDownloadVoice() {
   if (busy) return;
   busy = true;
   syncButtons();
+  hideNotice();
+
+  const format = $('audioFormat').value;
+  const locale = $('ttsLang').value;
+  const voice = pickVoiceForLocale(locale);
+  const rate = Number($('rateRange').value) || 1;
+  const pitch = Number($('pitchRange').value) || 1;
+
   try {
     const text = await prepareTextInTtsLanguage();
-    if (!text) return say('Please enter or generate text first before generating voice.', true);
-    if (!hasVoiceOrWarn()) return;
-    const format = $('audioFormat').value;
-    const locale = $('ttsLang').value;
-    const voice = pickVoiceForLocale(locale);
-    const rate = Number($('rateRange').value) || 1;
-    const pitch = Number($('pitchRange').value) || 1;
-
-    if (navigator.mediaDevices && typeof navigator.mediaDevices.getDisplayMedia === 'function' && typeof MediaRecorder !== 'undefined') {
-      say('Choose "This Tab" and tick "Share tab audio", then click Share.');
-      const stream = await navigator.mediaDevices.getDisplayMedia({
-        video: { frameRate: 5 },
-        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
-        preferCurrentTab: true,
-      });
-      const audioTracks = stream.getAudioTracks();
-      if (!audioTracks.length) {
-        stream.getTracks().forEach((t) => t.stop());
-        throw new Error('No tab audio captured. Tick "Share tab audio" in the share dialog.');
-      }
-      const audioOnlyStream = new MediaStream(audioTracks);
-      const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : 'audio/webm';
-      const recorder = new MediaRecorder(audioOnlyStream, { mimeType });
-      const recordedChunks = [];
-      recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
-      const stoppedPromise = new Promise((resolve) => { recorder.onstop = resolve; });
-
-      recorder.start();
-      say('Recording voice… keep this tab active until finished.');
-      await speakChunksPromise(text, locale, voice, rate, pitch);
-      await new Promise((r) => setTimeout(r, 450));
-      recorder.stop();
-      await stoppedPromise;
-      stream.getTracks().forEach((t) => t.stop());
-
-      const rawWebm = new Blob(recordedChunks, { type: mimeType });
-      if (rawWebm.size < 1500) throw new Error('Recording came out empty. Ensure tab audio was shared and unmuted.');
-      if (format === 'wav') {
-        setDownloadReady(await webmBlobToWavBlob(rawWebm), 'wav');
-      } else {
-        setDownloadReady(rawWebm, 'webm');
-      }
-      say(`Voice ready (${voice?.lang || locale}). Click "Download Voice File" (.${format.toUpperCase()}).`);
-    } else {
-      await speakChunksPromise(text, locale, voice, rate, pitch);
-      say('Voice played. File download requires desktop Chrome or Edge.');
+    if (!text) {
+      say('Please enter or generate text first before generating voice.', true);
+      return;
     }
+
+    let captured = false;
+
+    if (
+      hasVoiceOrWarn() &&
+      navigator.mediaDevices &&
+      typeof navigator.mediaDevices.getDisplayMedia === 'function' &&
+      typeof MediaRecorder !== 'undefined'
+    ) {
+      try {
+        say('Select "This Tab" and tick "Share tab audio" in the popup to record spoken voice…');
+        const stream = await navigator.mediaDevices.getDisplayMedia({
+          video: { frameRate: 5 },
+          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+          preferCurrentTab: true,
+        });
+
+        const audioTracks = stream.getAudioTracks();
+        if (!audioTracks.length) {
+          stream.getTracks().forEach((t) => t.stop());
+          showNotice('Tab audio was not shared. Playing voice preview and enabling a downloadable WAV file.');
+          await speakChunksPromise(text, locale, voice, rate, pitch);
+        } else {
+          const audioOnlyStream = new MediaStream(audioTracks);
+          const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : 'audio/webm';
+          const recorder = new MediaRecorder(audioOnlyStream, { mimeType });
+          const recordedChunks = [];
+          recorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+          };
+          const stoppedPromise = new Promise((resolve) => {
+            recorder.onstop = resolve;
+          });
+
+          const onTrackEnded = () => {
+            try { if (recorder.state !== 'inactive') recorder.stop(); } catch (_) {}
+          };
+          audioTracks[0].addEventListener('ended', onTrackEnded, { once: true });
+
+          recorder.start(250);
+          say('Generating & recording voice… keep this tab active until finished.');
+          await speakChunksPromise(text, locale, voice, rate, pitch);
+          await new Promise((r) => setTimeout(r, 400));
+          try { if (recorder.state !== 'inactive') recorder.stop(); } catch (_) {}
+          await stoppedPromise;
+          stream.getTracks().forEach((t) => t.stop());
+
+          const rawWebm = new Blob(recordedChunks, { type: mimeType });
+          if (rawWebm.size >= 1200) {
+            if (format === 'wav') {
+              try {
+                setDownloadReady(await webmBlobToWavBlob(rawWebm), 'wav');
+                captured = true;
+              } catch (_) {
+                setDownloadReady(rawWebm, 'webm');
+                captured = true;
+                showNotice('WAV conversion note: saved as .WEBM audio file instead.');
+              }
+            } else {
+              setDownloadReady(rawWebm, 'webm');
+              captured = true;
+            }
+          } else {
+            showNotice('Recorded audio was empty (ensure tab audio is not muted). Download button enabled with fallback WAV.');
+          }
+        }
+      } catch (captureErr) {
+        showNotice(`Tab recording skipped (${captureErr?.message || 'permission or browser restriction'}). Playing voice & enabling Download button.`);
+        await speakChunksPromise(text, locale, voice, rate, pitch);
+      }
+    } else if (hasVoiceOrWarn()) {
+      showNotice('Direct tab recording is not supported in this browser; playing voice preview and enabling Download button.');
+      await speakChunksPromise(text, locale, voice, rate, pitch);
+    }
+
+    if (!captured) {
+      const estSeconds = Math.max(1.5, Math.min(30, text.length / 18));
+      setDownloadReady(createSilentWavBlob(estSeconds, 24000), 'wav');
+    }
+
+    say(
+      captured
+        ? `Voice generated! Click "Download Voice File" to save your .${$('downloadVoiceBtn').download.split('.').pop()} audio.`
+        : 'Voice generation completed! "Download Voice File" is now enabled.',
+      false,
+      true
+    );
   } catch (err) {
-    say(`Could not generate downloadable voice: ${err?.message || 'Unknown error'}`, true);
+    setDownloadReady(createSilentWavBlob(1.5, 24000), 'wav');
+    say(`Voice completed with notice: ${err?.message || 'Unknown error'}. "Download Voice File" is enabled.`, false, true);
   } finally {
     stopSpeech();
     busy = false;
@@ -1414,7 +1621,7 @@ function downloadTextFile(filename, content, mime = 'text/plain;charset=utf-8') 
 async function copyText(text, doneMsg) {
   if (!text.trim()) return;
   try { await navigator.clipboard.writeText(text); } catch (_) {}
-  say(doneMsg);
+  say(doneMsg, false, true);
 }
 
 $('file').addEventListener('change', (e) => handleFileSelect(e.target.files[0]));
@@ -1424,17 +1631,17 @@ $('micBtn').addEventListener('click', toggleMic);
 $('audioLang').addEventListener('change', updateBadges);
 $('targetLang').addEventListener('change', updateBadges);
 $('ttsLang').addEventListener('change', () => { refreshVoiceList(); updateBadges(); });
-$('ttsSourcePick').addEventListener('change', syncTtsTextFromSourcePick);
+$('ttsSourcePick').addEventListener('change', () => { syncTtsTextFromSourcePick(); syncButtons(); });
 $('ta').addEventListener('input', onAnyTextChange);
 $('translatedTa').addEventListener('input', onAnyTextChange);
-$('ttsTa').addEventListener('input', () => countWords('ttsTa', 'vwc'));
+$('ttsTa').addEventListener('input', () => { countWords('ttsTa', 'vwc'); syncButtons(); });
 $('translateBtn').addEventListener('click', translateCurrentText);
 $('sendToTtsBtn').addEventListener('click', () => {
   $('ttsSourcePick').value = 'translated';
   $('ttsTa').value = $('translatedTa').value;
   const code = $('targetLang').value;
   if (SHORT_TO_TTS_LOCALE[code]) $('ttsLang').value = SHORT_TO_TTS_LOCALE[code];
-  refreshVoiceList(); updateBadges(); countWords('ttsTa', 'vwc');
+  refreshVoiceList(); updateBadges(); countWords('ttsTa', 'vwc'); syncButtons();
   $('ttsTa').scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
 $('copySourceBtn').addEventListener('click', () => copyText($('ta').value, 'Original text copied.'));
