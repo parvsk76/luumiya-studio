@@ -452,7 +452,8 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 <div class="row">
 <div><label for="bg">Background</label>
 <select id="bg"><option value="transparent">Transparent</option><option value="#ffffff">White</option><option value="#1e293b">Slate</option><option value="#fde68a">Soft yellow</option><option value="#bfdbfe">Sky blue</option></select></div>
-<label class="speed-opt"><input id="fastMode" type="checkbox" checked> Fast mode (512px max side for quicker runs)</label>
+<div><label for="qualityMode">Edge &amp; Speed</label>
+<select id="qualityMode"><option value="fast">Fast (512px · quantized)</option><option value="clean" selected>Clean Edges (1024px · full ISNet)</option></select></div>
 <button class="btn" id="dl" type="button" disabled>Download PNG</button>
 </div>
 <div class="preview">
@@ -605,7 +606,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 <script type="module">
 const $ = (id) => document.getElementById(id);
 const status = $('status'), prog = $('prog'), dz = $('dz'), out = $('out'), before = $('before'), dl = $('dl');
-const fileInfo = $('fileInfo'), fileNameEl = $('fileName'), fileMetaEl = $('fileMeta'), removeImgBtn = $('removeImg'), fastModeEl = $('fastMode');
+const fileInfo = $('fileInfo'), fileNameEl = $('fileName'), fileMetaEl = $('fileMeta'), removeImgBtn = $('removeImg'), qualityModeEl = $('qualityMode');
 const resultLoader = $('resultLoader'), loaderTitle = $('loaderTitle'), loaderSub = $('loaderSub');
 
 let beforeUrl = null, resultUrl = null, removeBgFn = null;
@@ -645,8 +646,8 @@ async function inspectImage(file) {
   }
 }
 
-async function resizeForSpeed(file) {
-  const maxDim = fastModeEl?.checked ? 512 : 768;
+async function resizeForMode(file, isCleanMode) {
+  const maxDim = isCleanMode ? 1024 : 512;
   const url = URL.createObjectURL(file);
   try {
     const img = new Image();
@@ -660,9 +661,10 @@ async function resizeForSpeed(file) {
     canvas.height = Math.max(1, Math.round(h * scale));
     const ctx = canvas.getContext('2d');
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'medium';
+    ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    const resizedBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.88));
+    const mime = isCleanMode ? 'image/png' : 'image/jpeg';
+    const resizedBlob = await new Promise((resolve) => canvas.toBlob(resolve, mime, isCleanMode ? undefined : 0.9));
     return resizedBlob || file;
   } finally {
     URL.revokeObjectURL(url);
@@ -756,16 +758,17 @@ async function handle(file) {
   fileMetaEl.textContent = `${fmtBytes(file.size)}${dimsText}`;
   fileInfo.hidden = false;
 
+  const isCleanMode = qualityModeEl?.value !== 'fast';
   prog.max = 100;
   prog.value = 10;
   dl.disabled = true;
   const startedAt = performance.now();
-  setResultLoading(true, 'Loading AI model…', '0.0s elapsed');
+  setResultLoading(true, isCleanMode ? 'Loading clean ISNet model…' : 'Loading fast model…', '0.0s elapsed');
   startElapsedTimer(startedAt, currentJob);
 
   try {
-    say('Optimizing image & removing background locally…');
-    const inputForModel = await resizeForSpeed(file);
+    say(isCleanMode ? 'Preparing clean-edge segmentation…' : 'Preparing fast segmentation…');
+    const inputForModel = await resizeForMode(file, isCleanMode);
     if (currentJob !== jobId) return;
 
     const removeBackground = await getRemover();
@@ -774,8 +777,8 @@ async function handle(file) {
     loaderTitle.textContent = 'Removing background…';
     const blob = await removeBackground(inputForModel, {
       debug: false,
-      model: 'isnet_quint8',
-      output: { format: 'image/png', quality: 0.9 },
+      model: isCleanMode ? 'isnet' : 'isnet_quint8',
+      output: { format: 'image/png', quality: 1 },
       onnxruntime: { numThreads: 1, simd: true },
       progress: (_key, current, total) => {
         if (currentJob !== jobId) return;
