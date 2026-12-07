@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fast Pro AI Voice Cleaner, Track Cutter, Zoom, EQ, Pitch &amp; Tempo | Luumiya Studio</title>
-<meta name="description" content="Cut any part of an audio track including mid-clip, zoom into the waveform, record live voice, live-test Normalize, Pitch, Tempo, EQ and Voice Enhancer with Play or Space/Enter, and render WAV or WEBM locally.">
-<meta name="keywords" content="AI voice cleaner, audio track cutter, waveform zoom editor, live audio normalize pitch tempo test, MPEG MP3 WAV OGG M4A WEBM editor">
+<meta name="description" content="Cut any part of an audio track including mid-clip, undo or redo cuts anytime, zoom into the waveform, capture live voice, live-test Normalize, Pitch, Tempo, EQ and Voice Enhancer with Play or Space/Enter, and render WAV or WEBM locally.">
+<meta name="keywords" content="AI voice cleaner, audio track cutter, undo redo audio editor, waveform zoom editor, live audio normalize pitch tempo test, MPEG MP3 WAV OGG M4A WEBM editor">
 <meta name="author" content="Parveen Kumar">
 <link rel="canonical" href="https://studio.luumiya.com/voice-cleaner">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:title" content="Fast Pro AI Voice Cleaner, Track Cutter, Zoom, EQ, Pitch &amp; Tempo | Luumiya Studio">
-<meta property="og:description" content="Cut any section of a track, zoom waveform, live-test Normalize, Pitch, Tempo, EQ &amp; Voice Enhancer, and render WAV or WEBM fast.">
+<meta property="og:description" content="Cut any section of a track, undo or redo edits, zoom waveform, live-test Normalize, Pitch, Tempo, EQ &amp; Voice Enhancer, and render WAV or WEBM fast.">
 <meta property="og:url" content="https://studio.luumiya.com/voice-cleaner">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Luumiya Studio">
@@ -21,12 +21,12 @@
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"Voice Cleaner","item":"https://studio.luumiya.com/voice-cleaner"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luumiya Fast Pro Voice Cleaner","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I cut a middle part or trim a track cleanly?","acceptedAnswer":{"@type":"Answer","text":"Drag or click on the waveform (or adjust Selection Start and Selection End), zoom in if needed, and click Cut Mid Selection to remove the selected section or Keep Selection Only to trim to your selection."}},{"@type":"Question","name":"How do I live-test Normalize, Pitch, Tempo, EQ, and Voice Enhancer?","acceptedAnswer":{"@type":"Answer","text":"Adjust any control and press Play Live Test or hit Space / Enter to audition changes immediately in real time before clicking Render & Prepare Download."}},{"@type":"Question","name":"What if microphone access still shows permission denied after allowing it?","acceptedAnswer":{"@type":"Answer","text":"Check browser site permissions, operating system microphone privacy toggles, whether another tab or app is locking the microphone, or open the page in a top-level secure HTTPS window."}},{"@type":"Question","name":"Are MPEG (.mpeg / .mpg) and other audio formats supported?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can upload MPEG, MPG, MP3, WAV, OGG, M4A, WEBM, and FLAC files up to 100 MB or record live voice when microphone permission is allowed."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I undo or redo a cut on the track?","acceptedAnswer":{"@type":"Answer","text":"Click Undo (Back) or press Ctrl+Z / Cmd+Z to restore a cut or trimmed track state, and click Redo or press Ctrl+Y / Ctrl+Shift+Z / Cmd+Shift+Z to reapply it."}},{"@type":"Question","name":"How do I cut a middle part or trim a track cleanly?","acceptedAnswer":{"@type":"Answer","text":"Drag or click on the waveform (or adjust Selection Start and Selection End), zoom in if needed, and click Cut Mid Selection to remove the selected section or Keep Selection Only to trim to your selection."}},{"@type":"Question","name":"How do I live-test Normalize, Pitch, Tempo, EQ, and Voice Enhancer?","acceptedAnswer":{"@type":"Answer","text":"Adjust any control and press Play Live Test or hit Space / Enter to audition changes immediately in real time before clicking Render & Prepare Download."}},{"@type":"Question","name":"Are MPEG (.mpeg / .mpg) and other audio formats supported?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can upload MPEG, MPG, MP3, WAV, OGG, M4A, WEBM, and FLAC files up to 100 MB or record live voice when microphone permission is allowed."}}]}</script>
 
 <style>
 :root{
@@ -255,8 +255,8 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 <div class="topbar" role="region" aria-label="Studio status and quick links">
   <div class="wrap topbar-inner">
     <div class="topbar-pills">
-      <span class="topbar-pill"><span class="dot" aria-hidden="true"></span>Instant Live DSP Test &middot; Track Cutter &middot; Waveform Zoom</span>
-      <span class="topbar-pill">Space / Enter Play-Pause &middot; Fast WAV &amp; WEBM Export</span>
+      <span class="topbar-pill"><span class="dot" aria-hidden="true"></span>Instant Live DSP Test &middot; Undo/Redo Cutter &middot; Waveform Zoom</span>
+      <span class="topbar-pill">Ctrl+Z Undo &middot; Ctrl+Y Redo &middot; Space / Enter Play-Pause</span>
     </div>
     <div class="topbar-links">
       <a href="#user-guide">User Guide</a>
@@ -312,9 +312,9 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 
 <main id="main-content"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Voice Cleaner &amp; Track Studio</span></nav>
-<span class="eyebrow">Fast Live Testing &middot; Track Cutter &middot; Waveform Zoom &middot; Normalize, Pitch, Tempo &amp; EQ</span>
+<span class="eyebrow">Fast Live Testing &middot; Undo / Redo Cutter &middot; Waveform Zoom &middot; Normalize, Pitch, Tempo &amp; EQ</span>
 <h1>Fast Pro AI <span class="gradient">Voice Cleaner</span> &amp; Track Editor</h1>
-<p class="lead">Cut any section including mid-clip pauses or mistakes, zoom into the waveform, capture live microphone audio, live-test Normalize, Pitch, Tempo, EQ, and Voice Enhancer with Play or Space/Enter, then render and download WAV or WEBM locally.</p>
+<p class="lead">Cut any section including mid-clip pauses or mistakes with instant Undo/Redo, zoom into the waveform, capture live microphone audio, live-test Normalize, Pitch, Tempo, EQ, and Voice Enhancer with Play or Space/Enter, then render and download WAV or WEBM locally.</p>
 
 <section class="card" aria-labelledby="tool">
   <h2 id="tool">Interactive Voice Studio Workspace</h2>
@@ -324,8 +324,8 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
   <div class="workspace-stack">
     <div class="subpanel" aria-labelledby="inTitle">
       <div class="panel-head">
-        <h3 id="inTitle">1. Capture / Upload, Zoom &amp; Track Cutter</h3>
-        <span id="clipMetaBadge" class="badge">Duration: 0.00s &middot; Zoom: 1.0x</span>
+        <h3 id="inTitle">1. Capture / Upload, Zoom, Undo/Redo &amp; Track Cutter</h3>
+        <span id="clipMetaBadge" class="badge">Duration: 0.00s &middot; Zoom: 1.0x &middot; History: 0/0</span>
       </div>
 
       <div class="controls-grid">
@@ -350,6 +350,8 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       <div class="row">
         <button class="btn" id="recStartBtn" type="button">Record Live Voice</button>
         <button class="btn ghost" id="recStopBtn" type="button" disabled>Stop Recording</button>
+        <button class="btn ghost" id="undoBtn" type="button" disabled title="Undo last cut or edit (Ctrl+Z / Cmd+Z)">Undo (Back)</button>
+        <button class="btn ghost" id="redoBtn" type="button" disabled title="Redo undone edit (Ctrl+Y / Ctrl+Shift+Z)">Redo</button>
         <button class="btn ghost" id="zoomInBtn" type="button" disabled>Zoom In (+)</button>
         <button class="btn ghost" id="zoomOutBtn" type="button" disabled>Zoom Out (-)</button>
         <button class="btn ghost" id="zoomResetBtn" type="button" disabled>Fit (1x)</button>
@@ -359,7 +361,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       </div>
 
       <div class="help-box">
-        <strong>Track cut &amp; microphone troubleshooting:</strong> Drag or click on the waveform (or set <em>Selection Start</em> &amp; <em>Selection End</em>) to select any range, zoom in with <strong>Zoom In (+)</strong>, and use <strong>Cut Mid Selection</strong> to remove a middle section or <strong>Keep Selection Only</strong> to trim outside edges. If microphone still reports a permission or device block after allowing it, check your OS Privacy &rarr; Microphone toggle, close other apps using the mic (such as Zoom, Meet, or a recorder), ensure the page is open directly on HTTPS rather than a restricted embedded frame, or upload an audio file.
+        <strong>Undo/Redo &amp; track cut tip:</strong> If you accidentally cut out a needed segment, click <strong>Undo (Back)</strong> or press <strong>Ctrl+Z</strong> (<strong>Cmd+Z</strong> on Mac) to restore the previous track state, and use <strong>Redo</strong> (<strong>Ctrl+Y</strong> / <strong>Ctrl+Shift+Z</strong>) to re-apply it. If microphone access is blocked after allowing it, verify OS Microphone privacy settings, close other mic apps, open on HTTPS, or upload an audio file.
       </div>
 
       <div class="meter-bar" aria-label="Microphone input level"><div id="micMeter" class="meter-fill"></div></div>
@@ -435,7 +437,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
           <button class="btn ghost" id="liveStopBtn" type="button" disabled>Stop Live Test</button>
           <button class="btn ghost" id="applyNormBtn" type="button" disabled>Apply Normalize to Track</button>
         </div>
-        <span class="badge">Shortcut: <strong>Space</strong> or <strong>Enter</strong> Play / Pause</span>
+        <span class="badge">Shortcut: <strong>Space</strong> or <strong>Enter</strong> Play / Pause &middot; <strong>Ctrl+Z</strong> Undo</span>
       </div>
 
       <div class="row">
@@ -464,13 +466,13 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 </section>
 
 <section class="card" id="user-guide" aria-labelledby="how">
-  <h2 id="how">Complete User Guide: How to Edit Tracks, Test Live DSP &amp; Render Fast</h2>
-  <p class="lead">This guide explains how to prepare spoken audio, splice out unwanted mid-clip sections, zoom into waveforms for surgical edits, audition Normalize, Pitch, Tempo, EQ, and Voice Enhancer in real time, and export clean audio files without waiting on repeated full-file renders.</p>
+  <h2 id="how">Complete User Guide: How to Edit Tracks, Undo/Redo, Test Live DSP &amp; Render Fast</h2>
+  <p class="lead">This guide explains how to prepare spoken audio, splice out unwanted mid-clip sections with full Undo/Redo support, zoom into waveforms for surgical edits, audition Normalize, Pitch, Tempo, EQ, and Voice Enhancer in real time, and export clean audio files without waiting on repeated full-file renders.</p>
 
   <div class="article-block">
-    <h3>Why Real-Time Auditioning + Selective Rendering Matters for Creators</h3>
-    <p>When editing podcasts, YouTube voiceovers, educational lessons, or voice notes, waiting for a full offline render after every slider movement slows down creative flow. This workspace separates <strong>real-time Web Audio auditioning</strong> from <strong>final offline rendering</strong>. While you adjust EQ frequencies, vocal presence, noise gate threshold, pitch shift, tempo speed, or peak normalization, the live audio graph updates immediately so you can hear how your voice responds before committing to export.</p>
-    <p>All decoding, waveform cutting, live DSP auditioning, and file rendering run directly inside your browser session, keeping working drafts local on your device and avoiding round-trip upload delays for standard voice edits.</p>
+    <h3>Why Real-Time Auditioning, Undo/Redo &amp; Selective Rendering Matter for Creators</h3>
+    <p>When editing podcasts, YouTube voiceovers, educational lessons, or voice notes, waiting for a full offline render after every slider movement slows down creative flow—and cutting too close to a word can easily happen. With <strong>Undo (Back)</strong> and <strong>Redo</strong> history tracking, you can safely cut mid-clip sections or test buffer normalization knowing you can step back immediately if a cut removed part of a syllable.</p>
+    <p>This workspace separates <strong>real-time Web Audio auditioning</strong> from <strong>final offline rendering</strong>. While you adjust EQ frequencies, vocal presence, noise gate threshold, pitch shift, tempo speed, or peak normalization, the live audio graph updates immediately so you can hear how your voice responds before exporting locally in your browser.</p>
   </div>
 
   <div class="guide-grid">
@@ -484,11 +486,11 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
     </div>
 
     <div class="guide-box">
-      <h3>Step 2: Zoom In &amp; Cut Mid-Clip or Edges</h3>
+      <h3>Step 2: Zoom, Cut Mid-Clip &amp; Use Undo/Redo</h3>
       <ol>
-        <li>Use <strong>Zoom In (+)</strong>, <strong>Zoom Out (-)</strong>, or <strong>Fit (1x)</strong> to expand the waveform and locate breaths, coughs, filler words, or dead air.</li>
-        <li>Click or drag across the waveform—or fine-tune <strong>Selection Start</strong> and <strong>Selection End</strong>—to highlight the target section.</li>
-        <li>Click <strong>Cut Mid Selection</strong> to remove a middle segment and join the surrounding audio, or click <strong>Keep Selection Only</strong> to trim everything outside your marked range.</li>
+        <li>Use <strong>Zoom In (+)</strong>, <strong>Zoom Out (-)</strong>, or <strong>Fit (1x)</strong> to expand the waveform and locate breaths, coughs, filler words, or pauses.</li>
+        <li>Click or drag across the waveform—or fine-tune <strong>Selection Start</strong> and <strong>Selection End</strong>—and click <strong>Cut Mid Selection</strong> or <strong>Keep Selection Only</strong>.</li>
+        <li>Need a cut back? Click <strong>Undo (Back)</strong> (or press <strong>Ctrl+Z</strong> / <strong>Cmd+Z</strong>) to revert, or click <strong>Redo</strong> (<strong>Ctrl+Y</strong> / <strong>Ctrl+Shift+Z</strong>) to re-apply.</li>
       </ol>
     </div>
 
@@ -518,6 +520,11 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       </thead>
       <tbody>
         <tr>
+          <td><strong>Undo (Back) &amp; Redo</strong></td>
+          <td>Steps backward or forward through track cuts, trims, and applied normalization states.</td>
+          <td>Use <strong>Ctrl+Z</strong> / <strong>Cmd+Z</strong> immediately after a cut if the edit sounds too tight.</td>
+        </tr>
+        <tr>
           <td><strong>Waveform Zoom &amp; Mid-Clip Cut</strong></td>
           <td>Expands timeline detail and splices out unwanted segments anywhere in a clip.</td>
           <td>Zoom in to locate low-energy pauses so cuts do not clip consonants or syllables.</td>
@@ -542,11 +549,6 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
           <td>Shifts semitone pitch (-8 to +8 st) and playback speed (0.70x to 1.40x) in live test and render.</td>
           <td>Keep tempo changes subtle (such as 1.02x–1.10x) for natural speech pacing.</td>
         </tr>
-        <tr>
-          <td><strong>WAV vs. WEBM Export</strong></td>
-          <td>WAV produces uncompressed 16-bit PCM audio quickly; WEBM encodes browser Web Audio output.</td>
-          <td>Choose WAV for further editing/mastering or reliable lossless compatibility; WEBM for compact web delivery.</td>
-        </tr>
       </tbody>
     </table>
   </div>
@@ -556,8 +558,8 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
   <h2 id="use-cases-heading">Practical Workflows &amp; Troubleshooting Tips</h2>
   <div class="grid">
     <article class="mini-card">
-      <h3>Fixing Microphone Permission or Lock Issues</h3>
-      <p>If your browser says microphone access is denied even after enabling site permission, verify OS-level microphone permissions, close other apps holding the mic, reload the page in a top-level HTTPS tab, or upload your recorded audio file directly.</p>
+      <h3>Safe Iterative Cutting with Undo / Redo</h3>
+      <p>Cut a mid-clip pause, test with <strong>Space</strong>, and if it cuts too closely, press <strong>Ctrl+Z</strong> (or click <strong>Undo (Back)</strong>) to restore the exact previous buffer before adjusting your selection range.</p>
     </article>
     <article class="mini-card">
       <h3>Preparing Audio for Transcription &amp; Captions</h3>
@@ -574,16 +576,16 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
   <h2 id="faq-heading">Frequently Asked Questions (FAQ)</h2>
   <div class="faq-list">
     <details class="faq-item" open>
+      <summary>How do I undo or redo a cut on the track?</summary>
+      <p>Click <strong>Undo (Back)</strong> or press <strong>Ctrl+Z</strong> (<strong>Cmd+Z</strong> on Mac) to restore a cut or trimmed track state, and click <strong>Redo</strong> or press <strong>Ctrl+Y</strong> / <strong>Ctrl+Shift+Z</strong> to re-apply it.</p>
+    </details>
+    <details class="faq-item">
       <summary>How do I cut a middle part or trim a track cleanly?</summary>
       <p>Click or drag on the waveform (or adjust <strong>Selection Start</strong> and <strong>Selection End</strong>), zoom in with <strong>Zoom In (+)</strong>, and click <strong>Cut Mid Selection</strong> to remove the selected middle section or <strong>Keep Selection Only</strong> to trim edges.</p>
     </details>
     <details class="faq-item">
       <summary>How do I live-test Normalize, Pitch, Tempo, EQ, and Voice Enhancer?</summary>
       <p>Change any slider and press <strong>Play Live Test</strong> or hit <strong>Space</strong> / <strong>Enter</strong> (outside text inputs) to hear changes immediately in real time before rendering.</p>
-    </details>
-    <details class="faq-item">
-      <summary>Why might Record Live Voice still show a permission or device error after allowing it?</summary>
-      <p>Operating system privacy settings, another application exclusively using the microphone, a restricted embedded frame context, or missing input hardware can block capture even when browser site permission is set to Allow.</p>
     </details>
     <details class="faq-item">
       <summary>Are MPEG (.mpeg / .mpg) files and local privacy supported?</summary>
@@ -603,7 +605,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
           </span>
           <span class="brand-text">Luumiya Studio</span>
         </a>
-        <p class="footer-brand-desc">Fast browser-based track cutting, waveform zoom, live DSP auditioning, voice enhancement, transcription, and visual creator tools.</p>
+        <p class="footer-brand-desc">Fast browser-based track cutting, undo/redo history, waveform zoom, live DSP auditioning, voice enhancement, transcription, and visual creator tools.</p>
         <p class="footer-meta">Publisher: Parveen Kumar &middot; India</p>
       </div>
       <div class="footer-col">
@@ -655,6 +657,10 @@ let origUrl = null;
 let cleanedUrl = null;
 let busy = false;
 
+const MAX_HISTORY = 20;
+let undoStack = [];
+let redoStack = [];
+
 let zoomLevel = 1;
 let playheadSec = 0;
 let isDraggingWave = false;
@@ -696,6 +702,74 @@ const PRESETS = {
   punch:    { nr: 70, enh: 80, pitch: 0,  tempo: 1.04, low: 2.5,  mid: 5.0, high: 4.0, norm: 94 },
   flat:     { nr: 0,  enh: 0,  pitch: 0,  tempo: 1.00, low: 0,    mid: 0,   high: 0,   norm: 0 },
 };
+
+function cloneBuffer(buf) {
+  const copy = new AudioBuffer({
+    length: buf.length,
+    numberOfChannels: buf.numberOfChannels,
+    sampleRate: buf.sampleRate
+  });
+  for (let c = 0; c < buf.numberOfChannels; c++) {
+    copy.getChannelData(c).set(buf.getChannelData(c));
+  }
+  return copy;
+}
+
+function captureSnapshot() {
+  if (!srcBuf) return null;
+  return {
+    buffer: cloneBuffer(srcBuf),
+    selStart: Number($('trimStart').value) || 0,
+    selEnd: Number($('trimEnd').value) || srcBuf.duration,
+    playhead: playheadSec
+  };
+}
+
+function pushUndoSnapshot() {
+  const snap = captureSnapshot();
+  if (!snap) return;
+  undoStack.push(snap);
+  if (undoStack.length > MAX_HISTORY) undoStack.shift();
+  redoStack = [];
+}
+
+function applySnapshot(snap, statusMsg) {
+  if (!snap) return;
+  stopLiveTest(false);
+  srcBuf = snap.buffer;
+  peaksCache = buildPeaks(srcBuf);
+  const dur = srcBuf.duration;
+  const s = Math.max(0, Math.min(dur, snap.selStart));
+  const e = Math.max(s, Math.min(dur, snap.selEnd));
+  playheadSec = Math.max(0, Math.min(dur, snap.playhead));
+  $('trimStart').value = s.toFixed(2);
+  $('trimEnd').value = e.toFixed(2);
+  $('playheadSlider').value = playheadSec.toFixed(2);
+
+  if (origUrl) URL.revokeObjectURL(origUrl);
+  origUrl = URL.createObjectURL(encodeWavBlob(srcBuf));
+  $('orig').src = origUrl;
+
+  syncControls();
+  drawWaveform();
+  if (statusMsg) say(statusMsg, false, true);
+}
+
+function undoEdit() {
+  if (!srcBuf || busy || undoStack.length === 0) return;
+  const currentSnap = captureSnapshot();
+  const prevSnap = undoStack.pop();
+  if (currentSnap) redoStack.push(currentSnap);
+  applySnapshot(prevSnap, `Undid edit (${undoStack.length} undo left, ${redoStack.length} redo ready).`);
+}
+
+function redoEdit() {
+  if (!srcBuf || busy || redoStack.length === 0) return;
+  const currentSnap = captureSnapshot();
+  const nextSnap = redoStack.pop();
+  if (currentSnap) undoStack.push(currentSnap);
+  applySnapshot(nextSnap, `Redid edit (${undoStack.length} undo left, ${redoStack.length} redo left).`);
+}
 
 function getPlaybackRate() {
   const pitchSemis = Number($('pitch').value);
@@ -893,6 +967,8 @@ function syncControls() {
   $('trimStart').disabled = dis;
   $('trimEnd').disabled = dis;
   $('playheadSlider').disabled = dis;
+  $('undoBtn').disabled = dis || undoStack.length === 0;
+  $('redoBtn').disabled = dis || redoStack.length === 0;
   $('zoomInBtn').disabled = dis || zoomLevel >= 6;
   $('zoomOutBtn').disabled = dis || zoomLevel <= 1;
   $('zoomResetBtn').disabled = dis || zoomLevel === 1;
@@ -911,7 +987,7 @@ function syncControls() {
     $('trimStartVal').textContent = '0.00s';
     $('trimEndVal').textContent = '0.00s';
     $('playheadVal').textContent = '0.00s';
-    $('clipMetaBadge').textContent = 'Duration: 0.00s · Zoom: 1.0x';
+    $('clipMetaBadge').textContent = 'Duration: 0.00s · Zoom: 1.0x · History: 0/0';
     return;
   }
 
@@ -930,7 +1006,7 @@ function syncControls() {
   $('trimStartVal').textContent = `${Number($('trimStart').value).toFixed(2)}s`;
   $('trimEndVal').textContent = `${Number($('trimEnd').value).toFixed(2)}s`;
   $('playheadVal').textContent = `${playheadSec.toFixed(2)}s`;
-  $('clipMetaBadge').textContent = `Duration: ${dur.toFixed(2)}s · Zoom: ${zoomLevel.toFixed(1)}x`;
+  $('clipMetaBadge').textContent = `Duration: ${dur.toFixed(2)}s · Zoom: ${zoomLevel.toFixed(1)}x · History: ${undoStack.length}/${redoStack.length}`;
 }
 
 function drawWaveform() {
@@ -987,8 +1063,12 @@ function drawWaveform() {
   ctx.stroke();
 }
 
-function setSourceBuffer(buffer, labelMsg) {
+function setSourceBuffer(buffer, labelMsg, resetHistory = false) {
   stopLiveTest(false);
+  if (resetHistory) {
+    undoStack = [];
+    redoStack = [];
+  }
   srcBuf = buffer;
   peaksCache = buildPeaks(buffer);
   playheadSec = 0;
@@ -1024,7 +1104,7 @@ async function loadFile(file) {
     const decoded = await ctx.decodeAudioData(await file.arrayBuffer());
     busy = false;
     setProg(0);
-    setSourceBuffer(decoded, `Loaded "${file.name}". Cut mid-clip, zoom, test live DSP, or render.`);
+    setSourceBuffer(decoded, `Loaded "${file.name}". Cut mid-clip, undo/redo anytime, test live DSP, or render.`, true);
   } catch (err) {
     console.error(err);
     busy = false;
@@ -1135,7 +1215,7 @@ async function startRecording() {
       try {
         decodeCtx = new AudioCtx();
         const decoded = await decodeCtx.decodeAudioData(await blob.arrayBuffer());
-        setSourceBuffer(decoded, 'Live recording ready! Cut, zoom, live-test DSP, or render.');
+        setSourceBuffer(decoded, 'Live recording ready! Cut, zoom, live-test DSP, or render.', true);
       } catch (err) {
         say(`Recording decode error: ${err.message}`, true);
       } finally {
@@ -1175,6 +1255,7 @@ function cutMidRange() {
     return say('Cannot delete the entire clip.', true);
   }
 
+  pushUndoSnapshot();
   const out = new AudioBuffer({ length: newLen, numberOfChannels: ch, sampleRate: sr });
   for (let c = 0; c < ch; c++) {
     const srcArr = srcBuf.getChannelData(c);
@@ -1186,7 +1267,7 @@ function cutMidRange() {
   if (origUrl) URL.revokeObjectURL(origUrl);
   origUrl = URL.createObjectURL(encodeWavBlob(out));
   $('orig').src = origUrl;
-  setSourceBuffer(out, `Cut ${sSec.toFixed(2)}s – ${eSec.toFixed(2)}s out of track (${out.duration.toFixed(2)}s remaining).`);
+  setSourceBuffer(out, `Cut ${sSec.toFixed(2)}s – ${eSec.toFixed(2)}s (${out.duration.toFixed(2)}s left). Use Undo (Back) or Ctrl+Z anytime.`);
 }
 
 function keepSelectedRange() {
@@ -1199,6 +1280,7 @@ function keepSelectedRange() {
   const endSample = Math.max(startSample + 1, Math.min(srcBuf.length, Math.floor(eSec * sr)));
   const newLen = endSample - startSample;
 
+  pushUndoSnapshot();
   const out = new AudioBuffer({ length: newLen, numberOfChannels: ch, sampleRate: sr });
   for (let c = 0; c < ch; c++) {
     out.getChannelData(c).set(srcBuf.getChannelData(c).subarray(startSample, endSample));
@@ -1207,13 +1289,14 @@ function keepSelectedRange() {
   if (origUrl) URL.revokeObjectURL(origUrl);
   origUrl = URL.createObjectURL(encodeWavBlob(out));
   $('orig').src = origUrl;
-  setSourceBuffer(out, `Kept ${sSec.toFixed(2)}s – ${eSec.toFixed(2)}s (${out.duration.toFixed(2)}s).`);
+  setSourceBuffer(out, `Kept ${sSec.toFixed(2)}s – ${eSec.toFixed(2)}s (${out.duration.toFixed(2)}s). Use Undo (Back) or Ctrl+Z anytime.`);
 }
 
 function applyNormalizeToBuffer() {
   if (!srcBuf || busy) return;
   const scale = getNormMultiplier(srcBuf);
   if (Math.abs(scale - 1) < 0.001) return say('Normalize target is 0% or already at peak.');
+  pushUndoSnapshot();
   const ch = srcBuf.numberOfChannels;
   const n = srcBuf.length;
   const out = new AudioBuffer({ length: n, numberOfChannels: ch, sampleRate: srcBuf.sampleRate });
@@ -1225,7 +1308,7 @@ function applyNormalizeToBuffer() {
   if (origUrl) URL.revokeObjectURL(origUrl);
   origUrl = URL.createObjectURL(encodeWavBlob(out));
   $('orig').src = origUrl;
-  setSourceBuffer(out, `Applied Normalize (${$('normSlider').value}% target peak) to track.`);
+  setSourceBuffer(out, `Applied Normalize (${$('normSlider').value}% target peak). Use Undo (Back) or Ctrl+Z to revert.`);
 }
 
 function clearAudio() {
@@ -1234,6 +1317,8 @@ function clearAudio() {
   stopRecording();
   srcBuf = null;
   peaksCache = null;
+  undoStack = [];
+  redoStack = [];
   zoomLevel = 1;
   playheadSec = 0;
   $('file').value = '';
@@ -1460,6 +1545,8 @@ async function renderAndPrepareDownload() {
 $('file').addEventListener('change', (e) => loadFile(e.target.files[0]));
 $('recStartBtn').addEventListener('click', startRecording);
 $('recStopBtn').addEventListener('click', stopRecording);
+$('undoBtn').addEventListener('click', undoEdit);
+$('redoBtn').addEventListener('click', redoEdit);
 $('livePlayBtn').addEventListener('click', startLiveTest);
 $('liveStopBtn').addEventListener('click', () => stopLiveTest(true));
 $('applyNormBtn').addEventListener('click', applyNormalizeToBuffer);
@@ -1559,7 +1646,22 @@ document.querySelectorAll('.preset-btn').forEach((btn) => {
 document.addEventListener('keydown', (e) => {
   const tag = (e.target && e.target.tagName) || '';
   if (['INPUT', 'SELECT', 'TEXTAREA'].includes(tag)) return;
-  if (e.code === 'Space' || e.code === 'Enter') {
+
+  const mod = e.ctrlKey || e.metaKey;
+  if (mod && !e.altKey && e.key.toLowerCase() === 'z') {
+    if (!srcBuf || busy) return;
+    e.preventDefault();
+    if (e.shiftKey) redoEdit();
+    else undoEdit();
+    return;
+  }
+  if (mod && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'y') {
+    if (!srcBuf || busy) return;
+    e.preventDefault();
+    redoEdit();
+    return;
+  }
+  if (!mod && !e.altKey && !e.shiftKey && (e.code === 'Space' || e.code === 'Enter')) {
     if (srcBuf && !busy) {
       e.preventDefault();
       startLiveTest();
