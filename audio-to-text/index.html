@@ -1,19 +1,24 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free AI Audio to Text, Translator & Text to Voice Studio | Luumiya Studio</title>
-<meta name="description" content="Transcribe audio in its original language, translate text into other languages, listen with different voices, and export TXT, SRT, and VTT files.">
-<meta name="keywords" content="AI audio to text, SRT subtitle generator, VTT captions, text to speech, voice translator, Whisper in browser">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI Audio to Text, Translator &amp; Text to Voice Studio | Luumiya Studio</title>
+<meta name="description" content="Upload audio in any language to generate same-language text, translate into other languages, convert text to voice in any language, and download TXT, SRT, VTT, WAV, or WEBM files.">
+<meta name="keywords" content="AI audio to text, speech to text any language, text translator, text to voice generator, download voice WAV WEBM, SRT subtitle generator, VTT captions">
 <meta name="author" content="Parveen Kumar">
 <link rel="canonical" href="https://studio.luumiya.com/audio-to-text">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<meta property="og:title" content="Free AI Audio to Text, Translator & Text to Voice Studio | Luumiya Studio">
-<meta property="og:description" content="Transcribe audio in its original language, translate text into other languages, listen with different voices, and export TXT, SRT, and VTT files.">
+<meta property="og:title" content="Free AI Audio to Text, Translator &amp; Text to Voice Studio | Luumiya Studio">
+<meta property="og:description" content="Generate same-language text from audio, translate to any language, create voice in your chosen language, and download text or audio in your required format.">
 <meta property="og:url" content="https://studio.luumiya.com/audio-to-text">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Luumiya Studio">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Luumiya Studio">
 <meta property="og:image" content="https://studio.luumiya.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free AI Audio to Text, Translator &amp; Text to Voice Studio | Luumiya Studio">
+<meta name="twitter:description" content="Generate same-language text from audio, translate into any language, convert text to voice in any language, and download files.">
+<meta name="twitter:image" content="https://studio.luumiya.com/og-image.png">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
@@ -23,9 +28,11 @@
 <link rel="manifest" href="/site.webmanifest">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"Audio to Text","item":"https://studio.luumiya.com/audio-to-text"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luumiya AI Audio to Text & Voice Studio","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it transcribe in the same language as the voice?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can use Auto-Detect or pick a specific language so the transcript matches the spoken audio language."}}, {"@type": "Question", "name": "Can I translate the text into another language and listen to it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can translate the transcript into other languages and play either the original or translated text using different voices."}}, {"@type": "Question", "name": "Is my audio uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "Audio decoding and speech recognition run in your browser on your device."}}, {"@type": "Question", "name": "Can I download subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can download plain text (.txt), SubRip subtitles (.srt) and WebVTT subtitles (.vtt)."}}]}</script>
-<style>/* Luumiya Studio – Ultimate Animated & SEO Studio Theme */
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luumiya AI Audio to Text, Translator & Text to Voice Studio","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it generate text in the same language as the uploaded audio?","acceptedAnswer":{"@type":"Answer","text":"Yes. Upload your audio, click Generate Text, and it generates text in the speaker's language when set to Auto Detect or your chosen source language."}},{"@type":"Question","name":"Can I translate the generated text into another language and download it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select your target language, click Translate Text, and download the text as TXT, SRT, or VTT."}},{"@type":"Question","name":"Can I convert text to voice in any language and download the audio file?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose your target language, generate voice in that language, preview it on the audio player, and download in your selected format such as WAV or WEBM."}},{"@type":"Question","name":"Which audio and text formats can I export?","acceptedAnswer":{"@type":"Answer","text":"You can export text as TXT, SRT, or VTT, and export generated voice audio as WAV or WEBM depending on browser support."}}]}</script>
+
+<style>
+/* Luumiya Studio – Ultimate Animated & SEO Studio Theme */
 :root{
   --bg:#050711;
   --bg-2:#0a0e1d;
@@ -53,10 +60,6 @@
   --glow:0 0 45px -10px rgba(99,102,241,.48);
   --grad:linear-gradient(135deg,#38bdf8 0%,#818cf8 45%,#ec4899 100%);
   --grad-btn:linear-gradient(135deg,#4f46e5 0%,#9333ea 52%,#ec4899 100%);
-  --grad-cyan:linear-gradient(135deg,#06b6d4 0%,#3b82f6 100%);
-  --grad-pink:linear-gradient(135deg,#ec4899 0%,#f59e0b 100%);
-  --grad-emerald:linear-gradient(135deg,#10b981 0%,#06b6d4 100%);
-  --grad-violet:linear-gradient(135deg,#8b5cf6 0%,#ec4899 100%);
   --ease:cubic-bezier(.22,1,.36,1);
 }
 
@@ -194,8 +197,7 @@ h1{font-size:clamp(2.1rem,4.4vw,3.3rem);line-height:1.12;letter-spacing:-.03em;m
 h2{font-size:1.58rem;letter-spacing:-.018em;margin:2.6rem 0 .9rem;font-weight:800}
 h3{font-size:1.15rem;margin:1.3rem 0 .45rem;font-weight:700}
 p,li{color:var(--text)}
-.lead{color:var(--muted);font-size:1.12rem;max-width:66ch}
-.gradient{background:var(--grad);background-size:200% auto;animation:gradShift 6s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:1.12rem;max-width:68ch}
 
 .crumbs{
   display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);
@@ -220,7 +222,7 @@ p,li{color:var(--text)}
   overflow:hidden;
 }
 .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);opacity:.78;transition:opacity .3s}
-.card:hover{transform:translateY(-5px);border-color:var(--border-strong);box-shadow:var(--shadow),var(--glow)}
+.card:hover{transform:translateY(-4px);border-color:var(--border-strong);box-shadow:var(--shadow),var(--glow)}
 .card:hover::before{opacity:1}
 .card h3{margin-top:12px}
 .card h3 a{color:var(--text) !important;text-decoration:none}
@@ -228,38 +230,41 @@ p,li{color:var(--text)}
 html[data-theme="light"] .card h3 a:hover{color:#4f46e5 !important}
 .card p{color:var(--muted);margin:.4rem 0 .8rem}
 
-/* Studio Panels & Badges */
-.studio-pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
-.studio-pill{
-  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
-  font-size:.8rem;font-weight:700;color:var(--text);
-  background:var(--surface-2);border:1px solid var(--border-strong);
+/* Studio Workflow UI */
+.workflow-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 20px}
+.step-chip{
+  background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px 14px;
+  display:flex;flex-direction:column;gap:4px;
 }
-.studio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
-.subcard{
-  background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:18px;
-  display:flex;flex-direction:column;gap:10px;
+.step-num{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#38bdf8}
+html[data-theme="light"] .step-num{color:#4f46e5}
+.step-title{font-weight:800;font-size:.94rem;color:var(--text)}
+.step-desc{font-size:.82rem;color:var(--muted)}
+
+.studio-stack{display:grid;gap:20px;margin-top:14px}
+.panel{
+  background:var(--surface-2);border:1px solid var(--border-strong);border-radius:16px;padding:20px;
+  display:flex;flex-direction:column;gap:12px;
 }
-.subcard-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.subcard-title{margin:0;font-size:1.03rem;font-weight:800;color:var(--text)}
-.lang-badge{
-  font-size:.76rem;font-weight:800;padding:4px 10px;border-radius:999px;
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.panel-title{margin:0;font-size:1.12rem;font-weight:800;color:var(--text)}
+.badge{
+  font-size:.76rem;font-weight:800;padding:4px 11px;border-radius:999px;
   background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(236,72,153,.18));
   border:1px solid var(--border-strong);color:var(--text);
 }
-.ctrl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:8px}
+.file-pill{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--border);
+  font-size:.88rem;
+}
+.ctrl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .ctrl-grid label{margin:0 0 5px;font-size:.85rem;color:var(--muted)}
 .ctrl-grid select,.ctrl-grid input[type="range"]{max-width:none;width:100%}
-.range-row{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
-.range-top{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;color:var(--muted)}
-.subcard textarea{min-height:190px;max-width:none;width:100%;resize:vertical;line-height:1.6}
-.meta-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
-.speaking-banner{
-  display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;
-  background:linear-gradient(135deg,rgba(16,185,129,.16),rgba(6,182,212,.16));
-  border:1px solid rgba(16,185,129,.45);font-size:.86rem;font-weight:700;color:var(--text);
-}
-.speaking-dot{width:9px;height:9px;border-radius:50%;background:#10b981;animation:pulseDot 1.4s infinite}
+.range-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.range-top{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:4px}
+.panel textarea{min-height:170px;max-width:none;width:100%;resize:vertical;line-height:1.65}
+.meta-line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
 
 /* Interactive Accordion FAQ */
 .faq-list{display:grid;gap:12px;margin-top:14px}
@@ -279,7 +284,7 @@ details.faq-item summary::after{
 details.faq-item[open] summary::after{content:"−";color:#ec4899}
 details.faq-item p{margin:12px 0 2px;color:var(--muted);font-size:.96rem}
 
-/* Buttons — High-Contrast Guaranteed in Both Dark & Light Mode */
+/* Buttons */
 .btn,a.btn,button.btn,html[data-theme="light"] .btn,html[data-theme="light"] a.btn,html[data-theme="light"] button.btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   background:var(--grad-btn);background-size:200% auto;
@@ -289,7 +294,7 @@ details.faq-item p{margin:12px 0 2px;color:var(--muted);font-size:.96rem}
   cursor:pointer;text-decoration:none;box-shadow:0 12px 26px -12px rgba(236,72,153,.65);
   transition:all .22s var(--ease);
 }
-.btn:hover,a.btn:hover,button.btn:hover,html[data-theme="light"] .btn:hover,html[data-theme="light"] a.btn:hover,html[data-theme="light"] button.btn:hover{
+.btn:hover:not(:disabled),a.btn:hover,button.btn:hover:not(:disabled),html[data-theme="light"] .btn:hover:not(:disabled),html[data-theme="light"] a.btn:hover,html[data-theme="light"] button.btn:hover:not(:disabled){
   background-position:right center;transform:translateY(-2px);
   color:#ffffff !important;-webkit-text-fill-color:#ffffff;box-shadow:0 16px 32px -12px rgba(99,102,241,.8);
 }
@@ -300,21 +305,21 @@ details.faq-item p{margin:12px 0 2px;color:var(--muted);font-size:.96rem}
   background:var(--surface) !important;color:var(--text) !important;-webkit-text-fill-color:var(--text);
   text-shadow:none;border:1px solid var(--border-strong);box-shadow:none;
 }
-.btn.ghost:hover:not(:disabled),a.btn.ghost:hover:not(:disabled),button.btn.ghost:hover:not(:disabled),html[data-theme="light"] .btn.ghost:hover:not(:disabled),html[data-theme="light"] a.btn.ghost:hover:not(:disabled),html[data-theme="light"] button.btn.ghost:hover:not(:disabled){
+.btn.ghost:hover:not(:disabled),a.btn.ghost:hover,button.btn.ghost:hover:not(:disabled),html[data-theme="light"] .btn.ghost:hover:not(:disabled),html[data-theme="light"] a.btn.ghost:hover,html[data-theme="light"] button.btn.ghost:hover:not(:disabled){
   background:var(--surface-2) !important;border-color:#4f46e5;color:var(--text) !important;-webkit-text-fill-color:var(--text);
 }
 
 /* Tool Controls & Forms */
-label{display:block;font-weight:700;margin:14px 0 6px;font-size:.95rem}
+label{display:block;font-weight:700;margin:12px 0 6px;font-size:.95rem}
 input,select,textarea{
   font:inherit;padding:11px 14px;border-radius:11px;border:1px solid var(--border-strong);
   background:var(--surface-2);color:var(--text);width:100%;max-width:460px;transition:border-color .2s,box-shadow .2s;
 }
 input:focus,select:focus,textarea:focus{outline:none;border-color:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.22)}
-progress{width:100%;height:10px;margin:14px 0;accent-color:#ec4899;border-radius:999px}
-.status{min-height:1.5em;margin:10px 0;color:var(--muted);font-size:.94rem}
+progress{width:100%;height:10px;margin:10px 0;accent-color:#ec4899;border-radius:999px}
+.status{min-height:1.5em;margin:8px 0;color:var(--muted);font-size:.94rem}
 .error{color:var(--danger);font-weight:700}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
 audio{width:100%;max-width:100%;margin-top:6px}
 section.card{margin-top:12px}
 .ad-slot{min-height:96px;margin:48px 0;display:flex;align-items:center;justify-content:center}
@@ -342,11 +347,9 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
 .js .reveal.in{opacity:1;transform:none}
 
-@media (max-width:1040px){
-  .studio-grid{grid-template-columns:1fr}
-}
 @media (max-width:960px){
   .footer-top{grid-template-columns:1fr 1fr}
+  .workflow-steps{grid-template-columns:1fr}
 }
 @media (max-width:880px){
   nav.primary-nav,.header-cta{display:none}
@@ -369,8 +372,8 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 <div class="topbar" role="region" aria-label="Studio status and quick links">
   <div class="wrap topbar-inner">
     <div class="topbar-pills">
-      <span class="topbar-pill"><span class="dot" aria-hidden="true"></span>Same-Language Speech &middot; Translate &middot; Multi-Voice TTS</span>
-      <span class="topbar-pill">Zero File Uploads &middot; Free Forever</span>
+      <span class="topbar-pill"><span class="dot" aria-hidden="true"></span>Any-Language Audio to Text &middot; Translate &middot; Text to Voice</span>
+      <span class="topbar-pill">TXT &middot; SRT &middot; VTT &middot; WAV &middot; WEBM Export</span>
     </div>
     <div class="topbar-links">
       <a href="/guides">Guides</a>
@@ -406,246 +409,303 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     <a class="btn drawer-cta" href="/background-remover">Launch AI Tools</a>
   </div>
 </header>
+
 <main id="main-content"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Audio to Text</span></nav>
-<span class="eyebrow">Same-Language Speech &middot; Translate &middot; Multi-Voice TTS</span>
+<span class="eyebrow">Any-Language Speech &middot; Translate &middot; Text-to-Voice + Download</span>
 <h1>AI Audio-to-Text, Translator &amp; Text-to-Voice Studio</h1>
-<p class="lead">Transcribe audio in its original language, translate into another language, and listen with different voices or languages.</p>
+<p class="lead">Upload audio in any language, click Generate Text to get text in that same language, translate into any language, and convert text to downloadable voice in your selected language and format.</p>
 
 <section class="card" aria-labelledby="tool">
-  <h2 id="tool">Language Voice &amp; Text Studio</h2>
-  <div class="studio-pills">
-    <span class="studio-pill">1. Same-Language Transcript</span>
-    <span class="studio-pill">2. Multi-Language Translate</span>
-    <span class="studio-pill">3. Text-to-Voice (Different Voices &amp; Languages)</span>
-  </div>
+  <h2 id="tool">Complete Audio, Translation &amp; Text-to-Voice Workspace</h2>
 
-  <div class="ctrl-grid">
-    <div>
-      <label for="audioLang">Voice / Audio Language</label>
-      <select id="audioLang">
-        <option value="auto" selected>Auto Detect (Same as Voice)</option>
-        <option value="hi">Hindi (हिन्दी)</option>
-        <option value="en">English</option>
-        <option value="bn">Bengali (বাংলা)</option>
-        <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
-        <option value="mr">Marathi (मराठी)</option>
-        <option value="gu">Gujarati (ગુજરાતી)</option>
-        <option value="ta">Tamil (தமிழ்)</option>
-        <option value="te">Telugu (తెలుగు)</option>
-        <option value="kn">Kannada (ಕನ್ನಡ)</option>
-        <option value="ml">Malayalam (മലയാളം)</option>
-        <option value="ur">Urdu (اردو)</option>
-        <option value="es">Spanish (Español)</option>
-        <option value="fr">French (Français)</option>
-        <option value="de">German (Deutsch)</option>
-        <option value="ar">Arabic (العربية)</option>
-        <option value="ja">Japanese (日本語)</option>
-        <option value="ko">Korean (한국어)</option>
-        <option value="zh">Chinese (中文)</option>
-        <option value="pt">Portuguese (Português)</option>
-        <option value="ru">Russian (Русский)</option>
-      </select>
+  <div class="workflow-steps" aria-label="Workflow steps">
+    <div class="step-chip">
+      <span class="step-num">Step 1</span>
+      <span class="step-title">Upload Audio &rarr; Generate Text</span>
+      <span class="step-desc">Upload voice in any language and click Generate Text for same-language text.</span>
     </div>
-
-    <div>
-      <label for="targetLang">Translate To Language</label>
-      <select id="targetLang">
-        <option value="en" selected>English</option>
-        <option value="hi">Hindi (हिन्दी)</option>
-        <option value="bn">Bengali (বাংলা)</option>
-        <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
-        <option value="mr">Marathi (मराठी)</option>
-        <option value="gu">Gujarati (ગુજરાતી)</option>
-        <option value="ta">Tamil (தமிழ்)</option>
-        <option value="te">Telugu (తెలుగు)</option>
-        <option value="kn">Kannada (ಕನ್ನಡ)</option>
-        <option value="ml">Malayalam (മലയാളം)</option>
-        <option value="ur">Urdu (اردو)</option>
-        <option value="es">Spanish (Español)</option>
-        <option value="fr">French (Français)</option>
-        <option value="de">German (Deutsch)</option>
-        <option value="ar">Arabic (العربية)</option>
-        <option value="ja">Japanese (日本語)</option>
-        <option value="ko">Korean (한국어)</option>
-        <option value="zh">Chinese (中文)</option>
-        <option value="pt">Portuguese (Português)</option>
-        <option value="ru">Russian (Русский)</option>
-      </select>
+    <div class="step-chip">
+      <span class="step-num">Step 2</span>
+      <span class="step-title">Translate &amp; Download Text</span>
+      <span class="step-desc">Translate text into any language and export TXT, SRT, or VTT.</span>
     </div>
-
-    <div>
-      <label for="ttsLang">Text-to-Voice Language</label>
-      <select id="ttsLang">
-        <option value="match" selected>Match Text Language (Auto)</option>
-        <option value="hi-IN">Hindi (hi-IN)</option>
-        <option value="en-IN">English — India (en-IN)</option>
-        <option value="en-US">English — US (en-US)</option>
-        <option value="en-GB">English — UK (en-GB)</option>
-        <option value="bn-IN">Bengali (bn-IN)</option>
-        <option value="pa-IN">Punjabi (pa-IN)</option>
-        <option value="mr-IN">Marathi (mr-IN)</option>
-        <option value="gu-IN">Gujarati (gu-IN)</option>
-        <option value="ta-IN">Tamil (ta-IN)</option>
-        <option value="te-IN">Telugu (te-IN)</option>
-        <option value="es-ES">Spanish (es-ES)</option>
-        <option value="fr-FR">French (fr-FR)</option>
-        <option value="de-DE">German (de-DE)</option>
-        <option value="ar-SA">Arabic (ar-SA)</option>
-        <option value="ja-JP">Japanese (ja-JP)</option>
-      </select>
-    </div>
-
-    <div>
-      <label for="voiceSelect">Select Voice (Different Voices)</label>
-      <select id="voiceSelect">
-        <option value="">Default System Voice</option>
-      </select>
+    <div class="step-chip">
+      <span class="step-num">Step 3</span>
+      <span class="step-title">Text to Voice &amp; Download Audio</span>
+      <span class="step-desc">Convert text to voice in any language and download WAV or WEBM.</span>
     </div>
   </div>
 
-  <div class="ctrl-grid" style="margin-top:12px">
-    <div class="range-row">
-      <div class="range-top"><span>Voice Speed (Rate)</span><span id="rateVal">1.00x</span></div>
-      <input id="rateRange" type="range" min="0.6" max="1.6" step="0.05" value="1">
-    </div>
-    <div class="range-row">
-      <div class="range-top"><span>Voice Pitch</span><span id="pitchVal">1.00</span></div>
-      <input id="pitchRange" type="range" min="0.7" max="1.4" step="0.05" value="1">
-    </div>
-    <div class="range-row" style="justify-content:center">
-      <div class="meta-bar">
-        <span id="speakingStatus" class="speaking-banner" hidden><span class="speaking-dot" aria-hidden="true"></span><span id="speakingText">Speaking…</span></span>
-        <button class="btn ghost" id="stopSpeakBtn" type="button" disabled>Stop Voice</button>
-      </div>
-    </div>
-  </div>
-
-  <label for="file">Upload Audio (MP3, WAV, M4A, OGG or WEBM — max 50 MB)</label>
-  <input id="file" type="file" accept=".mp3,.wav,.m4a,.ogg,.webm,audio/*">
   <div id="status" class="status" aria-live="polite"></div>
-  <progress id="prog" max="100" value="0" aria-label="Transcription progress"></progress>
-  <audio id="player" controls preload="metadata"></audio>
+  <progress id="prog" max="100" value="0" aria-label="Processing progress"></progress>
 
-  <div class="studio-grid">
-    <!-- Column 1: Same-Language Transcript -->
-    <div class="subcard">
-      <div class="subcard-head">
-        <h3 class="subcard-title">1. Same-Language Text</h3>
-        <span id="detectedLangBadge" class="lang-badge">Auto / Same Language</span>
+  <div class="studio-stack">
+    <!-- STEP 1: AUDIO UPLOAD -> GENERATE TEXT (SAME LANGUAGE) -->
+    <div class="panel" aria-labelledby="step1Title">
+      <div class="panel-head">
+        <h3 id="step1Title" class="panel-title">1. Audio to Same-Language Text</h3>
+        <span id="detectedLangBadge" class="badge">Language: Auto Detect (Same as Voice)</span>
       </div>
-      <label for="ta" style="margin:0">Transcript (editable in original language)</label>
-      <textarea id="ta" placeholder="Upload audio to transcribe in its own language, or type/paste text here to speak or translate…"></textarea>
-      <div id="wc" class="meta-bar"><span>0 words &middot; 0 characters</span></div>
+
+      <div class="ctrl-grid">
+        <div>
+          <label for="audioLang">Audio Language (Same Language Output)</label>
+          <select id="audioLang">
+            <option value="auto" selected>Auto Detect (Same as Voice)</option>
+            <option value="hi">Hindi (हिन्दी)</option>
+            <option value="en">English</option>
+            <option value="bn">Bengali (বাংলা)</option>
+            <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+            <option value="mr">Marathi (मराठी)</option>
+            <option value="gu">Gujarati (ગુજરાતી)</option>
+            <option value="ta">Tamil (தமிழ்)</option>
+            <option value="te">Telugu (తెలుగు)</option>
+            <option value="kn">Kannada (ಕನ್ನಡ)</option>
+            <option value="ml">Malayalam (മലയാളം)</option>
+            <option value="ur">Urdu (اردو)</option>
+            <option value="es">Spanish (Español)</option>
+            <option value="fr">French (Français)</option>
+            <option value="de">German (Deutsch)</option>
+            <option value="ar">Arabic (العربية)</option>
+            <option value="ja">Japanese (日本語)</option>
+            <option value="ko">Korean (한국어)</option>
+            <option value="zh">Chinese (中文)</option>
+            <option value="pt">Portuguese (Português)</option>
+            <option value="ru">Russian (Русский)</option>
+          </select>
+        </div>
+        <div>
+          <label for="file">Upload Audio File (MP3, WAV, M4A, OGG, WEBM — max 50 MB)</label>
+          <input id="file" type="file" accept=".mp3,.wav,.m4a,.ogg,.webm,audio/*">
+        </div>
+      </div>
+
+      <div id="filePill" class="file-pill" hidden>
+        <div><strong id="fileName"></strong> <span id="fileSize" class="status"></span></div>
+        <button class="btn ghost" id="clearAudioBtn" type="button">Clear Audio</button>
+      </div>
+
+      <audio id="player" controls preload="metadata"></audio>
+
       <div class="row">
-        <button class="btn" id="speakSourceBtn" type="button">Speak Same Language</button>
-        <button class="btn ghost" id="translateBtn" type="button">Translate Text &rarr;</button>
-        <button class="btn ghost" id="copy" type="button" disabled>Copy text</button>
+        <button class="btn" id="generateTextBtn" type="button" disabled>Generate Text (Same Language)</button>
+        <button class="btn ghost" id="copySourceBtn" type="button" disabled>Copy Text</button>
+        <button class="btn ghost" id="dlSourceTxt" type="button" disabled>Download .txt</button>
+        <button class="btn ghost" id="dlSourceSrt" type="button" disabled>Download .srt</button>
+        <button class="btn ghost" id="dlSourceVtt" type="button" disabled>Download .vtt</button>
       </div>
+
+      <label for="ta">Generated / Editable Text (Same Language)</label>
+      <textarea id="ta" placeholder="Upload an audio file and click 'Generate Text (Same Language)', or type/paste text here…"></textarea>
+      <div id="wc" class="meta-line"><span>0 words &middot; 0 characters</span></div>
     </div>
 
-    <!-- Column 2: Translated Text -->
-    <div class="subcard">
-      <div class="subcard-head">
-        <h3 class="subcard-title">2. Translated Text</h3>
-        <span id="translatedLangBadge" class="lang-badge">Target: English</span>
+    <!-- STEP 2: TRANSLATE TEXT TO ANY LANGUAGE & DOWNLOAD -->
+    <div class="panel" aria-labelledby="step2Title">
+      <div class="panel-head">
+        <h3 id="step2Title" class="panel-title">2. Translate Text Into Any Language &amp; Download</h3>
+        <span id="translatedLangBadge" class="badge">Target Language: Hindi (हिन्दी)</span>
       </div>
-      <label for="translatedTa" style="margin:0">Translated output (editable)</label>
-      <textarea id="translatedTa" placeholder="Click 'Translate Text' to convert the transcript into another language…"></textarea>
-      <div id="twc" class="meta-bar"><span>0 words &middot; 0 characters</span></div>
+
+      <div class="ctrl-grid">
+        <div>
+          <label for="targetLang">Translate Into Language</label>
+          <select id="targetLang">
+            <option value="hi" selected>Hindi (हिन्दी)</option>
+            <option value="en">English</option>
+            <option value="bn">Bengali (বাংলা)</option>
+            <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+            <option value="mr">Marathi (मराठी)</option>
+            <option value="gu">Gujarati (ગુજરાતી)</option>
+            <option value="ta">Tamil (தமிழ்)</option>
+            <option value="te">Telugu (తెలుగు)</option>
+            <option value="kn">Kannada (ಕನ್ನಡ)</option>
+            <option value="ml">Malayalam (മലയാളം)</option>
+            <option value="ur">Urdu (اردو)</option>
+            <option value="es">Spanish (Español)</option>
+            <option value="fr">French (Français)</option>
+            <option value="de">German (Deutsch)</option>
+            <option value="ar">Arabic (العربية)</option>
+            <option value="ja">Japanese (日本語)</option>
+            <option value="ko">Korean (한국어)</option>
+            <option value="zh">Chinese (中文)</option>
+            <option value="pt">Portuguese (Português)</option>
+            <option value="ru">Russian (Русский)</option>
+          </select>
+        </div>
+      </div>
+
       <div class="row">
-        <button class="btn" id="speakTranslatedBtn" type="button" disabled>Speak Translated</button>
-        <button class="btn ghost" id="useTranslatedBtn" type="button" disabled>Use Translated for Subtitles</button>
-        <button class="btn ghost" id="copyTranslatedBtn" type="button" disabled>Copy translated</button>
+        <button class="btn" id="translateBtn" type="button">Translate Text</button>
+        <button class="btn ghost" id="copyTranslatedBtn" type="button" disabled>Copy Translated</button>
+        <button class="btn ghost" id="dlTransTxt" type="button" disabled>Download Translated .txt</button>
+        <button class="btn ghost" id="dlTransSrt" type="button" disabled>Download Translated .srt</button>
+        <button class="btn ghost" id="dlTransVtt" type="button" disabled>Download Translated .vtt</button>
+        <button class="btn ghost" id="sendToTtsBtn" type="button" disabled>Use in Text-to-Voice &darr;</button>
       </div>
+
+      <label for="translatedTa">Translated Text (Editable)</label>
+      <textarea id="translatedTa" placeholder="Select a language above and click 'Translate Text' to translate your text and download it…"></textarea>
+      <div id="twc" class="meta-line"><span>0 words &middot; 0 characters</span></div>
     </div>
 
-    <!-- Column 3: Export & Subtitles -->
-    <div class="subcard">
-      <div class="subcard-head">
-        <h3 class="subcard-title">3. Subtitles &amp; Downloads</h3>
-        <span id="activeExportBadge" class="lang-badge">Source Text</span>
+    <!-- STEP 3: TEXT TO VOICE (ANY LANGUAGE) + FORMAT SELECT + DOWNLOAD -->
+    <div class="panel" aria-labelledby="step3Title">
+      <div class="panel-head">
+        <h3 id="step3Title" class="panel-title">3. Text-to-Voice Generator (Any Language) &amp; Download</h3>
+        <span id="ttsLangBadge" class="badge">Voice Language: Hindi (hi-IN)</span>
       </div>
-      <p class="status" style="margin:0">Export plain text or timestamped captions (.SRT / .VTT) from the original or translated text.</p>
-      <div class="row" style="margin-top:auto">
-        <button class="btn ghost" id="dtxt" type="button" disabled>Download .txt</button>
-        <button class="btn ghost" id="dsrt" type="button" disabled>Download .srt</button>
-        <button class="btn ghost" id="dvtt" type="button" disabled>Download .vtt</button>
-        <button class="btn ghost" id="dtransTxt" type="button" disabled>Download Translated .txt</button>
+
+      <div class="ctrl-grid">
+        <div>
+          <label for="ttsSourcePick">Text Source for Voice</label>
+          <select id="ttsSourcePick">
+            <option value="translated" selected>Translated Text</option>
+            <option value="source">Original / Same-Language Text</option>
+            <option value="custom">Custom Text Below</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="ttsLang">Voice Language (Target Language)</label>
+          <select id="ttsLang">
+            <option value="hi-IN" selected>Hindi (hi-IN)</option>
+            <option value="en-IN">English — India (en-IN)</option>
+            <option value="en-US">English — US (en-US)</option>
+            <option value="en-GB">English — UK (en-GB)</option>
+            <option value="bn-IN">Bengali (bn-IN)</option>
+            <option value="pa-IN">Punjabi (pa-IN)</option>
+            <option value="mr-IN">Marathi (mr-IN)</option>
+            <option value="gu-IN">Gujarati (gu-IN)</option>
+            <option value="ta-IN">Tamil (ta-IN)</option>
+            <option value="te-IN">Telugu (te-IN)</option>
+            <option value="kn-IN">Kannada (kn-IN)</option>
+            <option value="ml-IN">Malayalam (ml-IN)</option>
+            <option value="es-ES">Spanish (es-ES)</option>
+            <option value="fr-FR">French (fr-FR)</option>
+            <option value="de-DE">German (de-DE)</option>
+            <option value="ar-SA">Arabic (ar-SA)</option>
+            <option value="ja-JP">Japanese (ja-JP)</option>
+            <option value="ko-KR">Korean (ko-KR)</option>
+            <option value="zh-CN">Chinese (zh-CN)</option>
+            <option value="pt-BR">Portuguese (pt-BR)</option>
+            <option value="ru-RU">Russian (ru-RU)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="voiceSelect">Voice Speaker / Accent</label>
+          <select id="voiceSelect">
+            <option value="">Auto Best Voice for Selected Language</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="audioFormat">Download Audio Format</label>
+          <select id="audioFormat">
+            <option value="wav" selected>WAV (.wav — Uncompressed Audio)</option>
+            <option value="webm">WEBM (.webm — Web Audio)</option>
+          </select>
+        </div>
       </div>
+
+      <div class="ctrl-grid">
+        <div class="range-box">
+          <div class="range-top"><span>Speaking Speed</span><span id="rateVal">1.00x</span></div>
+          <input id="rateRange" type="range" min="0.65" max="1.5" step="0.05" value="1">
+        </div>
+        <div class="range-box">
+          <div class="range-top"><span>Voice Pitch</span><span id="pitchVal">1.00</span></div>
+          <input id="pitchRange" type="range" min="0.75" max="1.35" step="0.05" value="1">
+        </div>
+      </div>
+
+      <label for="ttsTa">Text for Voice Generation (Converts to Selected Language Before Generating Voice)</label>
+      <textarea id="ttsTa" placeholder="Type or edit text here, choose your language and format above, and click 'Generate Voice & Download'…"></textarea>
+      <div id="vwc" class="meta-line"><span>0 words &middot; 0 characters</span></div>
+
+      <div class="row">
+        <button class="btn" id="genVoiceBtn" type="button">Generate Voice (Selected Language)</button>
+        <button class="btn ghost" id="previewSpeechBtn" type="button">Preview Live Voice</button>
+        <button class="btn ghost" id="stopSpeechBtn" type="button" disabled>Stop</button>
+        <a class="btn" id="downloadVoiceBtn" href="#" download="luumiya-voice.wav" aria-disabled="true" style="pointer-events:none;opacity:.5">Download Voice File</a>
+      </div>
+
+      <audio id="ttsPlayer" controls preload="metadata"></audio>
     </div>
   </div>
 </section>
 
-<section class="reveal" aria-labelledby="how"><h2 id="how">How to use the language voice &amp; text studio</h2>
+<section class="reveal" aria-labelledby="how"><h2 id="how">How to use the complete audio, translation &amp; text-to-voice studio</h2>
 <ol>
-<li>Choose the <strong>Voice / Audio Language</strong> (or keep <strong>Auto Detect</strong>) so the transcript comes out in the same language as your voice.</li>
-<li>Upload an MP3, WAV, M4A, OGG or WEBM file up to 50 MB and wait for the transcript to appear in box 1.</li>
-<li>Click <strong>Speak Same Language</strong> to hear the text in the same language, or pick a <strong>Translate To Language</strong> and press <strong>Translate Text</strong>.</li>
-<li>Pick different <strong>Text-to-Voice Language</strong>, <strong>Select Voice</strong>, speed, and pitch to listen in different voices and languages.</li>
-<li>Export <strong>.txt</strong>, <strong>.srt</strong>, or <strong>.vtt</strong> files when ready.</li>
+<li><strong>Audio to Same-Language Text:</strong> Pick the audio language (or Auto Detect), upload your MP3, WAV, M4A, OGG, or WEBM file, and click <strong>Generate Text (Same Language)</strong>.</li>
+<li><strong>Translate &amp; Export Text:</strong> Choose the language you want to translate into, click <strong>Translate Text</strong>, edit if needed, and download as <strong>.txt</strong>, <strong>.srt</strong>, or <strong>.vtt</strong>.</li>
+<li><strong>Text to Voice in Any Language:</strong> Choose your desired voice language, speaker voice, and output format (<strong>WAV</strong> or <strong>WEBM</strong>), then click <strong>Generate Voice (Selected Language)</strong>.</li>
+<li><strong>Download Generated Voice:</strong> Listen to the generated voice on the audio player and click <strong>Download Voice File</strong> to save it in your selected format.</li>
 </ol></section>
 
-<section class="reveal" aria-labelledby="features"><h2 id="features">Key features and supported formats</h2>
-<p>The tool accepts MP3, WAV, M4A, OGG and WEBM audio up to 50 MB. Multilingual speech recognition generates text in the speaker's language, and the translation module converts it into other supported languages.</p>
-<p>With built-in browser Text-to-Voice controls, you can test different voices, accents, speaking rates, and pitches on both the original text and the translated text, then download .txt, .srt, or .vtt files.</p></section>
+<section class="reveal" aria-labelledby="features"><h2 id="features">Key features, supported languages &amp; export formats</h2>
+<p>This workspace brings together three connected workflows in one place: same-language audio transcription, multi-language text translation, and multi-language text-to-voice generation with file downloads.</p>
+<p>For text exports, you can download plain text (<strong>.txt</strong>), SubRip captions (<strong>.srt</strong>), or WebVTT captions (<strong>.vtt</strong>) from either the original text or the translated text. For voice generation, you can convert text into your chosen language, preview it immediately, and download it in <strong>.wav</strong> or <strong>.webm</strong> format.</p></section>
 
-<section class="reveal" aria-labelledby="use-cases"><h2 id="use-cases">Practical use cases</h2>
-<h3>Multilingual creators &amp; YouTubers</h3>
-<p>Record in Hindi or English, get same-language captions, translate into another language for global viewers, and preview voiceovers in different languages.</p>
-<h3>Teachers, students &amp; researchers</h3>
-<p>Transcribe lectures or interviews in their spoken language, translate notes for study or reference, and listen back at adjustable speeds.</p>
-<h3>Podcasters &amp; freelancers</h3>
-<p>Turn voice notes into clean text, translate scripts or summaries for clients, and test voice styles before recording final narration.</p></section>
+<section class="reveal" aria-labelledby="use-cases"><h2 id="use-cases">Practical use cases for creators, educators &amp; teams</h2>
+<h3>Video creators &amp; regional content localization</h3>
+<p>Transcribe a recording in the original language, translate captions into another language, and generate voiceovers in the target language for multi-language reels, shorts, and tutorials.</p>
+<h3>Teachers, students &amp; language learners</h3>
+<p>Turn spoken lessons or notes into editable text, translate key concepts into your preferred language, and listen to pronunciation in different languages and speeds.</p>
+<h3>Businesses, podcasters &amp; documentation</h3>
+<p>Convert voice memos into written notes, translate updates for regional or global teams, and download audio clips in WAV or WEBM format for presentations and media kits.</p></section>
 
-<section class="reveal" aria-labelledby="tips"><h2 id="tips">Tips for best results and browser performance</h2>
+<section class="reveal" aria-labelledby="tips"><h2 id="tips">Tips for clean transcripts, accurate translations &amp; clear voice output</h2>
 <ul>
-<li>If auto-detection picks the wrong language on a short clip, select the exact <strong>Voice / Audio Language</strong> manually before transcribing.</li>
-<li>Available TTS voices depend on your operating system and browser—try switching <strong>Text-to-Voice Language</strong> and <strong>Select Voice</strong> to see all installed voices.</li>
-<li>Keep the tab active during speech recognition or translation so browser processing stays smooth.</li>
-<li>Review translated text and SRT timestamps before publishing important videos or documents.</li>
+<li>If auto-detection misidentifies a short clip, pick the exact <strong>Audio Language</strong> before clicking <strong>Generate Text</strong>.</li>
+<li>For voice generation in a specific language, make sure your text is in that target language (use <strong>Translate Text</strong> first if converting from another language).</li>
+<li>Browser voice availability depends on your device and OS—test different entries in <strong>Voice Speaker / Accent</strong> and adjust speed or pitch as needed.</li>
+<li>Keep the browser tab active while generating voice audio so tab capture completes smoothly from start to finish.</li>
 </ul></section>
 
 <section class="reveal" aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2>
 <div class="faq-list">
   <details class="faq-item" open>
-    <summary>Does it transcribe in the same language as the voice?</summary>
-    <p>Yes. Multilingual Whisper transcribes in the voice's language when set to Auto Detect or your chosen source language.</p>
+    <summary>Does it generate text in the same language as the uploaded audio?</summary>
+    <p>Yes. When you upload audio and click Generate Text, it generates text in the voice's language using Auto Detect or your selected source language.</p>
   </details>
   <details class="faq-item">
-    <summary>Can I translate the text into another language and listen to it?</summary>
-    <p>Yes. Translate the text into your chosen target language and click Speak Translated using any available voice.</p>
+    <summary>Can I translate the generated text into another language and download it?</summary>
+    <p>Yes. Choose any target language in Step 2, click Translate Text, and download the text as .txt, .srt, or .vtt.</p>
   </details>
   <details class="faq-item">
-    <summary>Can I hear the same text in the same language with different voices?</summary>
-    <p>Yes. Use Speak Same Language and choose different voices, languages, speed, and pitch from the voice controls.</p>
+    <summary>Can I convert text to voice in any language and download it?</summary>
+    <p>Yes. In Step 3, select your target language, click Generate Voice (Selected Language), preview the audio, and download it in your chosen format (.wav or .webm).</p>
   </details>
   <details class="faq-item">
-    <summary>Can I download subtitles?</summary>
-    <p>Yes. Export plain text (.txt), SubRip subtitles (.srt), WebVTT subtitles (.vtt), or translated text (.txt).</p>
+    <summary>Why do I need to select a download format for voice?</summary>
+    <p>Different workflows prefer WAV for lossless/uncompressed audio or WEBM for compact web audio—selecting your format lets you save the file directly in that format.</p>
   </details>
 </div></section>
+
 <div class="ad-slot" aria-hidden="true"></div>
 
 <section class="reveal">
-  <h2>Which subtitle format should you export?</h2>
+  <h2>Explore more Luumiya Studio tools &amp; guides</h2>
   <div class="grid">
     <article class="card">
-      <h3>.SRT (SubRip Subtitles)</h3>
-      <p>Best for YouTube, LinkedIn, CapCut, Premiere Pro, and DaVinci Resolve. Includes numbered cues and millisecond start/end timestamps.</p>
+      <h3><a href="/background-remover">AI Background Remover</a></h3>
+      <p>Remove backgrounds from product photos, portraits, and logos with transparent or solid studio backgrounds.</p>
     </article>
     <article class="card">
-      <h3>.VTT (WebVTT Captions)</h3>
-      <p>Designed for HTML5 web video players, e-learning portals, and browser-based media embeds.</p>
+      <h3><a href="/voice-cleaner">AI Voice Cleaner</a></h3>
+      <p>Clean noisy recordings and improve vocal clarity before or after transcription and voice workflows.</p>
     </article>
     <article class="card">
-      <h3>.TXT &amp; Step-by-Step Guide</h3>
-      <p>Export clean plain text for notes and scripts, or read <a href="/guides/create-srt-subtitles-from-audio">How to Generate Accurate SRT Subtitles Offline</a>. Noisy audio? Run <a href="/voice-cleaner">Voice Cleaner</a> first.</p>
+      <h3><a href="/guides/create-srt-subtitles-from-audio">SRT Subtitle &amp; Creator Guides</a></h3>
+      <p>Read step-by-step guides in <a href="/guides">Creator Guides Hub</a> for better captioning, voiceovers, and publishing.</p>
     </article>
   </div>
 </section>
-
 </div></main>
+
 <footer class="site">
   <div class="wrap">
     <div class="footer-top">
@@ -656,14 +716,14 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
           </span>
           <span class="brand-text">Luumiya Studio</span>
         </a>
-        <p class="footer-brand-desc">Privacy-first browser AI tools for background removal, audio transcription, and voice enhancement. Everything runs locally on your device with zero server uploads.</p>
+        <p class="footer-brand-desc">Browser-based AI tools for audio transcription, translation, text-to-voice generation, voice cleaning, and background removal.</p>
         <p class="footer-meta">Publisher: Parveen Kumar &middot; Hansi, Haryana, India</p>
       </div>
       <div class="footer-col">
         <h4>AI Tools</h4>
         <ul>
           <li><a href="/background-remover">AI Background Remover</a></li>
-          <li><a href="/audio-to-text">Audio to Text &amp; SRT</a></li>
+          <li><a href="/audio-to-text">Audio to Text &amp; Voice Studio</a></li>
           <li><a href="/voice-cleaner">AI Voice Cleaner</a></li>
         </ul>
       </div>
@@ -700,16 +760,25 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     </div>
   </div>
 </footer>
+
 <script type="module">
 import { pipeline } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/+esm';
 
 const $ = (id) => document.getElementById(id);
-let asr = null, translator = null, segments = [], initialText = '', playerUrl = null, detectedLang = '';
-let subtitleSourceMode = 'source'; // 'source' | 'translated'
-let availableVoices = [];
 
-const LANG_NAMES = {
-  auto: 'Auto Detect',
+let asr = null;
+let translator = null;
+let selectedFile = null;
+let playerUrl = null;
+let ttsDownloadUrl = null;
+let segments = [];
+let initialSourceText = '';
+let detectedLang = '';
+let availableVoices = [];
+let busy = false;
+
+const LANG_LABELS = {
+  auto: 'Auto Detect (Same as Voice)',
   hi: 'Hindi (हिन्दी)',
   en: 'English',
   bn: 'Bengali (বাংলা)',
@@ -755,7 +824,31 @@ const NLLB_CODES = {
   ru: 'rus_Cyrl',
 };
 
-const TTS_LOCALE_HINTS = {
+const TTS_LOCALE_TO_SHORT = {
+  'hi-IN': 'hi',
+  'en-IN': 'en',
+  'en-US': 'en',
+  'en-GB': 'en',
+  'bn-IN': 'bn',
+  'pa-IN': 'pa',
+  'mr-IN': 'mr',
+  'gu-IN': 'gu',
+  'ta-IN': 'ta',
+  'te-IN': 'te',
+  'kn-IN': 'kn',
+  'ml-IN': 'ml',
+  'es-ES': 'es',
+  'fr-FR': 'fr',
+  'de-DE': 'de',
+  'ar-SA': 'ar',
+  'ja-JP': 'ja',
+  'ko-KR': 'ko',
+  'zh-CN': 'zh',
+  'pt-BR': 'pt',
+  'ru-RU': 'ru',
+};
+
+const SHORT_TO_TTS_LOCALE = {
   hi: 'hi-IN',
   en: 'en-IN',
   bn: 'bn-IN',
@@ -766,7 +859,6 @@ const TTS_LOCALE_HINTS = {
   te: 'te-IN',
   kn: 'kn-IN',
   ml: 'ml-IN',
-  ur: 'ur-PK',
   es: 'es-ES',
   fr: 'fr-FR',
   de: 'de-DE',
@@ -778,354 +870,114 @@ const TTS_LOCALE_HINTS = {
   ru: 'ru-RU',
 };
 
-const say = (m, err = false) => {
-  $('status').textContent = m;
-  $('status').classList.toggle('error', err);
+const say = (msg, isError = false) => {
+  $('status').textContent = msg;
+  $('status').classList.toggle('error', isError);
 };
 
+const fmtBytes = (b) => b < 1024 * 1024 ? `${(b / 1024).toFixed(1)} KB` : `${(b / (1024 * 1024)).toFixed(2)} MB`;
+
+function countWords(taId, labelId) {
+  const txt = $(taId).value;
+  const trimmed = txt.trim();
+  const words = trimmed ? trimmed.split(/\s+/).length : 0;
+  $(labelId).innerHTML = `<span>${words} words &middot; ${txt.length} characters</span>`;
+}
+
 function updateBadges() {
-  const selAudio = $('audioLang').value;
-  const label = selAudio === 'auto'
-    ? (detectedLang ? `Same as Voice (${LANG_NAMES[detectedLang] || detectedLang})` : 'Auto / Same Language')
-    : (LANG_NAMES[selAudio] || selAudio);
-  $('detectedLangBadge').textContent = label;
-
-  const targetCode = $('targetLang').value;
-  $('translatedLangBadge').textContent = `To: ${LANG_NAMES[targetCode] || targetCode}`;
-  $('activeExportBadge').textContent = subtitleSourceMode === 'translated'
-    ? `Translated (${LANG_NAMES[targetCode] || targetCode})`
-    : 'Original Text';
-}
-
-function countBox(taId, outId) {
-  const val = $(taId).value;
-  const t = val.trim();
-  const words = t ? t.split(/\s+/).length : 0;
-  $(outId).innerHTML = `<span>${words} words &middot; ${val.length} characters</span>`;
-  return words;
-}
-
-function syncActionButtons() {
-  const hasSource = $('ta').value.trim().length > 0;
-  const hasTranslated = $('translatedTa').value.trim().length > 0;
-  const hasAny = hasSource || hasTranslated;
-
-  $('copy').disabled = !hasSource;
-  $('dtxt').disabled = !hasAny;
-  $('dsrt').disabled = !hasAny;
-  $('dvtt').disabled = !hasAny;
-
-  $('speakTranslatedBtn').disabled = !hasTranslated;
-  $('useTranslatedBtn').disabled = !hasTranslated;
-  $('copyTranslatedBtn').disabled = !hasTranslated;
-  $('dtransTxt').disabled = !hasTranslated;
-}
-
-function refreshCountsAndButtons() {
-  countBox('ta', 'wc');
-  countBox('translatedTa', 'twc');
-  syncActionButtons();
-}
-
-// --- Voice / Text-to-Speech Setup ---
-function loadVoices() {
-  if (!('speechSynthesis' in window)) return;
-  availableVoices = window.speechSynthesis.getVoices() || [];
-  const select = $('voiceSelect');
-  const prev = select.value;
-  select.innerHTML = '<option value="">Default System Voice</option>';
-  availableVoices.forEach((v, idx) => {
-    const opt = document.createElement('option');
-    opt.value = String(idx);
-    opt.textContent = `${v.name} (${v.lang})${v.default ? ' — Default' : ''}`;
-    select.appendChild(opt);
-  });
-  if (prev && availableVoices[Number(prev)]) {
-    select.value = prev;
-  }
-}
-
-function guessLangFromText(text) {
-  if (/[\u0900-\u097F]/.test(text)) return 'hi-IN';
-  if (/[\u0980-\u09FF]/.test(text)) return 'bn-IN';
-  if (/[\u0A00-\u0A7F]/.test(text)) return 'pa-IN';
-  if (/[\u0A80-\u0AFF]/.test(text)) return 'gu-IN';
-  if (/[\u0B80-\u0BFF]/.test(text)) return 'ta-IN';
-  if (/[\u0C00-\u0C7F]/.test(text)) return 'te-IN';
-  if (/[\u0C80-\u0CFF]/.test(text)) return 'kn-IN';
-  if (/[\u0D00-\u0D7F]/.test(text)) return 'ml-IN';
-  if (/[\u0600-\u06FF]/.test(text)) return 'ar-SA';
-  if (/[\u3040-\u30FF]/.test(text)) return 'ja-JP';
-  if (/[\uAC00-\uD7AF]/.test(text)) return 'ko-KR';
-  if (/[\u4E00-\u9FFF]/.test(text)) return 'zh-CN';
-  return 'en-IN';
-}
-
-function resolveSpeechLang(text, preferredTargetLang = '') {
-  const ttsMode = $('ttsLang').value;
-  if (ttsMode !== 'match') return ttsMode;
-  if (preferredTargetLang && TTS_LOCALE_HINTS[preferredTargetLang]) {
-    return TTS_LOCALE_HINTS[preferredTargetLang];
-  }
   const srcSel = $('audioLang').value;
-  if (srcSel !== 'auto' && TTS_LOCALE_HINTS[srcSel]) {
-    return TTS_LOCALE_HINTS[srcSel];
-  }
-  if (detectedLang && TTS_LOCALE_HINTS[detectedLang]) {
-    return TTS_LOCALE_HINTS[detectedLang];
-  }
-  return guessLangFromText(text);
-}
-
-function setSpeakingState(active, label = '') {
-  $('speakingStatus').hidden = !active;
-  $('speakingText').textContent = label || 'Speaking…';
-  $('stopSpeakBtn').disabled = !active;
-}
-
-function stopSpeaking() {
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-  }
-  setSpeakingState(false);
-}
-
-function speakText(text, preferredTargetLang = '', labelPrefix = 'Speaking') {
-  const clean = (text || '').trim();
-  if (!clean) return say('Please enter or generate some text first.', true);
-  if (!('speechSynthesis' in window)) {
-    return say('Text-to-Voice is not supported in this browser.', true);
-  }
-  stopSpeaking();
-
-  const langCode = resolveSpeechLang(clean, preferredTargetLang);
-  const voiceIdx = $('voiceSelect').value;
-  let chosenVoice = voiceIdx !== '' ? availableVoices[Number(voiceIdx)] : null;
-
-  if (!chosenVoice && availableVoices.length) {
-    const shortCode = langCode.split('-')[0].toLowerCase();
-    chosenVoice =
-      availableVoices.find((v) => v.lang.toLowerCase() === langCode.toLowerCase()) ||
-      availableVoices.find((v) => v.lang.toLowerCase().startsWith(shortCode + '-')) ||
-      availableVoices.find((v) => v.lang.toLowerCase() === shortCode) ||
-      null;
-  }
-
-  const chunks = clean.match(/[^.!?।\n]+[.!?।\n]*|[^.!?।\n]+$/g) || [clean];
-  let i = 0;
-
-  const playNext = () => {
-    if (i >= chunks.length) {
-      setSpeakingState(false);
-      return;
-    }
-    const part = chunks[i++].trim();
-    if (!part) return playNext();
-
-    const utter = new SpeechSynthesisUtterance(part);
-    utter.lang = chosenVoice?.lang || langCode;
-    if (chosenVoice) utter.voice = chosenVoice;
-    utter.rate = Number($('rateRange').value) || 1;
-    utter.pitch = Number($('pitchRange').value) || 1;
-
-    utter.onstart = () => {
-      setSpeakingState(true, `${labelPrefix} (${utter.lang})`);
-    };
-    utter.onend = playNext;
-    utter.onerror = () => {
-      setSpeakingState(false);
-      say('Voice playback finished or could not play this voice in your browser.', true);
-    };
-    window.speechSynthesis.speak(utter);
-  };
-
-  playNext();
-}
-
-// --- Translation ---
-async function translateWithFallback(text, srcCode, tgtCode) {
-  if (srcCode === tgtCode) return text;
-  const srcNllb = NLLB_CODES[srcCode] || 'eng_Latn';
-  const tgtNllb = NLLB_CODES[tgtCode];
-
-  if (tgtNllb) {
-    try {
-      translator ??= await pipeline('translation', 'Xenova/nllb-200-distilled-600M', {
-        progress_callback: (p) => {
-          if (p?.status === 'progress' && typeof p.progress === 'number') {
-            $('prog').value = Math.round(p.progress);
-          }
-        },
-      });
-      const out = await translator(text, { src_lang: srcNllb, tgt_lang: tgtNllb });
-      const res = Array.isArray(out) ? out[0]?.translation_text : out?.translation_text;
-      if (res && res.trim()) return res.trim();
-    } catch (localErr) {
-      console.warn('Local translation model unavailable, trying fallback API:', localErr);
-    }
-  }
-
-  // Fallback public translation endpoint
-  const pairSrc = srcCode === 'auto' ? 'en' : srcCode;
-  const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(pairSrc)}|${encodeURIComponent(tgtCode)}`;
-  const resp = await fetch(url);
-  if (!resp.ok) throw new Error('Translation request failed');
-  const data = await resp.json();
-  const translated = data?.responseData?.translatedText;
-  if (!translated) throw new Error('Empty translation result');
-  return translated;
-}
-
-async function runTranslation() {
-  const sourceText = $('ta').value.trim();
-  if (!sourceText) return say('Please transcribe or type text before translating.', true);
+  const srcLabel = srcSel === 'auto'
+    ? (detectedLang ? `Same as Voice (${LANG_LABELS[detectedLang] || detectedLang})` : 'Auto Detect (Same as Voice)')
+    : (LANG_LABELS[srcSel] || srcSel);
+  $('detectedLangBadge').textContent = `Language: ${srcLabel}`;
 
   const tgtCode = $('targetLang').value;
-  let srcCode = $('audioLang').value;
-  if (srcCode === 'auto') {
-    srcCode = detectedLang || (/[\u0900-\u097F]/.test(sourceText) ? 'hi' : 'en');
-  }
+  $('translatedLangBadge').textContent = `Target Language: ${LANG_LABELS[tgtCode] || tgtCode}`;
 
-  $('translateBtn').disabled = true;
-  say(`Translating into ${LANG_NAMES[tgtCode] || tgtCode}…`);
-  try {
-    // Translate line/chunk by line so long text translates cleanly
-    const parts = sourceText.match(/.{1,450}(?:\s+|$)/g) || [sourceText];
-    const translatedParts = [];
-    for (let idx = 0; idx < parts.length; idx++) {
-      const piece = parts[idx].trim();
-      if (!piece) continue;
-      $('prog').value = Math.round(((idx + 0.5) / parts.length) * 100);
-      const tPiece = await translateWithFallback(piece, srcCode, tgtCode);
-      translatedParts.push(tPiece);
-    }
-    $('translatedTa').value = translatedParts.join('\n').trim();
-    $('prog').value = 100;
-    refreshCountsAndButtons();
-    updateBadges();
-    say(`Translated to ${LANG_NAMES[tgtCode] || tgtCode}.`);
-  } catch (err) {
-    console.error(err);
-    say(`Could not translate text: ${err?.message || 'Unknown error'}`, true);
-  } finally {
-    $('translateBtn').disabled = false;
-  }
+  const ttsLocale = $('ttsLang').value;
+  const ttsOptText = $('ttsLang').options[$('ttsLang').selectedIndex]?.text || ttsLocale;
+  $('ttsLangBadge').textContent = `Voice Language: ${ttsOptText}`;
 }
 
-// --- Event Listeners ---
-$('file').addEventListener('change', (e) => load(e.target.files[0]));
-$('ta').addEventListener('input', refreshCountsAndButtons);
-$('translatedTa').addEventListener('input', refreshCountsAndButtons);
-$('audioLang').addEventListener('change', updateBadges);
-$('targetLang').addEventListener('change', () => {
-  updateBadges();
-  if ($('ttsLang').value === 'match' && $('translatedTa').value.trim()) {
-    const hint = TTS_LOCALE_HINTS[$('targetLang').value];
-    if (hint) $('ttsLang').value = 'match';
+function syncButtons() {
+  const hasSource = $('ta').value.trim().length > 0;
+  const hasTranslated = $('translatedTa').value.trim().length > 0;
+
+  $('generateTextBtn').disabled = !selectedFile || busy;
+  $('copySourceBtn').disabled = !hasSource;
+  $('dlSourceTxt').disabled = !hasSource;
+  $('dlSourceSrt').disabled = !hasSource;
+  $('dlSourceVtt').disabled = !hasSource;
+
+  $('translateBtn').disabled = !hasSource || busy;
+  $('copyTranslatedBtn').disabled = !hasTranslated;
+  $('dlTransTxt').disabled = !hasTranslated;
+  $('dlTransSrt').disabled = !hasTranslated;
+  $('dlTransVtt').disabled = !hasTranslated;
+  $('sendToTtsBtn').disabled = !hasTranslated;
+}
+
+function syncTtsTextFromSourcePick() {
+  const mode = $('ttsSourcePick').value;
+  if (mode === 'translated') {
+    $('ttsTa').value = $('translatedTa').value;
+  } else if (mode === 'source') {
+    $('ttsTa').value = $('ta').value;
   }
-});
-$('ttsLang').addEventListener('change', () => {
-  const selected = $('ttsLang').value;
-  if (selected === 'match') return;
-  const short = selected.split('-')[0].toLowerCase();
-  const matchIdx = availableVoices.findIndex((v) => v.lang.toLowerCase().startsWith(short));
-  if (matchIdx >= 0) $('voiceSelect').value = String(matchIdx);
-});
+  countWords('ttsTa', 'vwc');
+}
 
-$('rateRange').addEventListener('input', () => {
-  $('rateVal').textContent = `${Number($('rateRange').value).toFixed(2)}x`;
-});
-$('pitchRange').addEventListener('input', () => {
-  $('pitchVal').textContent = Number($('pitchRange').value).toFixed(2);
-});
+function onAnyTextChange() {
+  countWords('ta', 'wc');
+  countWords('translatedTa', 'twc');
+  countWords('ttsTa', 'vwc');
+  if ($('ttsSourcePick').value === 'translated') {
+    $('ttsTa').value = $('translatedTa').value;
+    countWords('ttsTa', 'vwc');
+  } else if ($('ttsSourcePick').value === 'source') {
+    $('ttsTa').value = $('ta').value;
+    countWords('ttsTa', 'vwc');
+  }
+  syncButtons();
+}
 
-$('speakSourceBtn').addEventListener('click', () => {
-  const srcHint = $('audioLang').value !== 'auto' ? $('audioLang').value : detectedLang;
-  speakText($('ta').value, srcHint, 'Same-language voice');
-});
-$('speakTranslatedBtn').addEventListener('click', () => {
-  speakText($('translatedTa').value, $('targetLang').value, 'Translated voice');
-});
-$('stopSpeakBtn').addEventListener('click', stopSpeaking);
-$('translateBtn').addEventListener('click', runTranslation);
+// --- Audio File Selection ---
+function handleFileSelect(file) {
+  if (!file) return;
+  const validExt = /\.(mp3|wav|m4a|ogg|webm)$/i.test(file.name);
+  const validMime = /^audio\//i.test(file.type || '');
+  if (!validExt && !validMime) {
+    return say('Please choose an MP3, WAV, M4A, OGG or WEBM audio file.', true);
+  }
+  if (file.size > 50 * 1024 * 1024) {
+    return say('This file is larger than 50 MB. Please choose a file under 50 MB.', true);
+  }
 
-$('useTranslatedBtn').addEventListener('click', () => {
-  const t = $('translatedTa').value.trim();
-  if (!t) return;
-  subtitleSourceMode = 'translated';
-  updateBadges();
-  say('Subtitles and .txt export will now use the translated text.');
-});
-
-$('copy').addEventListener('click', async () => {
-  await copyTextToClipboard($('ta').value, 'Original transcript copied.');
-});
-$('copyTranslatedBtn').addEventListener('click', async () => {
-  await copyTextToClipboard($('translatedTa').value, 'Translated text copied.');
-});
-
-$('dtxt').addEventListener('click', () => {
-  const useTrans = subtitleSourceMode === 'translated' && $('translatedTa').value.trim();
-  const content = useTrans ? $('translatedTa').value : $('ta').value;
-  save(useTrans ? 'translated-transcript.txt' : 'transcript.txt', content, 'text/plain;charset=utf-8');
-});
-$('dtransTxt').addEventListener('click', () => {
-  save('translated-transcript.txt', $('translatedTa').value, 'text/plain;charset=utf-8');
-});
-$('dsrt').addEventListener('click', () => save('subtitles.srt', toSRT(), 'application/x-subrip;charset=utf-8'));
-$('dvtt').addEventListener('click', () => save('subtitles.vtt', toVTT(), 'text/vtt;charset=utf-8'));
-
-window.addEventListener('pagehide', () => {
-  stopSpeaking();
+  selectedFile = file;
   if (playerUrl) URL.revokeObjectURL(playerUrl);
-});
+  playerUrl = URL.createObjectURL(file);
+  $('player').src = playerUrl;
 
-if ('speechSynthesis' in window) {
-  loadVoices();
-  window.speechSynthesis.onvoiceschanged = loadVoices;
-}
-updateBadges();
-refreshCountsAndButtons();
-
-async function copyTextToClipboard(text, msg) {
-  if (!text.trim()) return;
-  try {
-    await navigator.clipboard.writeText(text);
-    say(msg);
-  } catch {
-    const helper = document.createElement('textarea');
-    helper.value = text;
-    document.body.appendChild(helper);
-    helper.select();
-    document.execCommand('copy');
-    helper.remove();
-    say(msg);
-  }
+  $('fileName').textContent = file.name;
+  $('fileSize').textContent = `(${fmtBytes(file.size)})`;
+  $('filePill').hidden = false;
+  $('prog').value = 0;
+  syncButtons();
+  say('Audio selected. Click "Generate Text (Same Language)" to transcribe.');
 }
 
-function getActiveTextForSubtitles() {
-  if (subtitleSourceMode === 'translated' && $('translatedTa').value.trim()) {
-    return $('translatedTa').value.trim();
+function clearAudioSelection() {
+  selectedFile = null;
+  $('file').value = '';
+  $('filePill').hidden = true;
+  if (playerUrl) {
+    URL.revokeObjectURL(playerUrl);
+    playerUrl = null;
   }
-  return $('ta').value.trim();
-}
-
-function getSyncedSegments() {
-  const activeText = getActiveTextForSubtitles();
-  if (!activeText) return [];
-  if (subtitleSourceMode === 'source' && activeText === initialText && segments.length) {
-    return segments;
-  }
-  const lines = activeText.split(/\n+/).map((l) => l.trim()).filter(Boolean);
-  const totalStart = segments.length ? segments[0].start : 0;
-  const totalEnd = segments.length ? segments[segments.length - 1].end : Math.max(2, lines.length * 3);
-  const span = Math.max(1, totalEnd - totalStart);
-  const step = span / lines.length;
-  return lines.map((text, idx) => ({
-    start: totalStart + idx * step,
-    end: totalStart + (idx + 1) * step,
-    text,
-  }));
+  $('player').removeAttribute('src');
+  $('prog').value = 0;
+  syncButtons();
+  say('Audio cleared.');
 }
 
 function mixToMono16k(buf) {
@@ -1140,25 +992,16 @@ function mixToMono16k(buf) {
   return mono;
 }
 
-async function load(file) {
-  if (!file) return;
-  stopSpeaking();
-  const validExt = /\.(mp3|wav|m4a|ogg|webm)$/i.test(file.name);
-  const validMime = /^audio\//i.test(file.type || '');
-  if (!validExt && !validMime) return say('Please choose an MP3, WAV, M4A, OGG or WEBM file.', true);
-  if (file.size > 50 * 1024 * 1024) return say('This file is larger than 50 MB. Please choose a shorter recording.', true);
-
-  if (playerUrl) URL.revokeObjectURL(playerUrl);
-  playerUrl = URL.createObjectURL(file);
-  $('player').src = playerUrl;
-  $('prog').value = 0;
-  subtitleSourceMode = 'source';
-  detectedLang = '';
-  updateBadges();
+// --- Step 1: Generate Text in Same Language ---
+async function generateTextFromAudio() {
+  if (!selectedFile || busy) return;
+  busy = true;
+  syncButtons();
+  $('prog').value = 5;
 
   let ctx = null;
   try {
-    say('Loading multilingual speech model. The first run downloads it once.');
+    say('Loading multilingual speech recognition model…');
     asr ??= await pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny', {
       progress_callback: (p) => {
         if (p?.status === 'progress' && typeof p.progress === 'number') {
@@ -1167,27 +1010,29 @@ async function load(file) {
       },
     });
 
-    say('Decoding audio on your device…');
+    say('Decoding audio file…');
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     ctx = new AudioCtx({ sampleRate: 16000 });
-    const buf = await ctx.decodeAudioData(await file.arrayBuffer());
+    const buf = await ctx.decodeAudioData(await selectedFile.arrayBuffer());
     const pcm = mixToMono16k(buf);
     const duration = buf.duration;
 
     const chosenLang = $('audioLang').value;
-    const whisperOpts = {
+    const opts = {
       return_timestamps: true,
       chunk_length_s: 30,
       stride_length_s: 5,
       task: 'transcribe',
     };
     if (chosenLang && chosenLang !== 'auto') {
-      whisperOpts.language = chosenLang;
+      opts.language = chosenLang;
       detectedLang = chosenLang;
+    } else {
+      detectedLang = '';
     }
 
-    say('Transcribing in the voice language…');
-    const r = await asr(pcm, whisperOpts);
+    say('Generating text in the voice language…');
+    const r = await asr(pcm, opts);
     if (r?.language) {
       detectedLang = r.language;
     }
@@ -1196,44 +1041,513 @@ async function load(file) {
     segments = (r.chunks || [])
       .map((c) => ({
         start: c.timestamp?.[0] ?? 0,
-        end: c.timestamp?.[1] ?? ((c.timestamp?.[0] ?? 0) + 2),
+        end: c.timestamp?.[1] ?? ((c.timestamp?.[0] ?? 0) + 2.5),
         text: (c.text || '').trim(),
       }))
       .filter((s) => s.text);
+
     if (!segments.length && (r.text || '').trim()) {
-      segments = [{ start: 0, end: duration || 2, text: r.text.trim() }];
+      segments = [{ start: 0, end: duration || 3, text: r.text.trim() }];
     }
-    initialText = segments.map((s) => s.text).join(' ');
-    $('ta').value = initialText;
-    refreshCountsAndButtons();
+
+    initialSourceText = segments.map((s) => s.text).join(' ').trim();
+    $('ta').value = initialSourceText;
+    if ($('ttsSourcePick').value === 'source') {
+      $('ttsTa').value = initialSourceText;
+    }
     $('prog').value = 100;
-    say(`Done in ${LANG_NAMES[detectedLang] || 'the spoken language'}.`);
+    onAnyTextChange();
+    const langText = LANG_LABELS[detectedLang] || 'the spoken language';
+    say(`Text generated in ${langText}. You can now translate or download it.`);
   } catch (err) {
     console.error(err);
-    say('Could not transcribe this file. Check your connection and try again, or use a shorter file.', true);
+    say(`Could not generate text: ${err?.message || 'Unknown error'}`, true);
   } finally {
     if (ctx) await ctx.close().catch(() => {});
+    busy = false;
+    syncButtons();
   }
 }
 
+// --- Step 2: Translate Text Into Any Language ---
+function guessShortLang(text) {
+  if (/[\u0900-\u097F]/.test(text)) return 'hi';
+  if (/[\u0980-\u09FF]/.test(text)) return 'bn';
+  if (/[\u0A00-\u0A7F]/.test(text)) return 'pa';
+  if (/[\u0A80-\u0AFF]/.test(text)) return 'gu';
+  if (/[\u0B80-\u0BFF]/.test(text)) return 'ta';
+  if (/[\u0C00-\u0C7F]/.test(text)) return 'te';
+  if (/[\u0C80-\u0CFF]/.test(text)) return 'kn';
+  if (/[\u0D00-\u0D7F]/.test(text)) return 'ml';
+  if (/[\u0600-\u06FF]/.test(text)) return 'ar';
+  if (/[\u3040-\u30FF]/.test(text)) return 'ja';
+  if (/[\uAC00-\uD7AF]/.test(text)) return 'ko';
+  if (/[\u4E00-\u9FFF]/.test(text)) return 'zh';
+  return 'en';
+}
+
+async function translatePiece(text, srcCode, tgtCode) {
+  if (srcCode === tgtCode) return text;
+  const srcNllb = NLLB_CODES[srcCode] || 'eng_Latn';
+  const tgtNllb = NLLB_CODES[tgtCode];
+
+  if (tgtNllb) {
+    try {
+      translator ??= await pipeline('translation', 'Xenova/nllb-200-distilled-600M', {
+        progress_callback: (p) => {
+          if (p?.status === 'progress' && typeof p.progress === 'number') {
+            $('prog').value = Math.round(p.progress);
+          }
+        },
+      });
+      const res = await translator(text, { src_lang: srcNllb, tgt_lang: tgtNllb });
+      const out = Array.isArray(res) ? res[0]?.translation_text : res?.translation_text;
+      if (out && out.trim()) return out.trim();
+    } catch (e) {
+      console.warn('Local translation fallback to API:', e);
+    }
+  }
+
+  const pairSrc = srcCode === 'auto' ? guessShortLang(text) : srcCode;
+  const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(pairSrc)}|${encodeURIComponent(tgtCode)}`;
+  const resp = await fetch(url);
+  if (!resp.ok) throw new Error('Translation service failed');
+  const json = await resp.json();
+  const translated = json?.responseData?.translatedText;
+  if (!translated) throw new Error('Empty translation returned');
+  return translated;
+}
+
+async function translateCurrentText() {
+  const srcText = $('ta').value.trim();
+  if (!srcText || busy) return say('Please generate or enter text first.', true);
+
+  busy = true;
+  syncButtons();
+  const tgtCode = $('targetLang').value;
+  let srcCode = $('audioLang').value;
+  if (srcCode === 'auto') {
+    srcCode = detectedLang || guessShortLang(srcText);
+  }
+
+  say(`Translating into ${LANG_LABELS[tgtCode] || tgtCode}…`);
+  try {
+    const chunks = srcText.match(/.{1,420}(?:\s+|$)/g) || [srcText];
+    const results = [];
+    for (let i = 0; i < chunks.length; i++) {
+      const part = chunks[i].trim();
+      if (!part) continue;
+      $('prog').value = Math.round(((i + 0.5) / chunks.length) * 100);
+      results.push(await translatePiece(part, srcCode, tgtCode));
+    }
+    const finalTranslated = results.join('\n').trim();
+    $('translatedTa').value = finalTranslated;
+
+    // Auto-sync TTS language to translated language
+    if (SHORT_TO_TTS_LOCALE[tgtCode]) {
+      $('ttsLang').value = SHORT_TO_TTS_LOCALE[tgtCode];
+      updateBadges();
+    }
+    if ($('ttsSourcePick').value === 'translated') {
+      $('ttsTa').value = finalTranslated;
+    }
+
+    $('prog').value = 100;
+    onAnyTextChange();
+    say(`Translated into ${LANG_LABELS[tgtCode] || tgtCode}. You can download it or generate voice.`);
+  } catch (err) {
+    console.error(err);
+    say(`Translation error: ${err?.message || 'Unknown error'}`, true);
+  } finally {
+    busy = false;
+    syncButtons();
+  }
+}
+
+// --- Step 3: Text to Voice (Any Language) + Download in Selected Format ---
+function loadVoices() {
+  if (!('speechSynthesis' in window)) return;
+  availableVoices = window.speechSynthesis.getVoices() || [];
+  const sel = $('voiceSelect');
+  const prev = sel.value;
+  sel.innerHTML = '<option value="">Auto Best Voice for Selected Language</option>';
+  availableVoices.forEach((v, i) => {
+    const opt = document.createElement('option');
+    opt.value = String(i);
+    opt.textContent = `${v.name} (${v.lang})${v.default ? ' — Default' : ''}`;
+    sel.appendChild(opt);
+  });
+  if (prev && availableVoices[Number(prev)]) {
+    sel.value = prev;
+  }
+}
+
+function pickVoiceForLocale(locale) {
+  const idx = $('voiceSelect').value;
+  if (idx !== '' && availableVoices[Number(idx)]) {
+    return availableVoices[Number(idx)];
+  }
+  const shortLang = locale.split('-')[0].toLowerCase();
+  return (
+    availableVoices.find((v) => v.lang.toLowerCase() === locale.toLowerCase()) ||
+    availableVoices.find((v) => v.lang.toLowerCase().startsWith(shortLang + '-')) ||
+    availableVoices.find((v) => v.lang.toLowerCase() === shortLang) ||
+    null
+  );
+}
+
+function stopSpeech() {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+  $('stopSpeechBtn').disabled = true;
+}
+
+async function prepareTextInTtsLanguage() {
+  let text = $('ttsTa').value.trim();
+  if (!text) {
+    text = ($('translatedTa').value.trim() || $('ta').value.trim());
+    if (text) $('ttsTa').value = text;
+  }
+  if (!text) return '';
+
+  const ttsLocale = $('ttsLang').value;
+  const desiredShort = TTS_LOCALE_TO_SHORT[ttsLocale];
+  const currentShort = guessShortLang(text);
+
+  if (desiredShort && desiredShort !== currentShort && currentShort === 'en') {
+    say(`Converting text into ${LANG_LABELS[desiredShort] || ttsLocale} before generating voice…`);
+    const converted = await translatePiece(text, currentShort, desiredShort);
+    $('ttsTa').value = converted;
+    countWords('ttsTa', 'vwc');
+    return converted;
+  }
+  return text;
+}
+
+function setDownloadReady(blob, ext) {
+  if (ttsDownloadUrl) URL.revokeObjectURL(ttsDownloadUrl);
+  ttsDownloadUrl = URL.createObjectURL(blob);
+  const btn = $('downloadVoiceBtn');
+  btn.href = ttsDownloadUrl;
+  btn.download = `luumiya-voice-${$('ttsLang').value}.${ext}`;
+  btn.setAttribute('aria-disabled', 'false');
+  btn.style.pointerEvents = 'auto';
+  btn.style.opacity = '1';
+  $('ttsPlayer').src = ttsDownloadUrl;
+}
+
+function floatTo16BitWav(samples, sampleRate) {
+  const buffer = new ArrayBuffer(44 + samples.length * 2);
+  const view = new DataView(buffer);
+  const writeStr = (offset, str) => {
+    for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+  };
+  writeStr(0, 'RIFF');
+  view.setUint32(4, 36 + samples.length * 2, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true); // PCM
+  view.setUint16(22, 1, true); // mono
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, 'data');
+  view.setUint32(40, samples.length * 2, true);
+
+  let offset = 44;
+  for (let i = 0; i < samples.length; i++) {
+    const s = Math.max(-1, Math.min(1, samples[i]));
+    view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+    offset += 2;
+  }
+  return new Blob([buffer], { type: 'audio/wav' });
+}
+
+async function webmBlobToWavBlob(webmBlob) {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AudioCtx();
+  try {
+    const decoded = await ctx.decodeAudioData(await webmBlob.arrayBuffer());
+    const mono = mixToMono16k(decoded);
+    return floatTo16BitWav(mono, decoded.sampleRate);
+  } finally {
+    await ctx.close().catch(() => {});
+  }
+}
+
+function speakChunksPromise(text, locale, voice, rate, pitch) {
+  return new Promise((resolve, reject) => {
+    if (!('speechSynthesis' in window)) {
+      return reject(new Error('Speech synthesis is not supported in this browser.'));
+    }
+    stopSpeech();
+    $('stopSpeechBtn').disabled = false;
+
+    const chunks = text.match(/[^.!?।\n]+[.!?।\n]*|[^.!?।\n]+$/g) || [text];
+    let idx = 0;
+
+    const next = () => {
+      if (idx >= chunks.length) {
+        $('stopSpeechBtn').disabled = true;
+        return resolve();
+      }
+      const part = chunks[idx++].trim();
+      if (!part) return next();
+
+      const utter = new SpeechSynthesisUtterance(part);
+      utter.lang = voice?.lang || locale;
+      if (voice) utter.voice = voice;
+      utter.rate = rate;
+      utter.pitch = pitch;
+
+      utter.onend = next;
+      utter.onerror = (e) => {
+        $('stopSpeechBtn').disabled = true;
+        reject(new Error(e?.error || 'Could not synthesize voice.'));
+      };
+      window.speechSynthesis.speak(utter);
+    };
+
+    next();
+  });
+}
+
+async function previewVoiceLive() {
+  if (busy) return;
+  busy = true;
+  syncButtons();
+  try {
+    const text = await prepareTextInTtsLanguage();
+    if (!text) return say('Please enter text to speak.', true);
+    const locale = $('ttsLang').value;
+    const voice = pickVoiceForLocale(locale);
+    const rate = Number($('rateRange').value) || 1;
+    const pitch = Number($('pitchRange').value) || 1;
+    say(`Playing voice preview (${voice?.lang || locale})…`);
+    await speakChunksPromise(text, locale, voice, rate, pitch);
+    say('Voice preview finished.');
+  } catch (err) {
+    console.error(err);
+    say(`Voice preview error: ${err?.message || 'Unknown error'}`, true);
+  } finally {
+    busy = false;
+    syncButtons();
+  }
+}
+
+async function generateAndDownloadVoice() {
+  if (busy) return;
+  busy = true;
+  syncButtons();
+
+  try {
+    const text = await prepareTextInTtsLanguage();
+    if (!text) {
+      return say('Please enter or generate text first before generating voice.', true);
+    }
+
+    const format = $('audioFormat').value; // 'wav' | 'webm'
+    const locale = $('ttsLang').value;
+    const voice = pickVoiceForLocale(locale);
+    const rate = Number($('rateRange').value) || 1;
+    const pitch = Number($('pitchRange').value) || 1;
+
+    if (navigator.mediaDevices && typeof navigator.mediaDevices.getDisplayMedia === 'function' && typeof MediaRecorder !== 'undefined') {
+      say(`Select this browser tab in the share prompt to record & export .${format.toUpperCase()} voice…`);
+      const stream = await navigator.mediaDevices.getDisplayMedia({
+        video: { frameRate: 5 },
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false,
+        },
+      });
+
+      const audioTracks = stream.getAudioTracks();
+      if (!audioTracks.length) {
+        stream.getTracks().forEach((t) => t.stop());
+        throw new Error('No tab audio track captured. Please check "Share tab audio" in the browser share dialog.');
+      }
+
+      const audioOnlyStream = new MediaStream(audioTracks);
+      const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+        ? 'audio/webm;codecs=opus'
+        : (MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '');
+
+      const recorder = mimeType
+        ? new MediaRecorder(audioOnlyStream, { mimeType })
+        : new MediaRecorder(audioOnlyStream);
+
+      const recordedChunks = [];
+      recorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+      };
+
+      const stoppedPromise = new Promise((resolve) => {
+        recorder.onstop = resolve;
+      });
+
+      recorder.start();
+      await speakChunksPromise(text, locale, voice, rate, pitch);
+      await new Promise((r) => setTimeout(r, 350));
+      recorder.stop();
+      await stoppedPromise;
+      stream.getTracks().forEach((t) => t.stop());
+
+      const rawWebm = new Blob(recordedChunks, { type: mimeType || 'audio/webm' });
+      if (format === 'wav') {
+        say('Encoding .WAV file…');
+        const wavBlob = await webmBlobToWavBlob(rawWebm);
+        setDownloadReady(wavBlob, 'wav');
+      } else {
+        setDownloadReady(rawWebm, 'webm');
+      }
+      say(`Voice generated in ${locale}. Ready to play and download as .${format.toUpperCase()}!`);
+    } else {
+      say('Playing voice in browser…');
+      await speakChunksPromise(text, locale, voice, rate, pitch);
+      say('Voice played. For file export, use a desktop browser supporting tab audio capture.');
+    }
+  } catch (err) {
+    console.error(err);
+    say(`Could not generate downloadable voice: ${err?.message || 'Unknown error'}`, true);
+  } finally {
+    stopSpeech();
+    busy = false;
+    syncButtons();
+  }
+}
+
+// --- Subtitle & Text Downloads ---
 const pad = (n, l = 2) => String(Math.max(0, Math.floor(n))).padStart(l, '0');
 function ts(sec, sep) {
   const ms = Math.max(0, Math.round(sec * 1000));
   return `${pad(Math.floor(ms / 3600000))}:${pad(Math.floor((ms % 3600000) / 60000))}:${pad(Math.floor((ms % 60000) / 1000))}${sep}${pad(ms % 1000, 3)}`;
 }
-function toSRT() {
-  return getSyncedSegments().map((s, i) => `${i + 1}\n${ts(s.start, ',')} --> ${ts(s.end, ',')}\n${s.text}\n`).join('\n');
+
+function buildSegmentsForText(text, isSource) {
+  const clean = (text || '').trim();
+  if (!clean) return [];
+  if (isSource && clean === initialSourceText && segments.length) {
+    return segments;
+  }
+  const lines = clean.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+  const startBase = segments.length ? segments[0].start : 0;
+  const endBase = segments.length ? segments[segments.length - 1].end : Math.max(2, lines.length * 3);
+  const step = Math.max(1, endBase - startBase) / lines.length;
+  return lines.map((line, i) => ({
+    start: startBase + i * step,
+    end: startBase + (i + 1) * step,
+    text: line,
+  }));
 }
-function toVTT() {
-  return 'WEBVTT\n\n' + getSyncedSegments().map((s) => `${ts(s.start, '.')} --> ${ts(s.end, '.')}\n${s.text}\n`).join('\n');
+
+function toSRT(text, isSource) {
+  return buildSegmentsForText(text, isSource)
+    .map((s, i) => `${i + 1}\n${ts(s.start, ',')} --> ${ts(s.end, ',')}\n${s.text}\n`)
+    .join('\n');
 }
-function save(name, text, type) {
-  const url = URL.createObjectURL(new Blob([text], { type }));
+
+function toVTT(text, isSource) {
+  return 'WEBVTT\n\n' + buildSegmentsForText(text, isSource)
+    .map((s) => `${ts(s.start, '.')} --> ${ts(s.end, '.')}\n${s.text}\n`)
+    .join('\n');
+}
+
+function downloadTextFile(filename, content, mime = 'text/plain;charset=utf-8') {
+  if (!content || !content.trim()) return;
+  const url = URL.createObjectURL(new Blob([content], { type: mime }));
   const a = document.createElement('a');
-  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1200);
 }
+
+async function copyText(text, doneMsg) {
+  if (!text.trim()) return;
+  try {
+    await navigator.clipboard.writeText(text);
+    say(doneMsg);
+  } catch {
+    const el = document.createElement('textarea');
+    el.value = text;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    el.remove();
+    say(doneMsg);
+  }
+}
+
+// --- Bind Events ---
+$('file').addEventListener('change', (e) => handleFileSelect(e.target.files[0]));
+$('clearAudioBtn').addEventListener('click', clearAudioSelection);
+$('generateTextBtn').addEventListener('click', generateTextFromAudio);
+$('audioLang').addEventListener('change', updateBadges);
+$('targetLang').addEventListener('change', updateBadges);
+$('ttsLang').addEventListener('change', updateBadges);
+$('ttsSourcePick').addEventListener('change', syncTtsTextFromSourcePick);
+
+$('ta').addEventListener('input', onAnyTextChange);
+$('translatedTa').addEventListener('input', onAnyTextChange);
+$('ttsTa').addEventListener('input', () => countWords('ttsTa', 'vwc'));
+
+$('translateBtn').addEventListener('click', translateCurrentText);
+$('sendToTtsBtn').addEventListener('click', () => {
+  $('ttsSourcePick').value = 'translated';
+  $('ttsTa').value = $('translatedTa').value;
+  const code = $('targetLang').value;
+  if (SHORT_TO_TTS_LOCALE[code]) {
+    $('ttsLang').value = SHORT_TO_TTS_LOCALE[code];
+  }
+  updateBadges();
+  countWords('ttsTa', 'vwc');
+  say('Translated text sent to Text-to-Voice generator.');
+});
+
+$('copySourceBtn').addEventListener('click', () => copyText($('ta').value, 'Original text copied.'));
+$('copyTranslatedBtn').addEventListener('click', () => copyText($('translatedTa').value, 'Translated text copied.'));
+
+$('dlSourceTxt').addEventListener('click', () => downloadTextFile('transcript-original.txt', $('ta').value));
+$('dlSourceSrt').addEventListener('click', () => downloadTextFile('subtitles-original.srt', toSRT($('ta').value, true), 'application/x-subrip;charset=utf-8'));
+$('dlSourceVtt').addEventListener('click', () => downloadTextFile('subtitles-original.vtt', toVTT($('ta').value, true), 'text/vtt;charset=utf-8'));
+
+$('dlTransTxt').addEventListener('click', () => downloadTextFile(`transcript-${$('targetLang').value}.txt`, $('translatedTa').value));
+$('dlTransSrt').addEventListener('click', () => downloadTextFile(`subtitles-${$('targetLang').value}.srt`, toSRT($('translatedTa').value, false), 'application/x-subrip;charset=utf-8'));
+$('dlTransVtt').addEventListener('click', () => downloadTextFile(`subtitles-${$('targetLang').value}.vtt`, toVTT($('translatedTa').value, false), 'text/vtt;charset=utf-8'));
+
+$('rateRange').addEventListener('input', () => {
+  $('rateVal').textContent = `${Number($('rateRange').value).toFixed(2)}x`;
+});
+$('pitchRange').addEventListener('input', () => {
+  $('pitchVal').textContent = Number($('pitchRange').value).toFixed(2);
+});
+
+$('previewSpeechBtn').addEventListener('click', previewVoiceLive);
+$('genVoiceBtn').addEventListener('click', generateAndDownloadVoice);
+$('stopSpeechBtn').addEventListener('click', stopSpeech);
+
+window.addEventListener('pagehide', () => {
+  stopSpeech();
+  if (playerUrl) URL.revokeObjectURL(playerUrl);
+  if (ttsDownloadUrl) URL.revokeObjectURL(ttsDownloadUrl);
+});
+
+if ('speechSynthesis' in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+updateBadges();
+onAnyTextChange();
 </script>
+
 <script>
 document.documentElement.classList.add('js');
 (function(){
