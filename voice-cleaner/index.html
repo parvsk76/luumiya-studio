@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pro AI Voice Cleaner, EQ, Pitch, Tempo &amp; Audio Trimmer | Luumiya Studio</title>
-<meta name="description" content="Clean background noise, shape 3-band EQ, adjust pitch and tempo, enhance voice clarity, record or upload audio, crop clips, and export WAV or WEBM locally in your browser.">
-<meta name="keywords" content="AI voice cleaner, audio enhancer, 3 band EQ, pitch tempo shifter, audio trimmer cropper, record voice online, noise gate WAV WEBM, podcast studio browser">
+<meta name="description" content="Clean background noise, shape 3-band EQ, adjust pitch and tempo, enhance voice clarity, record or upload MP3, WAV, OGG, M4A, WEBM or MPEG files, crop clips, and export WAV or WEBM locally.">
+<meta name="keywords" content="AI voice cleaner, audio enhancer, 3 band EQ, pitch tempo shifter, MPEG audio upload, audio trimmer cropper, noise gate WAV WEBM, podcast studio browser">
 <meta name="author" content="Parveen Kumar">
 <link rel="canonical" href="https://studio.luumiya.com/voice-cleaner">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:title" content="Pro AI Voice Cleaner, EQ, Pitch, Tempo &amp; Audio Trimmer | Luumiya Studio">
-<meta property="og:description" content="Studio-grade browser voice cleaner with live mic recording, waveform cropping, 3-band EQ, pitch, tempo, voice enhancer, and WAV/WEBM export.">
+<meta property="og:description" content="Studio-grade browser voice cleaner with live mic recording, MPEG/MP3/WAV/OGG/M4A/WEBM upload, waveform cropping, 3-band EQ, pitch, tempo, and voice enhancer.">
 <meta property="og:url" content="https://studio.luumiya.com/voice-cleaner">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Luumiya Studio">
@@ -29,7 +29,7 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"Voice Cleaner","item":"https://studio.luumiya.com/voice-cleaner"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luumiya Pro AI Voice Cleaner","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I fix Microphone permission/error: Permission denied?","acceptedAnswer":{"@type":"Answer","text":"Open the site permission settings next to the address bar in your browser, allow Microphone access, reload the page, and check that microphone access is enabled in your operating system privacy settings. You can also upload an existing audio file directly without using the microphone."}},{"@type":"Question","name":"Are my recordings or uploaded audio files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Audio capture, waveform cropping, 3-band EQ, pitch and tempo adjustments, voice enhancement, and WAV/WEBM export run locally in your browser using the Web Audio API."}},{"@type":"Question","name":"Which export formats are supported for downloading enhanced audio?","acceptedAnswer":{"@type":"Answer","text":"You can export processed audio as uncompressed 16-bit WAV (.wav) or compressed Web Audio WEBM (.webm)."}},{"@type":"Question","name":"Can I trim or crop parts of a recording before enhancing?","acceptedAnswer":{"@type":"Answer","text":"Yes. Adjust Crop Start and Crop End on the waveform view and click Crop / Trim Selected Range to keep only the portion you want."}},{"@type":"Question","name":"What copyright and content rules apply when using this studio?","acceptedAnswer":{"@type":"Answer","text":"Only process recordings and files that you own or have permission to use, avoid unauthorized copyrighted material or misleading claims, and review our Privacy Policy, Terms of Service, and Disclaimer."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does microphone permission show denied even if another site has Allow?","acceptedAnswer":{"@type":"Answer","text":"Browser site permissions are stored separately per website origin. Check site permissions specifically for this page's origin, verify OS microphone access and iframe permissions, or upload an audio file directly."}},{"@type":"Question","name":"Are MPEG (.mpeg / .mpg) files supported for upload?","acceptedAnswer":{"text":"Yes. You can upload MP3, WAV, OGG, M4A, WEBM, FLAC, and MPEG (.mpeg / .mpg) audio files up to 100 MB."}},{"@type":"Question","name":"Are my recordings or uploaded audio files uploaded to a server?","acceptedAnswer":{"text":"No. Audio capture, waveform cropping, 3-band EQ, pitch and tempo adjustments, voice enhancement, and WAV/WEBM export run locally in your browser using the Web Audio API."}},{"@type":"Question","name":"Which export formats are supported for downloading enhanced audio?","acceptedAnswer":{"text":"You can export processed audio as uncompressed 16-bit WAV (.wav) or compressed Web Audio WEBM (.webm)."}},{"@type":"Question","name":"What copyright and AdSense content rules apply?","acceptedAnswer":{"text":"Only process recordings and files that you own or have permission to use, avoid unauthorized copyrighted material or misleading claims, and review our Privacy Policy, Terms of Service, and Disclaimer."}}]}</script>
 
 <style>
 :root{
@@ -247,7 +247,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
   <div class="wrap topbar-inner">
     <div class="topbar-pills">
       <span class="topbar-pill"><span class="dot" aria-hidden="true"></span>Pro Web Audio DSP &middot; EQ &middot; Pitch &middot; Tempo &middot; Crop</span>
-      <span class="topbar-pill">Record or Upload &middot; WAV &amp; WEBM Export</span>
+      <span class="topbar-pill">MPEG &middot; MP3 &middot; WAV &middot; OGG &middot; M4A &middot; WEBM</span>
     </div>
     <div class="topbar-links">
       <a href="#user-guide">Detailed Guide</a>
@@ -305,11 +305,11 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Voice Cleaner &amp; Studio Enhancer</span></nav>
 <span class="eyebrow">Pro Voice Enhancer &middot; 3-Band EQ &middot; Pitch &amp; Tempo &middot; Waveform Cropper</span>
 <h1>Pro AI <span class="gradient">Voice Cleaner</span> &amp; Studio Enhancer</h1>
-<p class="lead">Record live voice or upload existing recordings, trim unwanted sections on the waveform, tune 3-band EQ, pitch, and tempo, enhance vocal clarity, and export WAV or WEBM locally in your browser.</p>
+<p class="lead">Record live voice or upload MPEG, MP3, WAV, OGG, M4A, or WEBM files, trim unwanted sections on the waveform, tune 3-band EQ, pitch, and tempo, enhance speech clarity, and export WAV or WEBM locally in your browser.</p>
 
 <section class="card" aria-labelledby="tool">
   <h2 id="tool">Interactive Voice Studio Workspace</h2>
-  <div id="status" class="status" aria-live="polite">Ready. Record live audio from your mic or upload an audio file (MP3, WAV, OGG, M4A, WEBM — max 100 MB).</div>
+  <div id="status" class="status" aria-live="polite">Ready. Record live audio from your mic or upload an audio file (MPEG, MPG, MP3, WAV, OGG, M4A, WEBM — max 100 MB).</div>
   <progress id="prog" max="100" value="0" aria-label="Processing progress"></progress>
 
   <div class="workspace-stack">
@@ -321,8 +321,8 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 
       <div class="controls-grid">
         <div>
-          <label for="file">Upload Audio File (MP3, WAV, OGG, M4A, WEBM)</label>
-          <input id="file" type="file" accept=".mp3,.wav,.ogg,.m4a,.webm,.aac,.flac,audio/*">
+          <label for="file">Upload Audio File (MPEG, MPG, MP3, WAV, OGG, M4A, WEBM)</label>
+          <input id="file" type="file" accept=".mpeg,.mpg,.mp3,.wav,.ogg,.m4a,.webm,.aac,.flac,audio/mpeg,video/mpeg,audio/*">
         </div>
         <div class="slider-box">
           <div class="slider-top"><span>Crop Start</span><output id="trimStartVal">0.00s</output></div>
@@ -343,7 +343,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       </div>
 
       <div class="help-box">
-        <strong>Microphone permission tip:</strong> If you see <em>Permission denied</em>, click the site settings / lock icon next to your browser address bar, set <strong>Microphone</strong> to <strong>Allow</strong>, refresh the page, and verify that OS microphone privacy is turned on. If your mic is unavailable, you can still upload any audio file above and process it normally.
+        <strong>Microphone permission tip:</strong> Site permissions are stored separately per domain (for example, allowing a site in your screenshot does not automatically grant access to another website or embedded frame). Click the site/lock icon next to this page's URL, set <strong>Microphone</strong> to <strong>Allow</strong>, reload the page, and check OS microphone privacy. You can also upload any MPEG, MP3, WAV, OGG, M4A, or WEBM file directly.
       </div>
 
       <div class="meter-bar" aria-label="Microphone input level"><div id="micMeter" class="meter-fill"></div></div>
@@ -439,7 +439,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
   <div class="guide-grid">
     <div class="guide-box">
       <h3>Step 1: Record or Upload &amp; Crop</h3>
-      <p>Start with a clean source clip either by recording directly through your microphone or uploading an existing file up to 100 MB (MP3, WAV, OGG, M4A, or WEBM).</p>
+      <p>Start with a clean source clip either by recording directly through your microphone or uploading an existing file up to 100 MB (MPEG, MPG, MP3, WAV, OGG, M4A, or WEBM).</p>
       <ol>
         <li>Click <strong>Record Live Voice</strong> and watch the input meter while speaking, or pick a file from your device.</li>
         <li>Move <strong>Crop Start</strong> and <strong>Crop End</strong> sliders to frame the exact segment you want to keep.</li>
@@ -535,7 +535,11 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
   <div class="faq-list">
     <details class="faq-item" open>
       <summary>Why do I see "Microphone permission/error: Permission denied", and how do I fix it?</summary>
-      <p>This happens when the browser or operating system blocks microphone access for the site. Open site permissions in your browser address bar, set <strong>Microphone</strong> to <strong>Allow</strong>, reload the page, and check that microphone privacy access is enabled in your OS settings. You can also upload an audio file directly without using the microphone.</p>
+      <p>Site permissions are per-origin, and embedded frames or non-secure contexts can also block microphone access. Allow Microphone specifically for this page's origin in your browser site settings, check OS microphone privacy settings, reload the page, or upload an MPEG, MP3, WAV, OGG, M4A, or WEBM file directly.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Are MPEG (.mpeg / .mpg) files supported for upload?</summary>
+      <p>Yes. The upload picker and validator accept <strong>.mpeg</strong> and <strong>.mpg</strong> alongside MP3, WAV, OGG, M4A, WEBM, and FLAC files up to 100 MB.</p>
     </details>
     <details class="faq-item">
       <summary>Are my recordings or uploaded audio files uploaded to a server?</summary>
@@ -546,12 +550,8 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       <p>You can export processed audio as <strong>WAV (.wav)</strong> for broad compatibility with audio/video editors or <strong>WEBM (.webm)</strong> via Web Audio media recording.</p>
     </details>
     <details class="faq-item">
-      <summary>Can this tool fix severely clipped or distorted recordings?</summary>
-      <p>It reduces steady background noise, shapes tonal balance, and levels dynamics, but severe digital clipping or missing speech cannot be fully reconstructed. Keep a backup of your original file.</p>
-    </details>
-    <details class="faq-item">
       <summary>What copyright and AdSense content policies apply?</summary>
-      <p>Only process recordings that you own or have permission to use, avoid unauthorized copyrighted material or misleading claims, and review our <a href="/privacy-policy">Privacy Policy</a>, <a href="/terms">Terms of Service</a>, and <a href="/disclaimer">Disclaimer</a>.</p>
+      <p>Only process recordings that you own or have permission to use, avoid unauthorized copyrighted material or misleading claims, and see our <a href="/privacy-policy">Privacy Policy</a>, <a href="/terms">Terms of Service</a>, and <a href="/disclaimer">Disclaimer</a>.</p>
     </details>
   </div>
 </section>
@@ -768,17 +768,17 @@ function setSourceBuffer(buffer, labelMsg) {
 
 async function loadFile(file) {
   if (!file || busy) return;
-  const validExt = /\.(mp3|wav|ogg|m4a|webm|aac|flac)$/i.test(file.name);
-  const validMime = /^(audio|video)\//i.test(file.type || '');
+  const validExt = /\.(mpeg|mpg|mp3|wav|ogg|m4a|webm|aac|flac)$/i.test(file.name);
+  const validMime = /^(audio|video)\/(mpeg|mp3|wav|ogg|mp4|m4a|webm|aac|flac|x-m4a|x-wav)/i.test(file.type || '');
   if (!validExt && !validMime) {
-    return say('Please choose an MP3, WAV, OGG, M4A, WEBM or FLAC file.', true);
+    return say('Unsupported format. Please choose an MPEG, MPG, MP3, WAV, OGG, M4A, WEBM or FLAC file.', true);
   }
   if (file.size > 100 * 1024 * 1024) {
     return say('This file is larger than 100 MB. Please choose a shorter recording.', true);
   }
   busy = true;
   syncTrimControls();
-  say('Decoding audio file on your device…');
+  say(`Decoding "${file.name}" on your device…`);
   setIndeterminate();
   if (origUrl) URL.revokeObjectURL(origUrl);
   origUrl = URL.createObjectURL(file);
@@ -797,7 +797,7 @@ async function loadFile(file) {
     busy = false;
     setProg(0);
     syncTrimControls();
-    say('Could not decode this audio file. Try another file or format.', true);
+    say(`Could not decode "${file.name}" in this browser. Try re-encoding to MP3/WAV or another file.`, true);
   } finally {
     if (ctx) await ctx.close().catch(() => {});
   }
@@ -806,14 +806,20 @@ async function loadFile(file) {
 function formatMicError(err) {
   const name = err?.name || '';
   const msg = err?.message || '';
+  const inIframe = window.self !== window.top;
+  if (!window.isSecureContext) {
+    return 'Microphone requires HTTPS or localhost. Open this page over https:// or upload an audio file instead.';
+  }
   if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || /permission denied/i.test(msg)) {
-    return 'Microphone permission denied. Allow Microphone in your browser site settings & OS privacy settings, reload the page, or upload an audio file instead.';
+    return inIframe
+      ? 'Microphone permission denied inside embedded frame. Open the page directly in a browser tab, allow Microphone for this site, and reload—or upload an audio file.'
+      : 'Microphone permission denied for this site. Allow Microphone in site settings (lock/tune icon in address bar) & OS privacy settings, reload, or upload an audio file.';
   }
   if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
-    return 'No microphone device found on this device. Connect a microphone or upload an audio file instead.';
+    return 'No microphone device detected. Connect a microphone or upload an audio file instead.';
   }
   if (name === 'NotReadableError' || name === 'TrackStartError') {
-    return 'Microphone is busy or locked by another app. Close other apps using the mic and try again, or upload an audio file.';
+    return 'Microphone is busy or locked by another app. Close other apps using the mic and retry, or upload an audio file.';
   }
   return `Microphone error: ${msg || name || 'Unable to access microphone'}.`;
 }
