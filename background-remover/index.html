@@ -265,6 +265,30 @@ details.faq-item p{margin:12px 0 2px;color:var(--muted);font-size:.96rem}
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
 
+.btn-ghost{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:var(--surface-2);color:var(--text);border:1px solid var(--border-strong);
+  border-radius:11px;padding:10px 15px;font:inherit;font-weight:700;font-size:.9rem;
+  cursor:pointer;transition:all .2s var(--ease);
+}
+.btn-ghost:hover:not(:disabled){border-color:var(--danger);color:var(--danger);transform:translateY(-1px)}
+.btn-ghost:disabled{opacity:.45;cursor:not-allowed}
+
+/* Selected File Pill */
+.file-chip{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:14px;padding:11px 15px;border-radius:12px;
+  background:var(--surface-2);border:1px solid var(--border-strong);font-size:.9rem;
+}
+.file-chip-meta{color:var(--muted);font-size:.84rem}
+.file-chip-name{font-weight:700;color:var(--text);word-break:break-word}
+
+.speed-opt{
+  display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.88rem;color:var(--muted);
+  margin:0;cursor:pointer;user-select:none;
+}
+.speed-opt input{width:auto;max-width:none;margin:0;accent-color:var(--accent);cursor:pointer}
+
 /* Tool Controls & Forms */
 label{display:block;font-weight:700;margin:14px 0 6px;font-size:.95rem}
 input,select,textarea{
@@ -274,7 +298,7 @@ input,select,textarea{
 input:focus,select:focus,textarea:focus{outline:none;border-color:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.22)}
 progress{width:100%;height:10px;margin:14px 0;accent-color:#ec4899;border-radius:999px}
 .dropzone{
-  border:2px dashed var(--border-strong);border-radius:var(--radius);padding:36px 22px;text-align:center;
+  border:2px dashed var(--border-strong);border-radius:var(--radius);padding:32px 22px;text-align:center;
   background:linear-gradient(135deg,rgba(56,189,248,.06),rgba(236,72,153,.06));transition:all .25s var(--ease);
 }
 .dropzone:hover,.dropzone.over{border-color:#ec4899;background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(236,72,153,.14));transform:scale(1.01)}
@@ -392,11 +416,19 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 <input id="file" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
 <p>or drag and drop it here</p>
 </div>
+<div id="fileInfo" class="file-chip" hidden>
+  <div>
+    <div id="fileName" class="file-chip-name"></div>
+    <div id="fileMeta" class="file-chip-meta"></div>
+  </div>
+  <button class="btn-ghost" id="removeImg" type="button">Remove Image</button>
+</div>
 <div class="status" id="status" aria-live="polite"></div>
 <progress id="prog" max="100" value="0" aria-label="Processing progress"></progress>
 <div class="row">
 <div><label for="bg">Background</label>
 <select id="bg"><option value="transparent">Transparent</option><option value="#ffffff">White</option><option value="#1e293b">Slate</option><option value="#fde68a">Soft yellow</option><option value="#bfdbfe">Sky blue</option></select></div>
+<label class="speed-opt"><input id="fastMode" type="checkbox" checked> Fast mode (auto-resize large photos &gt; 1400px)</label>
 <button class="btn" id="dl" type="button" disabled>Download PNG</button>
 </div>
 <div class="preview">
@@ -529,9 +561,63 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 <script type="module">
 const $ = (id) => document.getElementById(id);
 const status = $('status'), prog = $('prog'), dz = $('dz'), out = $('out'), before = $('before'), dl = $('dl');
-let beforeUrl = null, resultUrl = null, removeBgFn = null, hfSegmenter = null, baseName = 'luumiya-background-removed', busy = false;
+const fileInfo = $('fileInfo'), fileNameEl = $('fileName'), fileMetaEl = $('fileMeta'), removeImgBtn = $('removeImg'), fastModeEl = $('fastMode');
+let beforeUrl = null, resultUrl = null, removeBgFn = null, hfSegmenter = null, baseName = 'luumiya-background-removed', busy = false, jobId = 0;
 
 const say = (msg, isError = false) => { status.textContent = msg; status.classList.toggle('error', isError); };
+const fmtBytes = (bytes) => bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+
+async function inspectImage(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    return { width: img.naturalWidth, height: img.naturalHeight };
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+async function maybeDownscaleForSpeed(file, maxDim = 1400) {
+  if (!fastModeEl?.checked) return file;
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const { naturalWidth: w, naturalHeight: h } = img;
+    if (Math.max(w, h) <= maxDim) return file;
+    const scale = maxDim / Math.max(w, h);
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(w * scale);
+    canvas.height = Math.round(h * scale);
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const resizedBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png', 0.92));
+    return resizedBlob || file;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function clearSelection() {
+  jobId += 1;
+  busy = false;
+  $('file').value = '';
+  $('file').disabled = false;
+  if (beforeUrl) { URL.revokeObjectURL(beforeUrl); beforeUrl = null; }
+  if (resultUrl) { URL.revokeObjectURL(resultUrl); resultUrl = null; }
+  before.removeAttribute('src');
+  out.removeAttribute('src');
+  fileInfo.hidden = true;
+  fileNameEl.textContent = '';
+  fileMetaEl.textContent = '';
+  prog.max = 100;
+  prog.value = 0;
+  dl.disabled = true;
+  say('');
+}
 
 async function getImglyRemover() {
   if (removeBgFn) return removeBgFn;
@@ -546,24 +632,28 @@ async function getImglyRemover() {
   return removeBgFn;
 }
 
-async function removeWithTransformersFallback(file) {
+async function removeWithTransformersFallback(file, currentJob) {
   const { pipeline, RawImage } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/+esm');
   hfSegmenter ??= await pipeline('background-removal', 'Xenova/modnet', {
     device: 'wasm',
     dtype: 'q8',
     progress_callback: (p) => {
+      if (currentJob !== jobId) return;
       if (p?.status === 'progress' && typeof p.progress === 'number') {
         prog.max = 100;
         prog.value = Math.max(prog.value, Math.min(90, Math.round(p.progress)));
       }
-      say('Loading backup AI model…');
+      say('Loading fast AI model…');
     },
   });
 
   const fileUrl = URL.createObjectURL(file);
   try {
     const image = await RawImage.fromURL(fileUrl);
+    if (currentJob !== jobId) return null;
+    say('Removing background on your device…');
     const outList = await hfSegmenter(image);
+    if (currentJob !== jobId) return null;
     const mask = Array.isArray(outList) ? outList[0] : outList;
 
     const canvas = document.createElement('canvas');
@@ -593,6 +683,7 @@ $('file').addEventListener('change', (e) => {
   e.target.value = '';
   handle(f);
 });
+removeImgBtn.addEventListener('click', clearSelection);
 ['dragenter', 'dragover'].forEach((t) => dz.addEventListener(t, (e) => { e.preventDefault(); dz.classList.add('over'); }));
 ['dragleave', 'drop'].forEach((t) => dz.addEventListener(t, (e) => { e.preventDefault(); dz.classList.remove('over'); }));
 dz.addEventListener('drop', (e) => handle(e.dataTransfer.files[0]));
@@ -618,58 +709,87 @@ async function handle(file) {
   if (!validExt && !validMime) return say('Please choose a PNG, JPG or WEBP image.', true);
   if (file.size > 25 * 1024 * 1024) return say('This file is larger than 25 MB. Please choose a smaller image.', true);
 
+  const currentJob = ++jobId;
   busy = true;
   $('file').disabled = true;
   baseName = (file.name.replace(/\.[^.]+$/, '') || 'luumiya-cutout').replace(/[^a-z0-9-_]+/gi, '-').toLowerCase();
+
   if (beforeUrl) URL.revokeObjectURL(beforeUrl);
   beforeUrl = URL.createObjectURL(file);
   before.src = beforeUrl;
+  if (resultUrl) { URL.revokeObjectURL(resultUrl); resultUrl = null; }
+  out.removeAttribute('src');
+
+  let dimsText = '';
+  try {
+    const dims = await inspectImage(file);
+    dimsText = ` · ${dims.width}×${dims.height} px`;
+  } catch {}
+  if (currentJob !== jobId) return;
+
+  fileNameEl.textContent = file.name;
+  fileMetaEl.textContent = `${fmtBytes(file.size)}${dimsText}`;
+  fileInfo.hidden = false;
+
   prog.max = 100;
-  prog.value = 5;
+  prog.value = 8;
   dl.disabled = true;
+  const startedAt = performance.now();
 
   try {
-    say('Loading the AI model. The first run downloads it once and then it is cached.');
+    say('Preparing image & loading AI model…');
+    const inputForModel = await maybeDownscaleForSpeed(file, 1400);
+    if (currentJob !== jobId) return;
+
     let blob;
     try {
       const removeBackground = await getImglyRemover();
-      blob = await removeBackground(file, {
+      if (currentJob !== jobId) return;
+      say('Removing background on your device…');
+      blob = await removeBackground(inputForModel, {
         debug: false,
         model: 'isnet_quint8',
-        output: { format: 'image/png', quality: 0.92 },
+        output: { format: 'image/png', quality: 0.9 },
         onnxruntime: {
           numThreads: 1,
           simd: true,
         },
         progress: (_key, current, total) => {
+          if (currentJob !== jobId) return;
           if (total > 0) {
             prog.max = total;
             prog.value = Math.max(prog.value, current);
           }
-          say('Processing on your device…');
+          const elapsed = ((performance.now() - startedAt) / 1000).toFixed(1);
+          say(`Processing on your device… (${elapsed}s)`);
         },
       });
     } catch (primaryErr) {
-      console.warn('Primary background remover failed, switching to fallback:', primaryErr);
+      if (currentJob !== jobId) return;
+      console.warn('Primary remover failed, using fast fallback:', primaryErr);
       prog.max = 100;
-      prog.value = 15;
-      blob = await removeWithTransformersFallback(file);
+      prog.value = 20;
+      blob = await removeWithTransformersFallback(inputForModel, currentJob);
     }
 
-    if (resultUrl) URL.revokeObjectURL(resultUrl);
+    if (!blob || currentJob !== jobId) return;
     resultUrl = URL.createObjectURL(blob);
     out.src = resultUrl;
     prog.max = 100;
     prog.value = 100;
     applyBackground();
     dl.disabled = false;
-    say('Done. Your image never left this device.');
+    const totalSec = ((performance.now() - startedAt) / 1000).toFixed(1);
+    say(`Done in ${totalSec}s. Your image never left this device.`);
   } catch (err) {
+    if (currentJob !== jobId) return;
     console.error(err);
     say(`Could not process this image: ${err?.message || 'Unknown error'}`, true);
   } finally {
-    busy = false;
-    $('file').disabled = false;
+    if (currentJob === jobId) {
+      busy = false;
+      $('file').disabled = false;
+    }
   }
 }
 
