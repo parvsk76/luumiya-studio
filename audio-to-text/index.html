@@ -42,10 +42,10 @@
     },
     {
       "@type": "Question",
-      "name": "How does the Stop button stop voice playback immediately?",
+      "name": "What if online translation shows a 429 rate-limit message?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Clicking Stop cancels the active speech queue and invalidates any pending speech chunks immediately so voice demo playback stops right away."
+        "text": "Free public translation endpoints can return HTTP 429 when rate limits are reached. The studio automatically stops repeated rate-limited calls and falls back to Offline AI (NLLB-200), or you can switch Translation Engine to Offline AI directly."
       }
     },
     {
@@ -434,7 +434,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
         <div>
           <label for="translateEngine">Translation Engine</label>
           <select id="translateEngine">
-            <option value="online" selected>Fast Online Translation</option>
+            <option value="online" selected>Fast Online Translation (auto fallback if rate-limited)</option>
             <option value="ai">Offline AI (NLLB-200 model, one-time download)</option>
           </select>
         </div>
@@ -544,7 +544,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 
 <section class="card" id="user-guide" aria-labelledby="guide-heading">
   <h2 id="guide-heading">Detailed User Guide: How to Use Every Feature</h2>
-  <p class="lead">Step-by-step instructions for transcribing recordings, translating text, generating voice files fast, controlling demo playback, and exporting clean files.</p>
+  <p class="lead">Step-by-step instructions for transcribing recordings, translating text reliably without rate-limit stalls, generating voice files fast, and exporting clean files.</p>
 
   <div class="guide-grid">
     <div class="guide-box">
@@ -562,7 +562,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       <ol>
         <li>Generate, dictate, or paste source text in Step 1.</li>
         <li>Select your desired <strong>Translate Into Language</strong> in Step 2.</li>
-        <li>Click <strong>Translate Text</strong> to produce the translated text.</li>
+        <li>Click <strong>Translate Text</strong>. If the free online endpoint hits a 429 rate limit, the studio stops repeated requests and automatically falls back to <strong>Offline AI (NLLB-200)</strong>.</li>
         <li>Export as <strong>.txt</strong>, <strong>.srt</strong>, or <strong>.vtt</strong>, or click <strong>Use in Text-to-Voice</strong> to load it into Step 3.</li>
       </ol>
     </div>
@@ -583,16 +583,16 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
   <h2 id="faq-heading">Frequently Asked Questions (FAQ)</h2>
   <div class="faq-list">
     <details class="faq-item" open>
+      <summary>Why does HTTP 429 (Too Many Requests) happen during online translation, and how is it handled?</summary>
+      <p>Public free translation APIs enforce per-IP or per-minute rate limits. When HTTP 429 occurs, the tool immediately marks online translation as rate-limited for the session so it does not spam extra requests, and automatically switches to <strong>Offline AI (NLLB-200)</strong>.</p>
+    </details>
+    <details class="faq-item">
       <summary>Why did voice generation take long or auto-play earlier, and how is it fixed now?</summary>
       <p>Earlier, voice generation waited for long chunked speech playback before enabling the download link. Now <strong>Generate Voice (Selected Language)</strong> builds the voice file rapidly and enables <strong>Download Voice File</strong> right away, while voice demo playback only starts when you click <strong>Preview Live Voice / Demo</strong>.</p>
     </details>
     <details class="faq-item">
       <summary>How do I stop voice playback immediately?</summary>
       <p>Click <strong>Stop</strong> next to the preview button. It cancels active speech and invalidates queued chunks immediately so playback stops without continuing to the next sentence.</p>
-    </details>
-    <details class="faq-item">
-      <summary>Why is Fast Cloud AI recommended for audio transcription?</summary>
-      <p>Running speech recognition models locally inside a browser tab can use significant memory and slow down longer audio files. Fast Cloud AI sends uploaded audio to our Cloudflare Worker endpoint for fast cloud transcription.</p>
     </details>
     <details class="faq-item">
       <summary>Which audio, caption, and voice export formats are supported?</summary>
@@ -676,6 +676,7 @@ let availableVoices = [];
 let busy = false;
 let demoPlaying = false;
 let speechSessionId = 0;
+let onlineRateLimited = false;
 let aiWorker = null;
 let workerReqId = 0;
 const pendingWorkerJobs = new Map();
@@ -1165,38 +1166,61 @@ async function translateAI(text, src, tgt) {
 }
 
 async function translateOnline(text, src, tgt) {
-  const parts = splitForTranslation(text, 140);
+  if (onlineRateLimited) {
+    throw new Error('Online translation rate-limited (429)');
+  }
+  const parts = splitForTranslation(text, 320);
   const res = [];
   const s = MYMEMORY_CODES[src] || src;
   const t = MYMEMORY_CODES[tgt] || tgt;
   for (const p of parts) {
+    if (onlineRateLimited) {
+      throw new Error('Online translation rate-limited (429)');
+    }
     const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(p)}&langpair=${encodeURIComponent(s)}|${encodeURIComponent(t)}`;
     const resp = await fetch(url);
-    if (!resp.ok) throw new Error('Online translation service failed');
+    if (resp.status === 429 || resp.status === 403) {
+      onlineRateLimited = true;
+      throw new Error(`Online translation rate limit reached (${resp.status})`);
+    }
+    if (!resp.ok) {
+      throw new Error(`Online translation service error (${resp.status})`);
+    }
     const json = await resp.json();
     const tr = json?.responseData?.translatedText;
-    if (!tr || /MYMEMORY WARNING|INVALID/i.test(tr) || (json.responseStatus && Number(json.responseStatus) !== 200)) {
-      throw new Error('Online translation limit reached or unavailable');
+    if (!tr || /MYMEMORY WARNING|TOO MANY REQUESTS|INVALID/i.test(tr) || (json.responseStatus && Number(json.responseStatus) === 429)) {
+      if (/TOO MANY REQUESTS/i.test(String(tr)) || Number(json?.responseStatus) === 429) {
+        onlineRateLimited = true;
+      }
+      throw new Error('Online translation quota or rate limit reached');
     }
     res.push(tr);
   }
   return res.join(' ');
 }
 
-async function translatePiece(text, srcCode, tgtCode, engineOverride) {
-  if (srcCode === tgtCode) return text;
-  const engine = engineOverride || $('translateEngine').value;
-  const order = engine === 'online' ? [translateOnline, translateAI] : [translateAI, translateOnline];
-  let lastErr = null;
-  for (const fn of order) {
+async function translateFullText(srcText, srcCode, tgtCode) {
+  const engine = $('translateEngine').value;
+  if (engine === 'online' && !onlineRateLimited) {
     try {
-      const out = await fn(text, srcCode, tgtCode);
-      if (out && out.trim()) return out.trim();
-    } catch (e) {
-      lastErr = e;
+      const chunks = splitForTranslation(srcText, 320);
+      const results = [];
+      for (let i = 0; i < chunks.length; i++) {
+        setProgress(Math.round(((i + 0.5) / chunks.length) * 100));
+        results.push(await translateOnline(chunks[i], srcCode, tgtCode));
+      }
+      return results.join('\n').trim();
+    } catch (onlineErr) {
+      showNotice(`Online translation note: ${onlineErr.message}. Switching to Offline AI (NLLB-200)…`);
     }
   }
-  throw lastErr || new Error('Translation failed');
+  const aiChunks = splitForTranslation(srcText, 350);
+  const aiResults = [];
+  for (let i = 0; i < aiChunks.length; i++) {
+    setProgress(Math.round(((i + 0.5) / aiChunks.length) * 100));
+    aiResults.push(await translateAI(aiChunks[i], srcCode, tgtCode));
+  }
+  return aiResults.join('\n').trim();
 }
 
 async function translateCurrentText() {
@@ -1205,6 +1229,7 @@ async function translateCurrentText() {
 
   busy = true;
   syncButtons();
+  hideNotice();
   const tgtCode = $('targetLang').value;
   const hint = $('audioLang').value === 'auto' ? detectedLang : $('audioLang').value;
   const srcCode = resolveSourceLang(srcText, hint);
@@ -1217,13 +1242,9 @@ async function translateCurrentText() {
 
   say(`Translating ${LANG_LABELS[srcCode] || srcCode} → ${LANG_LABELS[tgtCode] || tgtCode}…`);
   try {
-    const chunks = splitForTranslation(srcText, 350);
-    const results = [];
-    for (let i = 0; i < chunks.length; i++) {
-      setProgress(Math.round(((i + 0.5) / chunks.length) * 100));
-      results.push(await translatePiece(chunks[i], srcCode, tgtCode));
-    }
-    $('translatedTa').value = results.join('\n').trim();
+    const outText = await translateFullText(srcText, srcCode, tgtCode);
+    if (!outText) throw new Error('Empty translation result');
+    $('translatedTa').value = outText;
     if (SHORT_TO_TTS_LOCALE[tgtCode]) {
       $('ttsLang').value = SHORT_TO_TTS_LOCALE[tgtCode];
       refreshVoiceList();
@@ -1313,9 +1334,7 @@ async function prepareTextInTtsLanguage() {
     if (currentShort && currentShort !== desiredShort) {
       try {
         say(`Converting text into ${LANG_LABELS[desiredShort] || ttsLocale}…`);
-        const converted = (await Promise.all(
-          splitForTranslation(text, 350).map((p) => translatePiece(p, currentShort, desiredShort))
-        )).join('\n');
+        const converted = await translateFullText(text, currentShort, desiredShort);
         if (converted.trim()) {
           $('ttsTa').value = converted.trim();
           countWords('ttsTa', 'vwc');
