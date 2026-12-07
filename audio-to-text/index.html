@@ -4,6 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free AI Audio to Text & SRT Subtitle Generator — Offline Browser Transcription | Luumiya Studio</title>
 <meta name="description" content="Transcribe MP3, WAV, and M4A recordings into editable text and downloadable .TXT, .SRT, and .VTT subtitle files directly in your browser.">
+<meta name="keywords" content="AI audio to text, SRT subtitle generator, VTT captions offline, browser speech to text, Whisper in browser">
+<meta name="author" content="Parveen Kumar">
 <link rel="canonical" href="https://studio.luumiya.com/audio-to-text">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:title" content="Free AI Audio to Text & SRT Subtitle Generator — Offline Browser Transcription | Luumiya Studio">
@@ -209,47 +211,6 @@ p,li{color:var(--text)}
 }
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 0 rgba(56,189,248,.7);animation:pulseDot 2s infinite}
 
-/* Hero */
-.hero{position:relative;isolation:isolate;padding:32px 0 42px;border-bottom:1px solid var(--border);margin-bottom:14px}
-.hero-grid{display:grid;grid-template-columns:1.2fr .9fr;gap:30px;align-items:center}
-.hero .lead{margin-bottom:24px}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.trust{display:flex;gap:10px 18px;flex-wrap:wrap;list-style:none;padding:0;margin:24px 0 0;color:var(--muted);font-size:.9rem;font-weight:600}
-.trust li{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);padding:5px 12px;border-radius:999px}
-.trust li::before{content:"✦";color:#ec4899;font-weight:800}
-
-.hero-panel{
-  position:relative;background:var(--surface);backdrop-filter:blur(16px);
-  border:1px solid var(--border-strong);border-radius:22px;padding:24px;
-  box-shadow:var(--shadow),var(--glow);animation:floatCard 6s ease-in-out infinite;
-}
-.hero-panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
-.hero-panel-title{font-weight:800;font-size:1rem;margin:0;display:flex;align-items:center;gap:8px}
-.win-dots{display:inline-flex;gap:5px}
-.win-dots i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.win-dots i:nth-child(1){background:#fb7185}
-.win-dots i:nth-child(2){background:#fbbf24}
-.win-dots i:nth-child(3){background:#34d399}
-.hero-panel-tag{font-size:.74rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--grad);color:#ffffff;letter-spacing:.03em}
-.mini-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.mini-item{
-  display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:14px;
-  background:var(--surface-2);border:1px solid var(--border);text-decoration:none;color:var(--text) !important;
-  transition:all .28s var(--ease);
-}
-.mini-item:hover{transform:translateX(5px);border-color:#ec4899;box-shadow:0 10px 25px -12px rgba(236,72,153,.4)}
-.mini-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex-shrink:0}
-.mini-icon svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2.1}
-.mini-icon.c1{background:var(--grad-cyan)}
-.mini-icon.c2{background:var(--grad-pink)}
-.mini-icon.c3{background:var(--grad-emerald)}
-.mini-item strong{display:block;font-size:.95rem;line-height:1.25}
-.mini-item span{display:block;font-size:.82rem;color:var(--muted);margin-top:2px}
-
-.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin:2.8rem 0 1.2rem}
-.sec-head h2{margin:0}
-.sec-sub{color:var(--muted);font-size:.94rem;margin:0}
-
 /* Cards & Grids */
 .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .card{
@@ -261,54 +222,11 @@ p,li{color:var(--text)}
 .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);opacity:.78;transition:opacity .3s}
 .card:hover{transform:translateY(-5px);border-color:var(--border-strong);box-shadow:var(--shadow),var(--glow)}
 .card:hover::before{opacity:1}
-.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.card-pill{font-size:.75rem;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--surface-2);color:var(--text);border:1px solid var(--border-strong)}
-.card h3{margin-top:16px}
+.card h3{margin-top:12px}
 .card h3 a{color:var(--text) !important;text-decoration:none}
 .card h3 a:hover{color:#38bdf8 !important}
 html[data-theme="light"] .card h3 a:hover{color:#4f46e5 !important}
-.card p{color:var(--muted);margin:.4rem 0 1.1rem}
-
-.more{font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;color:#38bdf8 !important}
-html[data-theme="light"] .more{color:#4f46e5 !important}
-.more::after{content:"→";transition:transform .25s var(--ease)}
-.more:hover::after{transform:translateX(5px)}
-
-.icon{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;box-shadow:0 12px 24px -10px rgba(99,102,241,.65)}
-.icon.ic-cyan{background:var(--grad-cyan)}
-.icon.ic-pink{background:var(--grad-pink)}
-.icon.ic-emerald{background:var(--grad-emerald)}
-.icon.ic-violet{background:var(--grad-violet)}
-.icon svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-
-.info-box{
-  background:linear-gradient(135deg,rgba(56,189,248,.10),rgba(236,72,153,.10));
-  border:1px solid var(--border-strong);border-left:4px solid #ec4899;
-  border-radius:var(--radius);padding:22px 26px;box-shadow:var(--shadow);margin:18px 0;
-}
-.info-box p:last-child{margin-bottom:0}
-
-/* Article / Guide Editorial Layout */
-.article-shell{
-  display:grid;grid-template-columns:1fr 310px;gap:28px;align-items:start;margin-top:16px;
-}
-.article-body{
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-  padding:32px;box-shadow:var(--shadow);
-}
-.article-body h2:first-of-type{margin-top:1.4rem}
-.article-meta{
-  display:flex;gap:14px;flex-wrap:wrap;font-size:.86rem;color:var(--muted);
-  padding:12px 0 18px;border-bottom:1px solid var(--border);margin-bottom:20px;
-}
-.article-sidebar{position:sticky;top:86px;display:grid;gap:18px}
-.side-box{
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);
-  padding:20px;box-shadow:var(--shadow);
-}
-.side-box h3{margin:0 0 10px;font-size:1rem}
-.side-box ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:.9rem}
-.side-box a{text-decoration:none;font-weight:600}
+.card p{color:var(--muted);margin:.4rem 0 .8rem}
 
 /* Interactive Accordion FAQ */
 .faq-list{display:grid;gap:12px;margin-top:14px}
@@ -360,27 +278,10 @@ input,select,textarea{
   background:var(--surface-2);color:var(--text);width:100%;max-width:460px;transition:border-color .2s,box-shadow .2s;
 }
 input:focus,select:focus,textarea:focus{outline:none;border-color:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.22)}
-input[type=range]{padding:0;accent-color:#ec4899;max-width:100%}
 textarea{max-width:100%;min-height:165px}
 progress{width:100%;height:10px;margin:14px 0;accent-color:#ec4899;border-radius:999px}
-.dropzone{
-  border:2px dashed var(--border-strong);border-radius:var(--radius);padding:36px 22px;text-align:center;
-  background:linear-gradient(135deg,rgba(56,189,248,.06),rgba(236,72,153,.06));transition:all .25s var(--ease);
-}
-.dropzone:hover,.dropzone.over{border-color:#ec4899;background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(236,72,153,.14));transform:scale(1.01)}
-.dropzone label{margin-top:0}
 .status{min-height:1.5em;margin:10px 0;color:var(--muted);font-size:.94rem}
 .error{color:var(--danger);font-weight:700}
-.preview{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
-.preview figure{margin:0;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:14px}
-.preview figcaption{font-weight:700;margin-bottom:10px;color:var(--muted);font-size:.9rem}
-.preview img{border-radius:10px;display:block;max-width:100%;height:auto}
-.stage{border-radius:10px;padding:10px;min-height:120px}
-.checker{
-  background-color:#e5e7eb;
-  background-image:linear-gradient(45deg,#c7cbd3 25%,transparent 25%),linear-gradient(-45deg,#c7cbd3 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#c7cbd3 75%),linear-gradient(-45deg,transparent 75%,#c7cbd3 75%);
-  background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;
-}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:16px}
 audio{width:100%;max-width:100%}
 section.card{margin-top:12px}
@@ -405,21 +306,11 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 /* Animations */
 @keyframes gradShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @keyframes orbFloat{0%{transform:translate(0,0) scale(1)}100%{transform:translate(40px,30px) scale(1.12)}}
-@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-
-.hero-copy>*{animation:fadeUp .75s var(--ease) both}
-.hero-copy>*:nth-child(2){animation-delay:.08s}
-.hero-copy>*:nth-child(3){animation-delay:.16s}
-.hero-copy>*:nth-child(4){animation-delay:.24s}
-.hero-copy>*:nth-child(5){animation-delay:.32s}
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
 .js .reveal.in{opacity:1;transform:none}
 
 @media (max-width:960px){
-  .hero-grid,.article-shell{grid-template-columns:1fr}
-  .article-sidebar{position:static}
   .footer-top{grid-template-columns:1fr 1fr}
 }
 @media (max-width:880px){
@@ -428,10 +319,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
   .brand-tag{display:none}
 }
 @media (max-width:640px){
-  .preview{grid-template-columns:1fr}
-  .hero{padding-top:24px}
   h1{font-size:1.95rem}
-  .article-body{padding:22px}
   .footer-top{grid-template-columns:1fr;gap:22px;padding:32px 0 24px}
 }
 @media (prefers-reduced-motion: reduce){
@@ -485,6 +373,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 </header>
 <main id="main-content"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Audio to Text</span></nav>
+<span class="eyebrow">Whisper Browser AI &middot; SRT &amp; VTT Export</span>
 <h1>AI Audio-to-Text &amp; SRT Subtitle Generator</h1>
 <p class="lead">Upload an audio file, get a transcript, and download subtitles. Speech recognition runs in your browser.</p>
 <section class="card" aria-labelledby="tool"><h2 id="tool">Upload audio</h2>
@@ -492,7 +381,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 <input id="file" type="file" accept=".mp3,.wav,.m4a,.ogg,.webm,audio/*">
 <div id="status" class="status" aria-live="polite"></div>
 <progress id="prog" max="100" value="0" aria-label="Transcription progress"></progress>
-<audio id="player" controls></audio>
+<audio id="player" controls preload="metadata"></audio>
 <label for="ta">Transcript (editable)</label>
 <textarea id="ta"></textarea>
 <p id="wc" class="status">0 words &middot; 0 characters</p>
@@ -532,7 +421,25 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 <li>Keep the tab active during transcription, because background tabs can slow down on some devices.</li>
 <li>Treat the SRT file as a starting point and adjust caption length in your video editor.</li>
 </ul></section>
-<section class="reveal" aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2><h3>Is my audio uploaded anywhere?</h3><p>No. Decoding and transcription run in your browser, so your audio stays on your device.</p><h3>Which formats and languages are supported?</h3><p>You can upload MP3, WAV, M4A, OGG and WEBM files up to 50 MB. The current engine is built for English.</p><h3>Why is the transcript not perfect?</h3><p>Compact models trade some accuracy for speed. Background noise, strong accents and overlapping speakers reduce accuracy, so review and correct the text.</p><h3>Can I download subtitles?</h3><p>Yes. You can download plain text (.txt), SubRip subtitles (.srt) and WebVTT subtitles (.vtt).</p></section>
+<section class="reveal" aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2>
+<div class="faq-list">
+  <details class="faq-item" open>
+    <summary>Is my audio uploaded anywhere?</summary>
+    <p>No. Decoding and transcription run in your browser, so your audio stays on your device.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Which formats and languages are supported?</summary>
+    <p>You can upload MP3, WAV, M4A, OGG and WEBM files up to 50 MB. The current engine is built for English.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Why is the transcript not perfect?</summary>
+    <p>Compact models trade some accuracy for speed. Background noise, strong accents and overlapping speakers reduce accuracy, so review and correct the text.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Can I download subtitles?</summary>
+    <p>Yes. You can download plain text (.txt), SubRip subtitles (.srt) and WebVTT subtitles (.vtt).</p>
+  </details>
+</div></section>
 <div class="ad-slot" aria-hidden="true"></div>
 
 <section class="reveal">
@@ -608,47 +515,96 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     </div>
   </div>
 </footer>
-<script type="module">import { pipeline } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/+esm';
+<script type="module">
+import { pipeline } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/+esm';
 const $ = (id) => document.getElementById(id);
-let asr = null, segments = [];
+let asr = null, segments = [], initialText = '', playerUrl = null;
 const say = (m, err = false) => { $('status').textContent = m; $('status').classList.toggle('error', err); };
 
 $('file').addEventListener('change', (e) => load(e.target.files[0]));
 $('ta').addEventListener('input', count);
-$('copy').addEventListener('click', async () => { await navigator.clipboard.writeText($('ta').value); say('Transcript copied.'); });
-$('dtxt').addEventListener('click', () => save('transcript.txt', $('ta').value, 'text/plain'));
-$('dsrt').addEventListener('click', () => save('subtitles.srt', toSRT(), 'application/x-subrip'));
-$('dvtt').addEventListener('click', () => save('subtitles.vtt', toVTT(), 'text/vtt'));
+$('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText($('ta').value);
+    say('Transcript copied.');
+  } catch {
+    $('ta').select();
+    document.execCommand('copy');
+    say('Transcript copied.');
+  }
+});
+$('dtxt').addEventListener('click', () => save('transcript.txt', $('ta').value, 'text/plain;charset=utf-8'));
+$('dsrt').addEventListener('click', () => save('subtitles.srt', toSRT(), 'application/x-subrip;charset=utf-8'));
+$('dvtt').addEventListener('click', () => save('subtitles.vtt', toVTT(), 'text/vtt;charset=utf-8'));
+window.addEventListener('pagehide', () => { if (playerUrl) URL.revokeObjectURL(playerUrl); });
 
 function count() {
   const t = $('ta').value.trim();
   $('wc').textContent = `${t ? t.split(/\s+/).length : 0} words \u00b7 ${$('ta').value.length} characters`;
 }
 
+function getSyncedSegments() {
+  const edited = $('ta').value.trim();
+  if (!edited || !segments.length) return segments;
+  if (edited === initialText) return segments;
+  const lines = edited.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+  if (lines.length === segments.length) {
+    return segments.map((s, idx) => ({ ...s, text: lines[idx] }));
+  }
+  const totalStart = segments[0].start;
+  const totalEnd = segments[segments.length - 1].end;
+  const span = Math.max(1, totalEnd - totalStart);
+  const step = span / lines.length;
+  return lines.map((text, idx) => ({
+    start: totalStart + idx * step,
+    end: totalStart + (idx + 1) * step,
+    text,
+  }));
+}
+
+function mixToMono16k(buf) {
+  const ch = buf.numberOfChannels;
+  if (ch === 1) return buf.getChannelData(0);
+  const len = buf.length;
+  const mono = new Float32Array(len);
+  for (let c = 0; c < ch; c++) {
+    const d = buf.getChannelData(c);
+    for (let i = 0; i < len; i++) mono[i] += d[i] / ch;
+  }
+  return mono;
+}
+
 async function load(file) {
   if (!file) return;
-  if (!/\.(mp3|wav|m4a|ogg|webm)$/i.test(file.name)) return say('Please choose an MP3, WAV, M4A, OGG or WEBM file.', true);
+  const validExt = /\.(mp3|wav|m4a|ogg|webm)$/i.test(file.name);
+  const validMime = /^audio\//i.test(file.type || '');
+  if (!validExt && !validMime) return say('Please choose an MP3, WAV, M4A, OGG or WEBM file.', true);
   if (file.size > 50 * 1024 * 1024) return say('This file is larger than 50 MB. Please choose a shorter recording.', true);
-  $('player').src = URL.createObjectURL(file);
+  if (playerUrl) URL.revokeObjectURL(playerUrl);
+  playerUrl = URL.createObjectURL(file);
+  $('player').src = playerUrl;
+  $('prog').value = 0;
   ['copy', 'dtxt', 'dsrt', 'dvtt'].forEach((id) => ($(id).disabled = true));
+  let ctx = null;
   try {
     say('Loading the speech model. The first run downloads it once.');
     asr ??= await pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny.en', {
-      progress_callback: (p) => { if (p.status === 'progress') { $('prog').value = Math.round(p.progress); } },
+      progress_callback: (p) => { if (p.status === 'progress' && typeof p.progress === 'number') { $('prog').value = Math.round(p.progress); } },
     });
     say('Decoding audio on your device…');
-    const ctx = new AudioContext({ sampleRate: 16000 });
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    ctx = new AudioCtx({ sampleRate: 16000 });
     const buf = await ctx.decodeAudioData(await file.arrayBuffer());
-    const pcm = buf.getChannelData(0);
+    const pcm = mixToMono16k(buf);
     const duration = buf.duration;
-    await ctx.close();
     say('Transcribing on your device. This may take a while for long files.');
     const r = await asr(pcm, { return_timestamps: true, chunk_length_s: 30, stride_length_s: 5 });
     segments = (r.chunks || [])
-      .map((c) => ({ start: c.timestamp[0] ?? 0, end: c.timestamp[1] ?? (c.timestamp[0] ?? 0) + 2, text: c.text.trim() }))
+      .map((c) => ({ start: c.timestamp?.[0] ?? 0, end: c.timestamp?.[1] ?? ((c.timestamp?.[0] ?? 0) + 2), text: (c.text || '').trim() }))
       .filter((s) => s.text);
-    if (!segments.length && r.text.trim()) segments = [{ start: 0, end: duration, text: r.text.trim() }];
-    $('ta').value = segments.map((s) => s.text).join(' ');
+    if (!segments.length && (r.text || '').trim()) segments = [{ start: 0, end: duration || 2, text: r.text.trim() }];
+    initialText = segments.map((s) => s.text).join(' ');
+    $('ta').value = initialText;
     count();
     ['copy', 'dtxt', 'dsrt', 'dvtt'].forEach((id) => ($(id).disabled = false));
     $('prog').value = 100;
@@ -656,19 +612,21 @@ async function load(file) {
   } catch (err) {
     console.error(err);
     say('Could not transcribe this file. Check your connection and try again, or use a shorter file.', true);
+  } finally {
+    if (ctx) await ctx.close().catch(() => {});
   }
 }
 
-const pad = (n, l = 2) => String(n).padStart(l, '0');
+const pad = (n, l = 2) => String(Math.max(0, Math.floor(n))).padStart(l, '0');
 function ts(sec, sep) {
-  const ms = Math.round(sec * 1000);
+  const ms = Math.max(0, Math.round(sec * 1000));
   return `${pad(Math.floor(ms / 3600000))}:${pad(Math.floor((ms % 3600000) / 60000))}:${pad(Math.floor((ms % 60000) / 1000))}${sep}${pad(ms % 1000, 3)}`;
 }
 function toSRT() {
-  return segments.map((s, i) => `${i + 1}\n${ts(s.start, ',')} --> ${ts(s.end, ',')}\n${s.text}\n`).join('\n');
+  return getSyncedSegments().map((s, i) => `${i + 1}\n${ts(s.start, ',')} --> ${ts(s.end, ',')}\n${s.text}\n`).join('\n');
 }
 function toVTT() {
-  return 'WEBVTT\n\n' + segments.map((s) => `${ts(s.start, '.')} --> ${ts(s.end, '.')}\n${s.text}\n`).join('\n');
+  return 'WEBVTT\n\n' + getSyncedSegments().map((s) => `${ts(s.start, '.')} --> ${ts(s.end, '.')}\n${s.text}\n`).join('\n');
 }
 function save(name, text, type) {
   const url = URL.createObjectURL(new Blob([text], { type }));
