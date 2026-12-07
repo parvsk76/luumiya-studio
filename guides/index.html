@@ -3,17 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Creator Guides & Browser AI Tutorials — Luumiya Studio</title>
-<meta name="description" content="In-depth, practical tutorials on private browser-based background removal, offline SRT subtitle generation, and voice recording cleanup.">
+<title>Creator Guides &amp; Browser AI Tutorials — Luumiya Studio</title>
+<meta name="description" content="In-depth, practical tutorials on private browser-based background removal, offline SRT &amp; VTT subtitle generation, and voice recording cleanup on Luumiya Studio.">
+<meta name="keywords" content="Luumiya Studio guides, browser AI tutorials, offline SRT subtitles, remove background privately, clean voice recordings, Web Audio AI guides">
+<meta name="author" content="Parveen Kumar">
 <link rel="canonical" href="https://studio.luumiya.com/guides">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<meta property="og:title" content="Creator Guides & Browser AI Tutorials — Luumiya Studio">
+<meta property="og:title" content="Creator Guides &amp; Browser AI Tutorials — Luumiya Studio">
 <meta property="og:description" content="In-depth, practical tutorials on private browser-based background removal, offline SRT subtitle generation, and voice recording cleanup.">
 <meta property="og:url" content="https://studio.luumiya.com/guides">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Luumiya Studio">
 <meta property="og:image" content="https://studio.luumiya.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Creator Guides &amp; Browser AI Tutorials — Luumiya Studio">
+<meta name="twitter:description" content="Step-by-step browser-local AI workflows for cutouts, SRT/VTT captions, and voice cleanup.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
@@ -22,7 +26,88 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"About","item":"https://studio.luumiya.com/about"}]}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://studio.luumiya.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://studio.luumiya.com/guides"
+        }
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://studio.luumiya.com/guides#collection",
+      "url": "https://studio.luumiya.com/guides",
+      "name": "Creator Guides & Browser AI Tutorials — Luumiya Studio",
+      "description": "Step-by-step tutorials for private browser-local background removal, offline SRT/VTT caption generation, and voice cleanup.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://studio.luumiya.com/#website",
+        "url": "https://studio.luumiya.com/",
+        "name": "Luumiya Studio"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "How to Remove Image Backgrounds Privately Without Cloud Uploads",
+            "url": "https://studio.luumiya.com/guides/remove-image-background-privately"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "How to Generate Accurate SRT & VTT Subtitles from Audio Offline",
+            "url": "https://studio.luumiya.com/guides/create-srt-subtitles-from-audio"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "How to Clean Background Noise & Hiss from Voice Recordings",
+            "url": "https://studio.luumiya.com/guides/clean-podcast-voice-recordings"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are the workflows in Luumiya Studio guides free and local to my browser?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Both the guides and the browser-local AI tools on Luumiya Studio are free to use, with media processing running locally inside your browser rather than uploading files to remote servers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which guide should I read before transcribing noisy audio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If your recording has noticeable fan hum, room echo, or background hiss, start with the Voice Cleaning Guide to clean the audio first, then follow the SRT & VTT Subtitle Guide."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>/* Luumiya Studio – Ultimate Animated & SEO Studio Theme */
 :root{
   --bg:#050711;
@@ -192,7 +277,7 @@ h1{font-size:clamp(2.1rem,4.4vw,3.3rem);line-height:1.12;letter-spacing:-.03em;m
 h2{font-size:1.58rem;letter-spacing:-.018em;margin:2.6rem 0 .9rem;font-weight:800}
 h3{font-size:1.15rem;margin:1.3rem 0 .45rem;font-weight:700}
 p,li{color:var(--text)}
-.lead{color:var(--muted);font-size:1.12rem;max-width:66ch}
+.lead{color:var(--muted);font-size:1.12rem;max-width:72ch}
 .gradient{background:var(--grad);background-size:200% auto;animation:gradShift 6s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
 
 .crumbs{
@@ -209,46 +294,7 @@ p,li{color:var(--text)}
 }
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 0 rgba(56,189,248,.7);animation:pulseDot 2s infinite}
 
-/* Hero */
-.hero{position:relative;isolation:isolate;padding:32px 0 42px;border-bottom:1px solid var(--border);margin-bottom:14px}
-.hero-grid{display:grid;grid-template-columns:1.2fr .9fr;gap:30px;align-items:center}
-.hero .lead{margin-bottom:24px}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.trust{display:flex;gap:10px 18px;flex-wrap:wrap;list-style:none;padding:0;margin:24px 0 0;color:var(--muted);font-size:.9rem;font-weight:600}
-.trust li{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);padding:5px 12px;border-radius:999px}
-.trust li::before{content:"✦";color:#ec4899;font-weight:800}
-
-.hero-panel{
-  position:relative;background:var(--surface);backdrop-filter:blur(16px);
-  border:1px solid var(--border-strong);border-radius:22px;padding:24px;
-  box-shadow:var(--shadow),var(--glow);animation:floatCard 6s ease-in-out infinite;
-}
-.hero-panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
-.hero-panel-title{font-weight:800;font-size:1rem;margin:0;display:flex;align-items:center;gap:8px}
-.win-dots{display:inline-flex;gap:5px}
-.win-dots i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.win-dots i:nth-child(1){background:#fb7185}
-.win-dots i:nth-child(2){background:#fbbf24}
-.win-dots i:nth-child(3){background:#34d399}
-.hero-panel-tag{font-size:.74rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--grad);color:#ffffff;letter-spacing:.03em}
-.mini-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.mini-item{
-  display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:14px;
-  background:var(--surface-2);border:1px solid var(--border);text-decoration:none;color:var(--text) !important;
-  transition:all .28s var(--ease);
-}
-.mini-item:hover{transform:translateX(5px);border-color:#ec4899;box-shadow:0 10px 25px -12px rgba(236,72,153,.4)}
-.mini-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex-shrink:0}
-.mini-icon svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2.1}
-.mini-icon.c1{background:var(--grad-cyan)}
-.mini-icon.c2{background:var(--grad-pink)}
-.mini-icon.c3{background:var(--grad-emerald)}
-.mini-item strong{display:block;font-size:.95rem;line-height:1.25}
-.mini-item span{display:block;font-size:.82rem;color:var(--muted);margin-top:2px}
-
-.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin:2.8rem 0 1.2rem}
-.sec-head h2{margin:0}
-.sec-sub{color:var(--muted);font-size:.94rem;margin:0}
 
 /* Cards & Grids */
 .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
@@ -288,27 +334,40 @@ html[data-theme="light"] .more{color:#4f46e5 !important}
 }
 .info-box p:last-child{margin-bottom:0}
 
-/* Article / Guide Editorial Layout */
-.article-shell{
-  display:grid;grid-template-columns:1fr 310px;gap:28px;align-items:start;margin-top:16px;
+/* Table Styling */
+.table-wrap{
+  overflow-x:auto;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  margin:18px 0;
 }
-.article-body{
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-  padding:32px;box-shadow:var(--shadow);
+table.hub-table{
+  width:100%;
+  border-collapse:collapse;
+  text-align:left;
+  font-size:.94rem;
 }
-.article-body h2:first-of-type{margin-top:1.4rem}
-.article-meta{
-  display:flex;gap:14px;flex-wrap:wrap;font-size:.86rem;color:var(--muted);
-  padding:12px 0 18px;border-bottom:1px solid var(--border);margin-bottom:20px;
+table.hub-table th, table.hub-table td{
+  padding:14px 18px;
+  border-bottom:1px solid var(--border);
 }
-.article-sidebar{position:sticky;top:86px;display:grid;gap:18px}
-.side-box{
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);
-  padding:20px;box-shadow:var(--shadow);
+table.hub-table th{
+  background:var(--surface-2);
+  font-weight:800;
+  color:var(--text);
 }
-.side-box h3{margin:0 0 10px;font-size:1rem}
-.side-box ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:.9rem}
-.side-box a{text-decoration:none;font-weight:600}
+table.hub-table tr:last-child td{
+  border-bottom:none;
+}
+table.hub-table td:first-child{
+  font-weight:700;
+  color:var(--text);
+}
+table.hub-table td{
+  color:var(--muted);
+}
 
 /* Interactive Accordion FAQ */
 .faq-list{display:grid;gap:12px;margin-top:14px}
@@ -328,7 +387,7 @@ details.faq-item summary::after{
 details.faq-item[open] summary::after{content:"−";color:#ec4899}
 details.faq-item p{margin:12px 0 2px;color:var(--muted);font-size:.96rem}
 
-/* Buttons — High-Contrast Guaranteed in Both Dark & Light Mode */
+/* Buttons */
 .btn,a.btn,button.btn,html[data-theme="light"] .btn,html[data-theme="light"] a.btn,html[data-theme="light"] button.btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   background:var(--grad-btn);background-size:200% auto;
@@ -353,38 +412,6 @@ details.faq-item p{margin:12px 0 2px;color:var(--muted);font-size:.96rem}
   background:var(--surface-2) !important;border-color:#4f46e5;color:var(--text) !important;-webkit-text-fill-color:var(--text);
 }
 
-/* Tool Controls & Forms */
-label{display:block;font-weight:700;margin:14px 0 6px;font-size:.95rem}
-input,select,textarea{
-  font:inherit;padding:11px 14px;border-radius:11px;border:1px solid var(--border-strong);
-  background:var(--surface-2);color:var(--text);width:100%;max-width:460px;transition:border-color .2s,box-shadow .2s;
-}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.22)}
-input[type=range]{padding:0;accent-color:#ec4899;max-width:100%}
-textarea{max-width:100%;min-height:165px}
-progress{width:100%;height:10px;margin:14px 0;accent-color:#ec4899;border-radius:999px}
-.dropzone{
-  border:2px dashed var(--border-strong);border-radius:var(--radius);padding:36px 22px;text-align:center;
-  background:linear-gradient(135deg,rgba(56,189,248,.06),rgba(236,72,153,.06));transition:all .25s var(--ease);
-}
-.dropzone:hover,.dropzone.over{border-color:#ec4899;background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(236,72,153,.14));transform:scale(1.01)}
-.dropzone label{margin-top:0}
-.status{min-height:1.5em;margin:10px 0;color:var(--muted);font-size:.94rem}
-.error{color:var(--danger);font-weight:700}
-.preview{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
-.preview figure{margin:0;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:14px}
-.preview figcaption{font-weight:700;margin-bottom:10px;color:var(--muted);font-size:.9rem}
-.preview img{border-radius:10px;display:block;max-width:100%;height:auto}
-.stage{border-radius:10px;padding:10px;min-height:120px}
-.checker{
-  background-color:#e5e7eb;
-  background-image:linear-gradient(45deg,#c7cbd3 25%,transparent 25%),linear-gradient(-45deg,#c7cbd3 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#c7cbd3 75%),linear-gradient(-45deg,transparent 75%,#c7cbd3 75%);
-  background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;
-}
-.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:16px}
-audio{width:100%;max-width:100%}
-section.card{margin-top:12px}
-.ad-slot{min-height:96px;margin:48px 0;display:flex;align-items:center;justify-content:center}
 [hidden]{display:none!important}
 
 /* Multi-Column Footer */
@@ -405,21 +432,11 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 /* Animations */
 @keyframes gradShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @keyframes orbFloat{0%{transform:translate(0,0) scale(1)}100%{transform:translate(40px,30px) scale(1.12)}}
-@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-
-.hero-copy>*{animation:fadeUp .75s var(--ease) both}
-.hero-copy>*:nth-child(2){animation-delay:.08s}
-.hero-copy>*:nth-child(3){animation-delay:.16s}
-.hero-copy>*:nth-child(4){animation-delay:.24s}
-.hero-copy>*:nth-child(5){animation-delay:.32s}
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
 .js .reveal.in{opacity:1;transform:none}
 
 @media (max-width:960px){
-  .hero-grid,.article-shell{grid-template-columns:1fr}
-  .article-sidebar{position:static}
   .footer-top{grid-template-columns:1fr 1fr}
 }
 @media (max-width:880px){
@@ -428,10 +445,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
   .brand-tag{display:none}
 }
 @media (max-width:640px){
-  .preview{grid-template-columns:1fr}
-  .hero{padding-top:24px}
   h1{font-size:1.95rem}
-  .article-body{padding:22px}
   .footer-top{grid-template-columns:1fr;gap:22px;padding:32px 0 24px}
 }
 @media (prefers-reduced-motion: reduce){
@@ -485,19 +499,19 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 </header>
 <main id="main-content"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Guides</span></nav>
-<span class="eyebrow">Tutorials &middot; Best Practices &middot; Workflows</span>
+<span class="eyebrow">Tutorials &middot; Best Practices &middot; Browser-Local AI Workflows</span>
 <h1>Luumiya Studio <span class="gradient">Creator Guides</span></h1>
-<p class="lead">Practical, step-by-step tutorials to help you get sharper cutouts, cleaner transcripts, and broadcast-ready voice recordings using free browser-local AI tools.</p>
+<p class="lead">Practical, step-by-step tutorials to help creators, educators, editors, and sellers get cleaner cutouts, accurate SRT/VTT captions, and polished voice recordings directly inside their web browser.</p>
 
 <section class="reveal" style="margin-top:24px">
   <div class="grid">
     <article class="card">
       <div class="card-top">
         <span class="icon ic-cyan"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span>
-        <span class="card-pill">Image Editing &middot; 780 words</span>
+        <span class="card-pill">Image Editing &middot; Cutouts</span>
       </div>
       <h3><a href="/guides/remove-image-background-privately">How to Remove Image Backgrounds Privately Without Cloud Uploads</a></h3>
-      <p>Learn how client-side image segmentation works, how to prepare lighting and contrast for crisp edges, and how to export transparent PNGs or solid studio backdrops for e-commerce and thumbnails.</p>
+      <p>Learn how client-side image segmentation works, how to prepare lighting and contrast for crisp edges, and how to export transparent PNGs or solid studio backdrops for product listings and thumbnails.</p>
       <div class="cta-row">
         <a class="more" href="/guides/remove-image-background-privately">Read full guide</a>
       </div>
@@ -506,10 +520,10 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     <article class="card">
       <div class="card-top">
         <span class="icon ic-pink"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></span>
-        <span class="card-pill">Subtitles &amp; SRT &middot; 790 words</span>
+        <span class="card-pill">Captions &middot; SRT &amp; VTT</span>
       </div>
       <h3><a href="/guides/create-srt-subtitles-from-audio">How to Generate Accurate SRT &amp; VTT Subtitles from Audio Offline</a></h3>
-      <p>A complete workflow for converting lectures, interviews, and video voiceovers into timestamped SRT and WebVTT caption files directly in your browser without uploading private recordings.</p>
+      <p>A complete workflow for converting lectures, interviews, and video voiceovers into timestamped SRT and WebVTT caption files—plus plain TXT transcripts—directly in your browser without uploading private audio.</p>
       <div class="cta-row">
         <a class="more" href="/guides/create-srt-subtitles-from-audio">Read full guide</a>
       </div>
@@ -518,10 +532,10 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     <article class="card">
       <div class="card-top">
         <span class="icon ic-emerald"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg></span>
-        <span class="card-pill">Audio Cleanup &middot; 800 words</span>
+        <span class="card-pill">Voice Cleanup &middot; DSP</span>
       </div>
       <h3><a href="/guides/clean-podcast-voice-recordings">How to Clean Background Noise &amp; Hiss from Voice Recordings</a></h3>
-      <p>Discover how high-pass filters, 3 kHz vocal clarity EQ, dynamic compression, and adaptive noise gates remove fan hum and room echo from home microphone recordings.</p>
+      <p>Discover how high-pass filtering, vocal clarity EQ, dynamic compression, and noise gating reduce fan hum, room rumble, and hiss from home microphone or phone recordings.</p>
       <div class="cta-row">
         <a class="more" href="/guides/clean-podcast-voice-recordings">Read full guide</a>
       </div>
@@ -530,9 +544,64 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 </section>
 
 <section class="reveal">
-  <h2>Why we publish detailed browser AI guides</h2>
+  <h2>Which Guide &amp; Tool Fits Your Workflow?</h2>
+  <p>Use this quick reference to pick the right tutorial and companion browser tool for your task:</p>
+  <div class="table-wrap">
+    <table class="hub-table">
+      <thead>
+        <tr>
+          <th>Creator Goal</th>
+          <th>Recommended Guide</th>
+          <th>Companion Tool</th>
+          <th>Typical Output</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Product photos, portraits &amp; thumbnails</td>
+          <td><a href="/guides/remove-image-background-privately">Remove Image Backgrounds Privately</a></td>
+          <td><a href="/background-remover">AI Background Remover</a></td>
+          <td>Transparent PNG or backdrop image</td>
+        </tr>
+        <tr>
+          <td>Video captions, courses &amp; transcripts</td>
+          <td><a href="/guides/create-srt-subtitles-from-audio">Generate SRT &amp; VTT Subtitles Offline</a></td>
+          <td><a href="/audio-to-text">Audio to Text &amp; SRT</a></td>
+          <td><code>.srt</code>, <code>.vtt</code>, or <code>.txt</code></td>
+        </tr>
+        <tr>
+          <td>Podcasts, voice notes &amp; pre-ASR cleanup</td>
+          <td><a href="/guides/clean-podcast-voice-recordings">Clean Voice Recordings Guide</a></td>
+          <td><a href="/voice-cleaner">AI Voice Cleaner</a></td>
+          <td>Cleaned <code>.wav</code> audio</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>Why We Publish Detailed Browser AI Guides</h2>
   <div class="info-box">
-    <p>Automated browser AI tools deliver the best results when paired with good input preparation and informed post-processing checks. Each guide above covers real-world preparation steps, file format recommendations, troubleshooting tips, and direct links to launch the corresponding tool on <a href="/">Luumiya Studio</a>.</p>
+    <p><strong>Preparation + Local Execution = Better Results:</strong> Automated browser AI tools deliver their strongest results when paired with clear input preparation, sensible export format choices, and quick manual verification. Each tutorial above walks through real-world steps, quality tips, limitations to watch for, and direct links to launch the corresponding tool on <a href="/">Luumiya Studio</a>—while respecting your privacy with client-side processing as explained in our <a href="/privacy-policy">Privacy Policy</a> and <a href="/disclaimer">Disclaimer</a>.</p>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>Frequently Asked Questions About Creator Guides</h2>
+  <div class="faq-list">
+    <details class="faq-item" open>
+      <summary>Are the workflows in Luumiya Studio guides free and local to my browser?</summary>
+      <p>Yes. Both our guides and our browser-local AI tools are free to use, and media files are processed locally inside your browser rather than uploaded to remote servers.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Which guide should I read first if my recording has heavy background noise?</summary>
+      <p>Start with the <a href="/guides/clean-podcast-voice-recordings">Voice Cleaning Guide</a> to reduce fan hum, rumble, and hiss first, then follow the <a href="/guides/create-srt-subtitles-from-audio">SRT &amp; VTT Subtitle Guide</a> for cleaner speech recognition.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can I suggest a new tutorial topic or report an issue?</summary>
+      <p>Yes. Reach out anytime via our <a href="/contact">Contact page</a> or email <a href="mailto:vaniparveenhindi@gmail.com">vaniparveenhindi@gmail.com</a>.</p>
+    </details>
   </div>
 </section>
 
