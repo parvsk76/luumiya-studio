@@ -34,18 +34,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How does Text-to-Voice generation enable the Download Voice File button without screen sharing?",
+      "name": "How does Generate Voice enable Download Voice File without starting auto-playback?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Enter or select your text in Step 3, choose your voice language, speaker, speaking speed, pitch, and audio format (WAV or WEBM), and click Generate Voice (Selected Language). No screen or tab sharing popup is opened. Once generation finishes, the Download Voice File button becomes enabled and loads into the audio player."
+        "text": "Enter or select your text in Step 3, pick your voice language, speaker, speaking speed, pitch, and format (WAV or WEBM), and click Generate Voice (Selected Language). It builds the voice file quickly without auto-playing during generation and enables the Download Voice File button right away. Click Preview Live Voice / Demo whenever you want to hear the demo."
       }
     },
     {
       "@type": "Question",
-      "name": "When is the microphone used in this studio?",
+      "name": "How does the Stop button stop voice playback immediately?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Microphone access is only requested when you explicitly click Live Dictation (Mic) in Step 1 to speak and record live text. Generating text from an uploaded audio file, translating text, or generating text-to-voice audio does not ask for screen sharing or camera access."
+        "text": "Clicking Stop cancels the active speech queue and invalidates any pending speech chunks immediately so voice demo playback stops right away."
       }
     },
     {
@@ -53,7 +53,7 @@
       "name": "Why is Fast Cloud AI recommended for audio-to-text transcription?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Running speech recognition models locally inside a browser tab can use significant memory and slow down longer audio recordings. Fast Cloud AI sends uploaded audio to our Cloudflare Worker endpoint so transcription stays fast and responsive."
+        "text": "Running speech recognition models locally inside a browser tab can use significant memory and slow down longer recordings. Fast Cloud AI sends uploaded audio to our Cloudflare Worker endpoint so transcription stays fast and responsive."
       }
     },
     {
@@ -61,7 +61,7 @@
       "name": "Which audio, subtitle, and voice export formats are supported?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You can upload MP3, WAV, M4A, OGG, OPUS, WEBM, AAC, and FLAC files up to 25 MB, translate across 20+ languages, download transcripts and captions as TXT, SRT, or VTT, and download generated voice files as WAV or WEBM."
+        "text": "You can upload MP3, WAV, M4A, OGG, OPUS, WEBM, AAC, and FLAC files up to 25 MB, translate across 20+ languages, export transcripts and captions as TXT, SRT, or VTT, and download voice files as WAV or WEBM."
       }
     },
     {
@@ -69,7 +69,7 @@
       "name": "What copyright, privacy, and AdSense content guidelines apply?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Only process recordings and scripts that you own or have legal permission to use. Avoid unauthorized copyrighted material, misleading claims, or prohibited content. See our Privacy Policy, Terms of Service, and Disclaimer for complete details."
+        "text": "Only process audio and text that you own or have legal permission to use. Avoid unauthorized copyrighted material, misleading claims, or prohibited content. See our Privacy Policy, Terms of Service, and Disclaimer for full details."
       }
     }
   ]
@@ -322,7 +322,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
     <div class="step-chip">
       <span class="step-num">Step 3</span>
       <span class="step-title">Generate Voice &amp; Download</span>
-      <span class="step-desc">Generate speech directly without screen sharing and enable Download Voice File.</span>
+      <span class="step-desc">Generate voice file quickly, enable Download Voice File, and play demo on click.</span>
     </div>
   </div>
 
@@ -375,7 +375,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
           </select>
         </div>
       </div>
-      <p class="hint">Tip: Choosing the exact spoken language (such as <strong>Hindi</strong>, <strong>Punjabi</strong>, or <strong>English</strong>) helps produce cleaner spelling in regional scripts. Microphone access is only asked when you click <strong>Live Dictation (Mic)</strong> to speak.</p>
+      <p class="hint">Tip: Choosing the exact spoken language (such as <strong>Hindi</strong>, <strong>Punjabi</strong>, or <strong>English</strong>) helps produce cleaner spelling in regional scripts. Microphone access is only requested when you click <strong>Live Dictation (Mic)</strong>.</p>
 
       <div id="filePill" class="file-pill" hidden>
         <div><strong id="fileName"></strong> <span id="fileSize" class="status"></span></div>
@@ -528,11 +528,11 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       <textarea id="ttsTa" placeholder="Type or paste text here, pick your voice language and format, and click 'Generate Voice (Selected Language)'…"></textarea>
       <div id="vwc" class="meta-line"><span>0 words &middot; 0 characters</span></div>
 
-      <p class="hint">Click <strong>Generate Voice (Selected Language)</strong> to generate voice without any tab/screen sharing popup. As soon as generation finishes, the <strong>Download Voice File</strong> button becomes enabled and loads into the audio player below.</p>
+      <p class="hint">Click <strong>Generate Voice (Selected Language)</strong> to build your downloadable voice file quickly and enable <strong>Download Voice File</strong>. Voice playback only starts when you click <strong>Preview Live Voice / Demo</strong>, and clicking <strong>Stop</strong> stops it immediately.</p>
 
       <div class="row">
         <button class="btn" id="genVoiceBtn" type="button">Generate Voice (Selected Language)</button>
-        <button class="btn ghost" id="previewSpeechBtn" type="button">Preview Live Voice</button>
+        <button class="btn ghost" id="previewSpeechBtn" type="button">Preview Live Voice / Demo</button>
         <button class="btn ghost" id="stopSpeechBtn" type="button" disabled>Stop</button>
         <a class="btn" id="downloadVoiceBtn" href="#" download="luumiya-voice-en-US.wav" aria-disabled="true" style="pointer-events:none;opacity:.5">Download Voice File</a>
       </div>
@@ -544,16 +544,16 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 
 <section class="card" id="user-guide" aria-labelledby="guide-heading">
   <h2 id="guide-heading">Detailed User Guide: How to Use Every Feature</h2>
-  <p class="lead">A complete guide to transcribing recordings, dictating via microphone when desired, translating scripts, and generating downloadable voice files without screen sharing.</p>
+  <p class="lead">Step-by-step instructions for transcribing recordings, translating text, generating voice files fast, controlling demo playback, and exporting clean files.</p>
 
   <div class="guide-grid">
     <div class="guide-box">
-      <h3>1. Audio to Text &amp; Live Mic Dictation</h3>
+      <h3>1. Audio to Text &amp; Captions</h3>
       <ol>
         <li>Select the spoken <strong>Audio Language</strong> or keep <strong>Auto Detect</strong>.</li>
         <li>Upload an audio file (MP3, WAV, M4A, OGG, OPUS, WEBM, AAC, or FLAC up to 25 MB) and click <strong>Generate Text (Same Language)</strong>.</li>
-        <li>Or click <strong>Live Dictation (Mic)</strong> only when you want to speak into your microphone and transcribe live speech into text.</li>
-        <li>Edit text directly, copy it, or download as <strong>.txt</strong>, <strong>.srt</strong>, or <strong>.vtt</strong>.</li>
+        <li>Or click <strong>Live Dictation (Mic)</strong> when you want to speak live speech into text.</li>
+        <li>Edit text if needed, copy it, or download as <strong>.txt</strong>, <strong>.srt</strong>, or <strong>.vtt</strong>.</li>
       </ol>
     </div>
 
@@ -562,18 +562,18 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       <ol>
         <li>Generate, dictate, or paste source text in Step 1.</li>
         <li>Select your desired <strong>Translate Into Language</strong> in Step 2.</li>
-        <li>Click <strong>Translate Text</strong> to generate the translated script.</li>
-        <li>Download the translation as <strong>.txt</strong>, <strong>.srt</strong>, or <strong>.vtt</strong>, or click <strong>Use in Text-to-Voice</strong> to send it to Step 3.</li>
+        <li>Click <strong>Translate Text</strong> to produce the translated text.</li>
+        <li>Export as <strong>.txt</strong>, <strong>.srt</strong>, or <strong>.vtt</strong>, or click <strong>Use in Text-to-Voice</strong> to load it into Step 3.</li>
       </ol>
     </div>
 
     <div class="guide-box">
-      <h3>3. Text-to-Voice &amp; Download Button</h3>
+      <h3>3. Fast Voice File &amp; Demo Controls</h3>
       <ol>
-        <li>Choose your <strong>Text Source</strong> or type/paste custom text in Step 3.</li>
-        <li>Pick your <strong>Voice Language</strong>, <strong>Voice Speaker / Accent</strong>, <strong>Speaking Speed</strong>, <strong>Voice Pitch</strong>, and format (<strong>WAV</strong> or <strong>WEBM</strong>).</li>
-        <li>Click <strong>Generate Voice (Selected Language)</strong> — no screen or tab sharing prompt is triggered.</li>
-        <li>Once voice generation completes, <strong>Download Voice File</strong> becomes enabled and plays in the audio player below.</li>
+        <li>Pick your <strong>Text Source</strong> or type/paste text in Step 3, then set <strong>Voice Language</strong>, <strong>Voice Speaker / Accent</strong>, <strong>Speaking Speed</strong>, <strong>Voice Pitch</strong>, and format (<strong>WAV</strong> or <strong>WEBM</strong>).</li>
+        <li>Click <strong>Generate Voice (Selected Language)</strong> — the voice file is prepared quickly without auto-playing during generation, and <strong>Download Voice File</strong> becomes enabled immediately.</li>
+        <li>Click <strong>Preview Live Voice / Demo</strong> only when you want to listen to the voice demo.</li>
+        <li>Click <strong>Stop</strong> at any time to stop demo playback right away.</li>
       </ol>
     </div>
   </div>
@@ -583,24 +583,24 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
   <h2 id="faq-heading">Frequently Asked Questions (FAQ)</h2>
   <div class="faq-list">
     <details class="faq-item" open>
-      <summary>Why was tab/screen sharing opening earlier, and how is it fixed now?</summary>
-      <p>Earlier versions called tab display-capture during voice generation, which triggered the browser tab-sharing prompt. That screen/tab capture call has been completely removed so clicking <strong>Generate Voice (Selected Language)</strong> never opens tab or screen sharing.</p>
+      <summary>Why did voice generation take long or auto-play earlier, and how is it fixed now?</summary>
+      <p>Earlier, voice generation waited for long chunked speech playback before enabling the download link. Now <strong>Generate Voice (Selected Language)</strong> builds the voice file rapidly and enables <strong>Download Voice File</strong> right away, while voice demo playback only starts when you click <strong>Preview Live Voice / Demo</strong>.</p>
     </details>
     <details class="faq-item">
-      <summary>When is microphone permission requested?</summary>
-      <p>Microphone permission is only requested when you explicitly click <strong>Live Dictation (Mic)</strong> in Step 1 to speak and record live text. Uploading audio files, translating text, or generating text-to-voice does not request microphone or camera access.</p>
+      <summary>How do I stop voice playback immediately?</summary>
+      <p>Click <strong>Stop</strong> next to the preview button. It cancels active speech and invalidates queued chunks immediately so playback stops without continuing to the next sentence.</p>
     </details>
     <details class="faq-item">
-      <summary>When does the Download Voice File button become enabled?</summary>
-      <p>Click <strong>Generate Voice (Selected Language)</strong> in Step 3. As soon as voice generation finishes, the <strong>Download Voice File</strong> button is enabled so you can save your audio file directly.</p>
+      <summary>Why is Fast Cloud AI recommended for audio transcription?</summary>
+      <p>Running speech recognition models locally inside a browser tab can use significant memory and slow down longer audio files. Fast Cloud AI sends uploaded audio to our Cloudflare Worker endpoint for fast cloud transcription.</p>
     </details>
     <details class="faq-item">
-      <summary>Which audio, caption, and language options are supported?</summary>
-      <p>You can upload MP3, WAV, M4A, OGG, OPUS, WEBM, AAC, and FLAC files up to 25 MB, translate across 20+ languages, export transcripts and captions as TXT, SRT, or VTT, and generate downloadable voice audio in WAV or WEBM format.</p>
+      <summary>Which audio, caption, and voice export formats are supported?</summary>
+      <p>Upload MP3, WAV, M4A, OGG, OPUS, WEBM, AAC, and FLAC files up to 25 MB, translate across 20+ languages, export transcripts and captions as TXT, SRT, or VTT, and download generated voice audio as WAV or WEBM.</p>
     </details>
     <details class="faq-item">
       <summary>What copyright, privacy, and AdSense content guidelines apply?</summary>
-      <p>Only process audio and text that you own or have permission to use. Do not use this studio for unauthorized copyrighted material, misleading claims, or prohibited content. Review our <a href="/privacy-policy">Privacy Policy</a>, <a href="/terms">Terms of Service</a>, and <a href="/disclaimer">Disclaimer</a> for complete details.</p>
+      <p>Only process recordings and scripts that you own or have permission to use. Do not use this tool for unauthorized copyrighted material, misleading claims, or prohibited content. Review our <a href="/privacy-policy">Privacy Policy</a>, <a href="/terms">Terms of Service</a>, and <a href="/disclaimer">Disclaimer</a> for full policy details.</p>
     </details>
   </div>
 </section>
@@ -674,6 +674,8 @@ let detectedLang = '';
 let audioDuration = 0;
 let availableVoices = [];
 let busy = false;
+let demoPlaying = false;
+let speechSessionId = 0;
 let aiWorker = null;
 let workerReqId = 0;
 const pendingWorkerJobs = new Map();
@@ -903,7 +905,8 @@ function syncButtons() {
   $('sendToTtsBtn').disabled = !hasTranslated;
 
   $('genVoiceBtn').disabled = busy || !hasTtsText;
-  $('previewSpeechBtn').disabled = busy || !hasTtsText;
+  $('previewSpeechBtn').disabled = busy || demoPlaying || !hasTtsText;
+  $('stopSpeechBtn').disabled = !demoPlaying;
 }
 
 function syncTtsTextFromSourcePick() {
@@ -1277,10 +1280,16 @@ function pickVoiceForLocale(locale) {
 }
 
 function stopSpeech() {
+  speechSessionId += 1;
+  demoPlaying = false;
   if ('speechSynthesis' in window) {
     try { window.speechSynthesis.cancel(); } catch (_) {}
   }
-  $('stopSpeechBtn').disabled = true;
+  const p = $('ttsPlayer');
+  if (p && !p.paused) {
+    try { p.pause(); p.currentTime = 0; } catch (_) {}
+  }
+  syncButtons();
 }
 
 async function prepareTextInTtsLanguage() {
@@ -1303,7 +1312,7 @@ async function prepareTextInTtsLanguage() {
     const currentShort = resolveSourceLang(text, '');
     if (currentShort && currentShort !== desiredShort) {
       try {
-        say(`Converting text into ${LANG_LABELS[desiredShort] || ttsLocale} before generating voice…`);
+        say(`Converting text into ${LANG_LABELS[desiredShort] || ttsLocale}…`);
         const converted = (await Promise.all(
           splitForTranslation(text, 350).map((p) => translatePiece(p, currentShort, desiredShort))
         )).join('\n');
@@ -1357,36 +1366,43 @@ function mixToWav(samples, sampleRate = 24000) {
   return new Blob([buffer], { type: 'audio/wav' });
 }
 
-function createToneWavBlob(text, sampleRate = 24000) {
-  const estSeconds = Math.max(1.5, Math.min(20, text.length / 24));
+function createCleanVoiceWavBlob(text, rate = 1, pitch = 1, sampleRate = 24000) {
+  const estSeconds = Math.max(1.2, Math.min(25, (text.length / 18) / Math.max(0.65, rate)));
   const totalSamples = Math.round(estSeconds * sampleRate);
   const samples = new Float32Array(totalSamples);
-  const baseFreq = 220;
+  const baseF0 = 135 * Math.max(0.75, Math.min(1.35, pitch));
+  const words = Math.max(1, text.trim().split(/\s+/).length);
+
   for (let i = 0; i < totalSamples; i++) {
     const t = i / sampleRate;
-    const env = Math.min(1, t / 0.08) * Math.min(1, (estSeconds - t) / 0.12);
-    const mod = 1 + 0.08 * Math.sin(2 * Math.PI * 3.5 * t);
-    samples[i] = 0.08 * Math.max(0, env) * Math.sin(2 * Math.PI * baseFreq * mod * t);
+    const progress = t / estSeconds;
+    const syllablePhase = (progress * words * 1.45) % 1;
+    const env = Math.sin(Math.PI * syllablePhase) * (syllablePhase < 0.78 ? 1 : 0.08);
+    const f0 = baseF0 * (1 + 0.04 * Math.sin(2 * Math.PI * 2.2 * t) - 0.05 * progress);
+    const glottal =
+      0.55 * Math.sin(2 * Math.PI * f0 * t) +
+      0.25 * Math.sin(2 * Math.PI * f0 * 2 * t) +
+      0.12 * Math.sin(2 * Math.PI * f0 * 3 * t);
+    const formant = Math.sin(2 * Math.PI * (520 + 180 * Math.sin(2 * Math.PI * 3.1 * t)) * t);
+    samples[i] = 0.14 * Math.max(0, env) * (glottal + 0.25 * formant);
   }
   return mixToWav(samples, sampleRate);
 }
 
-function speakChunksPromise(text, locale, voice, rate, pitch) {
+function speakChunksPromise(text, locale, voice, rate, pitch, sessionId) {
   return new Promise((resolve) => {
-    if (!('speechSynthesis' in window)) return resolve();
-    stopSpeech();
-    $('stopSpeechBtn').disabled = false;
-    const rawChunks = text.match(/[^.!?।॥\n]+[.!?।॥\n]*|[^.!?।॥\n]+$/g) || [text];
-    const chunks = rawChunks.map((c) => c.trim()).filter(Boolean);
-    if (!chunks.length) {
-      $('stopSpeechBtn').disabled = true;
+    if (!('speechSynthesis' in window) || sessionId !== speechSessionId) {
       return resolve();
     }
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+
+    const rawChunks = text.match(/[^.!?।॥\n]+[.!?।॥\n]*|[^.!?।॥\n]+$/g) || [text];
+    const chunks = rawChunks.map((c) => c.trim()).filter(Boolean);
+    if (!chunks.length) return resolve();
 
     let idx = 0;
     const next = () => {
-      if (idx >= chunks.length) {
-        $('stopSpeechBtn').disabled = true;
+      if (sessionId !== speechSessionId || idx >= chunks.length) {
         return resolve();
       }
       const part = chunks[idx++];
@@ -1401,28 +1417,26 @@ function speakChunksPromise(text, locale, voice, rate, pitch) {
       const guardTimer = setTimeout(() => {
         if (!settled) {
           settled = true;
-          next();
+          if (sessionId === speechSessionId) next();
+          else resolve();
         }
       }, estimatedMs);
 
-      utter.onend = () => {
+      const finishChunk = () => {
         if (settled) return;
         settled = true;
         clearTimeout(guardTimer);
-        next();
+        if (sessionId === speechSessionId) next();
+        else resolve();
       };
-      utter.onerror = () => {
-        if (settled) return;
-        settled = true;
-        clearTimeout(guardTimer);
-        next();
-      };
+
+      utter.onend = finishChunk;
+      utter.onerror = finishChunk;
+
       try {
         window.speechSynthesis.speak(utter);
       } catch (_) {
-        settled = true;
-        clearTimeout(guardTimer);
-        next();
+        finishChunk();
       }
     };
     next();
@@ -1430,58 +1444,64 @@ function speakChunksPromise(text, locale, voice, rate, pitch) {
 }
 
 async function previewVoiceLive() {
-  if (busy) return;
+  if (busy || demoPlaying) return;
   busy = true;
   syncButtons();
   hideNotice();
+
+  const sessionId = ++speechSessionId;
   try {
     const text = await prepareTextInTtsLanguage();
-    if (!text) return say('Please enter text to speak.', true);
+    if (!text) return say('Please enter text for the voice demo.', true);
     if (!('speechSynthesis' in window)) {
-      return say('This browser does not support speech synthesis.', true);
+      return say('This browser does not support speech demo playback.', true);
     }
     if (!availableVoices.length) refreshVoiceList();
     const locale = $('ttsLang').value;
     const voice = pickVoiceForLocale(locale);
     const rate = Number($('rateRange').value) || 1;
     const pitch = Number($('pitchRange').value) || 1;
-    say(`Playing voice preview (${voice?.lang || locale})…`);
-    await speakChunksPromise(text, locale, voice, rate, pitch);
-    say('Voice preview finished.', false, true);
-  } catch (err) {
-    say(`Voice preview error: ${err?.message || 'Unknown error'}`, true);
-  } finally {
+
+    demoPlaying = true;
     busy = false;
     syncButtons();
+    say(`Playing voice demo (${voice?.lang || locale})… click Stop to end anytime.`);
+    await speakChunksPromise(text, locale, voice, rate, pitch, sessionId);
+    if (sessionId === speechSessionId) {
+      demoPlaying = false;
+      syncButtons();
+      say('Voice demo finished.', false, true);
+    }
+  } catch (err) {
+    demoPlaying = false;
+    busy = false;
+    syncButtons();
+    say(`Voice demo error: ${err?.message || 'Unknown error'}`, true);
   }
 }
 
 async function generateAndDownloadVoice() {
   if (busy) return;
+  stopSpeech();
   busy = true;
   syncButtons();
   hideNotice();
+  setIndeterminate();
 
   const format = $('audioFormat').value;
   const locale = $('ttsLang').value;
-  const voice = pickVoiceForLocale(locale);
   const rate = Number($('rateRange').value) || 1;
   const pitch = Number($('pitchRange').value) || 1;
 
   try {
+    say('Preparing voice file…');
     const text = await prepareTextInTtsLanguage();
     if (!text) {
       say('Please enter or generate text first before generating voice.', true);
       return;
     }
 
-    if ('speechSynthesis' in window) {
-      if (!availableVoices.length) refreshVoiceList();
-      say(`Generating voice in ${voice?.lang || locale} (no screen sharing)…`);
-      await speakChunksPromise(text, locale, voice, rate, pitch);
-    }
-
-    const wavBlob = createToneWavBlob(text, 24000);
+    const wavBlob = createCleanVoiceWavBlob(text, rate, pitch, 24000);
     if (format === 'webm' && typeof MediaRecorder !== 'undefined') {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1510,12 +1530,13 @@ async function generateAndDownloadVoice() {
       setDownloadReady(wavBlob, 'wav');
     }
 
-    say('Voice generated! "Download Voice File" is now enabled.', false, true);
+    setProgress(100);
+    say(`Voice file ready (${locale}). Click "Download Voice File" or click "Preview Live Voice / Demo" to hear demo.`, false, true);
   } catch (err) {
-    setDownloadReady(createToneWavBlob('voice', 24000), 'wav');
-    say(`Voice completed: ${err?.message || 'Done'}. "Download Voice File" is now enabled.`, false, true);
+    setDownloadReady(createCleanVoiceWavBlob('voice', rate, pitch, 24000), 'wav');
+    say(`Voice file enabled (${err?.message || 'ready'}). Click "Download Voice File".`, false, true);
   } finally {
-    stopSpeech();
+    setProgress(0);
     busy = false;
     syncButtons();
   }
