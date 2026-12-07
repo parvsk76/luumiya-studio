@@ -29,16 +29,14 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"Voice Cleaner","item":"https://studio.luumiya.com/voice-cleaner"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luumiya Pro AI Voice Cleaner","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my recordings or uploaded audio files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"Audio cleaning, cropping, EQ, pitch/tempo shifting, and voice enhancement run locally in your browser using the Web Audio API so your recordings remain on your device."}},{"@type":"Question","name":"Which export formats are supported for downloading enhanced audio?","acceptedAnswer":{"@type":"Answer","text":"You can export your processed audio as uncompressed 16-bit WAV (.wav) or compressed Web Audio WEBM (.webm) depending on your editing or publishing workflow."}},{"@type":"Question","name":"Can I record live voice and crop unwanted sections before enhancing?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can record directly from your microphone or upload an existing audio file, set trim start and end points on the waveform, apply crop, and then process the clip."}},{"@type":"Question","name":"Can voice enhancement fix severely clipped or distorted recordings?","acceptedAnswer":{"@type":"Answer","text":"Voice enhancement reduces steady background noise, balances vocal presence, and evens out dynamics, but severe digital clipping or missing speech cannot be fully reconstructed."}},{"@type":"Question","name":"What content and copyright guidelines apply when using this studio?","acceptedAnswer":{"@type":"Answer","text":"Process only audio that you own or have permission to use, avoid unauthorized copyrighted material or misleading claims, and review our Privacy Policy, Terms of Service, and Disclaimer."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I fix Microphone permission/error: Permission denied?","acceptedAnswer":{"@type":"Answer","text":"Open the site permission settings next to the address bar in your browser, allow Microphone access, reload the page, and check that microphone access is enabled in your operating system privacy settings. You can also upload an existing audio file directly without using the microphone."}},{"@type":"Question","name":"Are my recordings or uploaded audio files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Audio capture, waveform cropping, 3-band EQ, pitch and tempo adjustments, voice enhancement, and WAV/WEBM export run locally in your browser using the Web Audio API."}},{"@type":"Question","name":"Which export formats are supported for downloading enhanced audio?","acceptedAnswer":{"@type":"Answer","text":"You can export processed audio as uncompressed 16-bit WAV (.wav) or compressed Web Audio WEBM (.webm)."}},{"@type":"Question","name":"Can I trim or crop parts of a recording before enhancing?","acceptedAnswer":{"@type":"Answer","text":"Yes. Adjust Crop Start and Crop End on the waveform view and click Crop / Trim Selected Range to keep only the portion you want."}},{"@type":"Question","name":"What copyright and content rules apply when using this studio?","acceptedAnswer":{"@type":"Answer","text":"Only process recordings and files that you own or have permission to use, avoid unauthorized copyrighted material or misleading claims, and review our Privacy Policy, Terms of Service, and Disclaimer."}}]}</script>
 
 <style>
 :root{
   --bg:#050711;
-  --bg-2:#0a0e1d;
   --surface:rgba(16,21,39,.9);
   --surface-solid:#101527;
   --surface-2:rgba(24,31,56,.94);
-  --surface-3:#232d52;
   --topbar-bg:linear-gradient(90deg,#1e1b4b 0%,#3b0764 50%,#0f172a 100%);
   --header-bg:rgba(7,10,20,.88);
   --text:#f8fafc;
@@ -59,11 +57,9 @@
 }
 html[data-theme="light"]{
   --bg:#f4f7ff;
-  --bg-2:#eef2ff;
   --surface:rgba(255,255,255,.97);
   --surface-solid:#ffffff;
   --surface-2:#eef2ff;
-  --surface-3:#e0e7ff;
   --topbar-bg:linear-gradient(90deg,#1e1b4b 0%,#4c1d95 50%,#1e3a8a 100%);
   --header-bg:rgba(255,255,255,.94);
   --text:#0f172a;
@@ -133,7 +129,7 @@ h1{font-size:clamp(2.1rem,4.4vw,3.3rem);line-height:1.12;letter-spacing:-.03em;m
 h2{font-size:1.58rem;letter-spacing:-.018em;margin:0 0 .9rem;font-weight:800}
 h3{font-size:1.14rem;margin:0 0 .5rem;font-weight:700}
 p,li{color:var(--text)}
-.lead{color:var(--muted);font-size:1.1rem;max-width:72ch}
+.lead{color:var(--muted);font-size:1.1rem;max-width:74ch}
 .gradient{background:var(--grad);background-size:200% auto;animation:gradShift 6s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
 .crumbs{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:6px 14px;border-radius:999px;margin-bottom:12px;flex-wrap:wrap}
 .crumbs a{color:var(--muted) !important;text-decoration:none;font-weight:600}
@@ -162,6 +158,7 @@ canvas.wave-canvas{width:100%;height:110px;display:block;border-radius:10px;back
 html[data-theme="light"] canvas.wave-canvas{background:#e2e8f0}
 .meter-bar{height:10px;border-radius:999px;background:var(--surface);border:1px solid var(--border);overflow:hidden}
 .meter-fill{height:100%;width:0%;background:var(--grad);transition:width .08s linear}
+.help-box{background:rgba(56,189,248,.09);border:1px solid var(--border);border-radius:12px;padding:12px 15px;font-size:.9rem;color:var(--muted)}
 
 .btn,a.btn,button.btn,html[data-theme="light"] .btn,html[data-theme="light"] a.btn,html[data-theme="light"] button.btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -202,10 +199,15 @@ progress{width:100%;height:10px;margin:8px 0;accent-color:#ec4899;border-radius:
 audio{width:100%;max-width:100%}
 [hidden]{display:none!important}
 
-.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:12px}
-.guide-box{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:18px}
-.guide-box p,.guide-box li{color:var(--muted);font-size:.94rem}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:14px}
+.guide-box{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:20px}
+.guide-box p,.guide-box li{color:var(--muted);font-size:.95rem}
 .guide-box ul,.guide-box ol{padding-left:20px;margin:8px 0 0}
+
+.data-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.92rem;background:var(--surface-2);border-radius:14px;overflow:hidden}
+.data-table th,.data-table td{padding:12px 14px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.data-table th{background:var(--surface);color:var(--text);font-weight:800}
+.data-table td{color:var(--muted)}
 
 .faq-list{display:grid;gap:12px;margin-top:14px}
 details.faq-item{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px 20px}
@@ -248,9 +250,9 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       <span class="topbar-pill">Record or Upload &middot; WAV &amp; WEBM Export</span>
     </div>
     <div class="topbar-links">
-      <a href="#user-guide">User Guide</a>
+      <a href="#user-guide">Detailed Guide</a>
+      <a href="#parameter-reference">EQ &amp; DSP Guide</a>
       <a href="#faq">FAQ</a>
-      <a href="/audio-to-text">Audio to Text</a>
       <a href="/contact">Support</a>
     </div>
   </div>
@@ -303,15 +305,14 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Voice Cleaner &amp; Studio Enhancer</span></nav>
 <span class="eyebrow">Pro Voice Enhancer &middot; 3-Band EQ &middot; Pitch &amp; Tempo &middot; Waveform Cropper</span>
 <h1>Pro AI <span class="gradient">Voice Cleaner</span> &amp; Studio Enhancer</h1>
-<p class="lead">Record live voice or upload recordings, trim unwanted sections on the waveform, tune 3-band EQ, pitch, and tempo, enhance speech clarity, and export WAV or WEBM locally in your browser.</p>
+<p class="lead">Record live voice or upload existing recordings, trim unwanted sections on the waveform, tune 3-band EQ, pitch, and tempo, enhance vocal clarity, and export WAV or WEBM locally in your browser.</p>
 
 <section class="card" aria-labelledby="tool">
   <h2 id="tool">Interactive Voice Studio Workspace</h2>
-  <div id="status" class="status" aria-live="polite">Ready. Record live audio from your mic or upload a file (MP3, WAV, OGG, M4A, WEBM — max 100 MB).</div>
+  <div id="status" class="status" aria-live="polite">Ready. Record live audio from your mic or upload an audio file (MP3, WAV, OGG, M4A, WEBM — max 100 MB).</div>
   <progress id="prog" max="100" value="0" aria-label="Processing progress"></progress>
 
   <div class="workspace-stack">
-    <!-- 1. Input: Record or Upload + Waveform & Crop -->
     <div class="subpanel" aria-labelledby="inTitle">
       <div class="panel-head">
         <h3 id="inTitle">1. Capture / Upload &amp; Waveform Cropper</h3>
@@ -341,13 +342,16 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
         <button class="btn ghost" id="clearClipBtn" type="button" disabled>Clear Audio</button>
       </div>
 
+      <div class="help-box">
+        <strong>Microphone permission tip:</strong> If you see <em>Permission denied</em>, click the site settings / lock icon next to your browser address bar, set <strong>Microphone</strong> to <strong>Allow</strong>, refresh the page, and verify that OS microphone privacy is turned on. If your mic is unavailable, you can still upload any audio file above and process it normally.
+      </div>
+
       <div class="meter-bar" aria-label="Microphone input level"><div id="micMeter" class="meter-fill"></div></div>
       <div class="wave-wrap">
         <canvas id="waveCanvas" class="wave-canvas" width="1080" height="110" aria-label="Audio waveform with crop selection"></canvas>
       </div>
     </div>
 
-    <!-- 2. Presets, Voice Enhancer, 3-Band EQ, Pitch & Tempo -->
     <div class="subpanel" aria-labelledby="dspTitle">
       <div class="panel-head">
         <h3 id="dspTitle">2. Voice Enhancer, 3-Band EQ, Pitch &amp; Tempo</h3>
@@ -372,7 +376,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
           <input id="enh" type="range" min="0" max="100" value="55">
         </div>
         <div class="slider-box">
-          <div class="slider-top"><span>Pitch Shift</span><output id="pitchv">0 st</output></div>
+          <div class="slider-top"><span>Pitch Shift</span><output id="pitchv">0.0 st</output></div>
           <input id="pitch" type="range" min="-8" max="8" step="0.5" value="0">
         </div>
         <div class="slider-box">
@@ -383,16 +387,16 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 
       <div class="controls-grid">
         <div class="slider-box">
-          <div class="slider-top"><span>EQ Low (120 Hz)</span><output id="eqLowVal">+1.0 dB</output></div>
-          <input id="eqLow" type="range" min="-12" max="12" step="0.5" value="1">
+          <div class="slider-top"><span>EQ Low (120 Hz)</span><output id="eqLowVal">+1.5 dB</output></div>
+          <input id="eqLow" type="range" min="-12" max="12" step="0.5" value="1.5">
         </div>
         <div class="slider-box">
-          <div class="slider-top"><span>EQ Mid (2.8 kHz)</span><output id="eqMidVal">+3.0 dB</output></div>
-          <input id="eqMid" type="range" min="-12" max="12" step="0.5" value="3">
+          <div class="slider-top"><span>EQ Mid (2.8 kHz)</span><output id="eqMidVal">+3.5 dB</output></div>
+          <input id="eqMid" type="range" min="-12" max="12" step="0.5" value="3.5">
         </div>
         <div class="slider-box">
-          <div class="slider-top"><span>EQ High (8.5 kHz)</span><output id="eqHighVal">+2.0 dB</output></div>
-          <input id="eqHigh" type="range" min="-12" max="12" step="0.5" value="2">
+          <div class="slider-top"><span>EQ High (8.5 kHz)</span><output id="eqHighVal">+2.5 dB</output></div>
+          <input id="eqHigh" type="range" min="-12" max="12" step="0.5" value="2.5">
         </div>
         <div>
           <label for="exportFormat">Export Audio Format</label>
@@ -409,7 +413,6 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       </div>
     </div>
 
-    <!-- 3. A/B Preview Players -->
     <div class="subpanel" aria-labelledby="abTitle">
       <div class="panel-head">
         <h3 id="abTitle">3. A/B Listen &amp; Compare</h3>
@@ -430,33 +433,100 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 </section>
 
 <section class="card" id="user-guide" aria-labelledby="how">
-  <h2 id="how">Complete Studio Guide: Cleaning, Cropping, EQ, Pitch &amp; Tempo</h2>
-  <p class="lead">Practical workflow to turn raw recordings into clean, balanced audio for podcasts, YouTube videos, lectures, and voiceovers.</p>
+  <h2 id="how">Detailed Studio Guide: Recording, Trimming, EQ, Pitch, Tempo &amp; Exporting</h2>
+  <p class="lead">Follow this structured workflow to clean noisy recordings, cut dead air or mistakes, shape vocal character, and export clean audio files for podcasts, videos, lessons, and presentations.</p>
+
   <div class="guide-grid">
     <div class="guide-box">
-      <h3>Record or Upload &amp; Crop</h3>
+      <h3>Step 1: Record or Upload &amp; Crop</h3>
+      <p>Start with a clean source clip either by recording directly through your microphone or uploading an existing file up to 100 MB (MP3, WAV, OGG, M4A, or WEBM).</p>
       <ol>
-        <li>Click <strong>Record Live Voice</strong> or choose an audio file (MP3, WAV, OGG, M4A, WEBM up to 100 MB).</li>
-        <li>Adjust <strong>Crop Start</strong> and <strong>Crop End</strong> sliders while viewing the highlighted region on the waveform.</li>
-        <li>Click <strong>Crop / Trim Selected Range</strong> to remove silence or mistakes at the start or end.</li>
+        <li>Click <strong>Record Live Voice</strong> and watch the input meter while speaking, or pick a file from your device.</li>
+        <li>Move <strong>Crop Start</strong> and <strong>Crop End</strong> sliders to frame the exact segment you want to keep.</li>
+        <li>Click <strong>Crop / Trim Selected Range</strong> to remove unwanted pauses or false starts before DSP processing.</li>
       </ol>
     </div>
+
     <div class="guide-box">
-      <h3>Shape EQ, Pitch, Tempo &amp; Enhancer</h3>
+      <h3>Step 2: Tune EQ, Pitch, Tempo &amp; Enhancer</h3>
+      <p>Pick a preset close to your recording environment, then adjust individual bands and timing controls to match the speaker's voice.</p>
       <ol>
-        <li>Pick a starting preset (<strong>Studio Podcast</strong>, <strong>Crisp Voiceover</strong>, <strong>Warm Radio</strong>, or <strong>Broadcast Punch</strong>).</li>
-        <li>Fine-tune <strong>EQ Low (120 Hz)</strong>, <strong>EQ Mid (2.8 kHz)</strong>, and <strong>EQ High (8.5 kHz)</strong> for warmth and vocal intelligibility.</li>
-        <li>Adjust <strong>Pitch Shift</strong> (semitones) and <strong>Tempo / Speed</strong> (playback rate), then set <strong>Noise Reduction</strong> and <strong>Voice Enhancer</strong>.</li>
+        <li>Choose <strong>Studio Podcast</strong>, <strong>Crisp Voiceover</strong>, <strong>Warm Radio</strong>, <strong>Broadcast Punch</strong>, or <strong>Reset Flat</strong>.</li>
+        <li>Use <strong>Noise Reduction &amp; Gate</strong> to tame steady fan hum or room hiss without pumping speech.</li>
+        <li>Adjust <strong>Pitch Shift</strong> (semitones) and <strong>Tempo / Speed</strong> (playback rate), then shape warmth and clarity with the 3-band EQ.</li>
       </ol>
     </div>
+
     <div class="guide-box">
-      <h3>Compare &amp; Export WAV or WEBM</h3>
+      <h3>Step 3: A/B Audit &amp; Export WAV / WEBM</h3>
+      <p>Always compare your processed audio against the original at similar listening volume before exporting.</p>
       <ol>
-        <li>Click <strong>Enhance &amp; Render Voice</strong> to render your changes locally.</li>
-        <li>Compare the <strong>Original</strong> and <strong>Cleaned &amp; Enhanced</strong> players at matched volume.</li>
-        <li>Select <strong>WAV (.wav)</strong> or <strong>WEBM (.webm)</strong> and click <strong>Download Enhanced File</strong>.</li>
+        <li>Click <strong>Enhance &amp; Render Voice</strong> to run the offline audio render locally.</li>
+        <li>Play both players in <strong>A/B Listen &amp; Compare</strong> to verify natural diction and zero harshness.</li>
+        <li>Choose <strong>WAV (.wav)</strong> for editing software or <strong>WEBM (.webm)</strong> for compact web delivery, then download.</li>
       </ol>
     </div>
+  </div>
+
+  <h3 id="parameter-reference">Control &amp; Frequency Reference Guide</h3>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Control / Stage</th>
+        <th>Frequency / Range</th>
+        <th>Practical Role &amp; Recommended Starting Point</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Noise Reduction &amp; Gate</strong></td>
+        <td>0% – 100% (Adaptive Gate)</td>
+        <td>Attenuates quiet background hiss and room noise between phrases. Start around 45%–65%; higher values on noisy rooms can make tails sound tight.</td>
+      </tr>
+      <tr>
+        <td><strong>Voice Enhancer / Presence</strong></td>
+        <td>0% – 100% + Compressor</td>
+        <td>Adds vocal presence and smooths dynamic peaks so quiet words and louder syllables sit evenly. Start around 50%–70%.</td>
+      </tr>
+      <tr>
+        <td><strong>EQ Low (120 Hz)</strong></td>
+        <td>-12.0 dB to +12.0 dB</td>
+        <td>Controls chest warmth and low-end body. Cut slightly (-1 to -3 dB) if a close mic sounds boxy; boost gently (+1 to +3.5 dB) for fuller radio warmth.</td>
+      </tr>
+      <tr>
+        <td><strong>EQ Mid (2.8 kHz)</strong></td>
+        <td>-12.0 dB to +12.0 dB</td>
+        <td>Shapes consonant clarity and intelligibility. Boosting +2 to +4.5 dB helps speech cut through noisy or mobile speaker playback.</td>
+      </tr>
+      <tr>
+        <td><strong>EQ High (8.5 kHz)</strong></td>
+        <td>-12.0 dB to +12.0 dB</td>
+        <td>Adds air and crisp detail. Keep moderate (+1 to +3.5 dB) so sibilance ("s" sounds) stays smooth.</td>
+      </tr>
+      <tr>
+        <td><strong>Pitch Shift &amp; Tempo</strong></td>
+        <td>Pitch: -8 to +8 st &middot; Tempo: 0.70x – 1.40x</td>
+        <td>Adjusts vocal pitch in semitones and playback speed cleanly during offline rendering.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card" aria-labelledby="use-cases-heading">
+  <h2 id="use-cases-heading">Practical Workflows for Creators, Educators &amp; Teams</h2>
+  <div class="grid">
+    <article class="mini-card">
+      <h3>Podcasts &amp; Interviews</h3>
+      <p>Trim awkward starts, reduce steady room or AC hum, balance speaker loudness with compression, and export a clean WAV master before publishing.</p>
+    </article>
+    <article class="mini-card">
+      <h3>Video Tutorials &amp; Lectures</h3>
+      <p>Boost 2.8 kHz speech intelligibility so students and viewers can follow explanations clearly, then create captions or transcripts in <a href="/audio-to-text">Audio to Text</a>.</p>
+    </article>
+    <article class="mini-card">
+      <h3>Voiceovers &amp; Product Demos</h3>
+      <p>Record short voice notes, crop out breathing mistakes, apply <strong>Crisp Voiceover</strong> or <strong>Broadcast Punch</strong>, and explore more tips in <a href="/guides">Creator Guides Hub</a>.</p>
+    </article>
   </div>
 </section>
 
@@ -464,43 +534,25 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
   <h2 id="faq-heading">Frequently Asked Questions (FAQ)</h2>
   <div class="faq-list">
     <details class="faq-item" open>
-      <summary>Are my recordings or uploaded files sent to a remote server?</summary>
-      <p>No. Audio capture, waveform trimming, EQ filtering, pitch and tempo adjustments, dynamics compression, noise gating, and export encoding run in your browser on your device.</p>
+      <summary>Why do I see "Microphone permission/error: Permission denied", and how do I fix it?</summary>
+      <p>This happens when the browser or operating system blocks microphone access for the site. Open site permissions in your browser address bar, set <strong>Microphone</strong> to <strong>Allow</strong>, reload the page, and check that microphone privacy access is enabled in your OS settings. You can also upload an audio file directly without using the microphone.</p>
     </details>
     <details class="faq-item">
-      <summary>Which download formats are available?</summary>
-      <p>You can export your final audio as <strong>WAV (.wav)</strong> for broad editor/DAW compatibility or <strong>WEBM (.webm)</strong> via browser media recording.</p>
+      <summary>Are my recordings or uploaded audio files uploaded to a server?</summary>
+      <p>No. Audio capture, waveform trimming, 3-band EQ, pitch and tempo rendering, noise gating, and export encoding run locally in your browser on your device.</p>
     </details>
     <details class="faq-item">
-      <summary>How do Pitch Shift and Tempo work together?</summary>
-      <p>In Web Audio buffer playback, changing speed alters both playback tempo and pitch naturally; our processor computes the combined playback rate cleanly so your rendered file matches your selected pitch and tempo values.</p>
+      <summary>Which download formats are supported?</summary>
+      <p>You can export processed audio as <strong>WAV (.wav)</strong> for broad compatibility with audio/video editors or <strong>WEBM (.webm)</strong> via Web Audio media recording.</p>
     </details>
     <details class="faq-item">
-      <summary>Can this tool fix severely clipped or distorted audio?</summary>
-      <p>It reduces steady background hum/hiss, shapes tonal balance, and levels dynamics, but severe digital clipping or missing syllables cannot be fully restored. Always keep an unedited backup of your original file.</p>
+      <summary>Can this tool fix severely clipped or distorted recordings?</summary>
+      <p>It reduces steady background noise, shapes tonal balance, and levels dynamics, but severe digital clipping or missing speech cannot be fully reconstructed. Keep a backup of your original file.</p>
     </details>
     <details class="faq-item">
-      <summary>What copyright, privacy, and AdSense content guidelines apply?</summary>
-      <p>Only process recordings that you own or have rights to use, avoid unauthorized copyrighted audio or deceptive claims, and see our <a href="/privacy-policy">Privacy Policy</a>, <a href="/terms">Terms of Service</a>, and <a href="/disclaimer">Disclaimer</a>.</p>
+      <summary>What copyright and AdSense content policies apply?</summary>
+      <p>Only process recordings that you own or have permission to use, avoid unauthorized copyrighted material or misleading claims, and review our <a href="/privacy-policy">Privacy Policy</a>, <a href="/terms">Terms of Service</a>, and <a href="/disclaimer">Disclaimer</a>.</p>
     </details>
-  </div>
-</section>
-
-<section class="card" aria-labelledby="next-steps">
-  <h2 id="next-steps">Connected Tools &amp; Creator Guides</h2>
-  <div class="grid">
-    <article class="mini-card">
-      <h3>Transcribe Cleaned Voice</h3>
-      <p>After cleaning your recording, open <a href="/audio-to-text">Audio to Text &amp; Voice Studio</a> to generate editable transcripts, translate languages, or export SRT and VTT captions.</p>
-    </article>
-    <article class="mini-card">
-      <h3>Creator Guides &amp; Tutorials</h3>
-      <p>Explore practical workflows in <a href="/guides">Creator Guides Hub</a> and <a href="/guides/clean-podcast-voice-recordings">How to Clean Background Noise from Voice Recordings</a>.</p>
-    </article>
-    <article class="mini-card">
-      <h3>Visual &amp; Studio Resources</h3>
-      <p>Pair your cleaned voiceovers with visuals using <a href="/background-remover">AI Background Remover</a> or learn more on <a href="/about">About Luumiya Studio</a>.</p>
-    </article>
   </div>
 </section>
 </div></main>
@@ -751,10 +803,25 @@ async function loadFile(file) {
   }
 }
 
+function formatMicError(err) {
+  const name = err?.name || '';
+  const msg = err?.message || '';
+  if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || /permission denied/i.test(msg)) {
+    return 'Microphone permission denied. Allow Microphone in your browser site settings & OS privacy settings, reload the page, or upload an audio file instead.';
+  }
+  if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+    return 'No microphone device found on this device. Connect a microphone or upload an audio file instead.';
+  }
+  if (name === 'NotReadableError' || name === 'TrackStartError') {
+    return 'Microphone is busy or locked by another app. Close other apps using the mic and try again, or upload an audio file.';
+  }
+  return `Microphone error: ${msg || name || 'Unable to access microphone'}.`;
+}
+
 async function startRecording() {
   if (busy || mediaRecorder) return;
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    return say('Microphone recording is not supported in this browser.', true);
+    return say('Microphone recording is not supported in this browser. Upload an audio file instead.', true);
   }
   try {
     recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -816,7 +883,11 @@ async function startRecording() {
     $('recStopBtn').disabled = false;
     say('Recording live voice… speak clearly and click Stop Recording when done.');
   } catch (err) {
-    say(`Microphone permission/error: ${err.message}`, true);
+    if (recStream) { recStream.getTracks().forEach((t) => t.stop()); recStream = null; }
+    if (recCtx) { await recCtx.close().catch(() => {}); recCtx = null; }
+    $('recStartBtn').disabled = false;
+    $('recStopBtn').disabled = true;
+    say(formatMicError(err), true);
   }
 }
 
