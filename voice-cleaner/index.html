@@ -4,6 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free AI Voice Cleaner & Podcast Audio Enhancer — Remove Background Noise | Luumiya Studio</title>
 <meta name="description" content="Remove background hiss, fan hum, and room rumble from voice recordings locally in your browser and export uncompressed 16-bit WAV.">
+<meta name="keywords" content="AI voice cleaner, remove background noise browser, podcast audio enhancer, noise gate WAV, offline voice denoiser">
+<meta name="author" content="Parveen Kumar">
 <link rel="canonical" href="https://studio.luumiya.com/voice-cleaner">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:title" content="Free AI Voice Cleaner & Podcast Audio Enhancer — Remove Background Noise | Luumiya Studio">
@@ -209,43 +211,6 @@ p,li{color:var(--text)}
 }
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 0 rgba(56,189,248,.7);animation:pulseDot 2s infinite}
 
-/* Hero */
-.hero{position:relative;isolation:isolate;padding:32px 0 42px;border-bottom:1px solid var(--border);margin-bottom:14px}
-.hero-grid{display:grid;grid-template-columns:1.2fr .9fr;gap:30px;align-items:center}
-.hero .lead{margin-bottom:24px}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.trust{display:flex;gap:10px 18px;flex-wrap:wrap;list-style:none;padding:0;margin:24px 0 0;color:var(--muted);font-size:.9rem;font-weight:600}
-.trust li{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);padding:5px 12px;border-radius:999px}
-.trust li::before{content:"✦";color:#ec4899;font-weight:800}
-
-.hero-panel{
-  position:relative;background:var(--surface);backdrop-filter:blur(16px);
-  border:1px solid var(--border-strong);border-radius:22px;padding:24px;
-  box-shadow:var(--shadow),var(--glow);animation:floatCard 6s ease-in-out infinite;
-}
-.hero-panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
-.hero-panel-title{font-weight:800;font-size:1rem;margin:0;display:flex;align-items:center;gap:8px}
-.win-dots{display:inline-flex;gap:5px}
-.win-dots i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.win-dots i:nth-child(1){background:#fb7185}
-.win-dots i:nth-child(2){background:#fbbf24}
-.win-dots i:nth-child(3){background:#34d399}
-.hero-panel-tag{font-size:.74rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--grad);color:#ffffff;letter-spacing:.03em}
-.mini-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.mini-item{
-  display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:14px;
-  background:var(--surface-2);border:1px solid var(--border);text-decoration:none;color:var(--text) !important;
-  transition:all .28s var(--ease);
-}
-.mini-item:hover{transform:translateX(5px);border-color:#ec4899;box-shadow:0 10px 25px -12px rgba(236,72,153,.4)}
-.mini-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex-shrink:0}
-.mini-icon svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2.1}
-.mini-icon.c1{background:var(--grad-cyan)}
-.mini-icon.c2{background:var(--grad-pink)}
-.mini-icon.c3{background:var(--grad-emerald)}
-.mini-item strong{display:block;font-size:.95rem;line-height:1.25}
-.mini-item span{display:block;font-size:.82rem;color:var(--muted);margin-top:2px}
-
 .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin:2.8rem 0 1.2rem}
 .sec-head h2{margin:0}
 .sec-sub{color:var(--muted);font-size:.94rem;margin:0}
@@ -261,54 +226,11 @@ p,li{color:var(--text)}
 .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);opacity:.78;transition:opacity .3s}
 .card:hover{transform:translateY(-5px);border-color:var(--border-strong);box-shadow:var(--shadow),var(--glow)}
 .card:hover::before{opacity:1}
-.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.card-pill{font-size:.75rem;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--surface-2);color:var(--text);border:1px solid var(--border-strong)}
-.card h3{margin-top:16px}
+.card h3{margin-top:12px}
 .card h3 a{color:var(--text) !important;text-decoration:none}
 .card h3 a:hover{color:#38bdf8 !important}
 html[data-theme="light"] .card h3 a:hover{color:#4f46e5 !important}
-.card p{color:var(--muted);margin:.4rem 0 1.1rem}
-
-.more{font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;color:#38bdf8 !important}
-html[data-theme="light"] .more{color:#4f46e5 !important}
-.more::after{content:"→";transition:transform .25s var(--ease)}
-.more:hover::after{transform:translateX(5px)}
-
-.icon{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;box-shadow:0 12px 24px -10px rgba(99,102,241,.65)}
-.icon.ic-cyan{background:var(--grad-cyan)}
-.icon.ic-pink{background:var(--grad-pink)}
-.icon.ic-emerald{background:var(--grad-emerald)}
-.icon.ic-violet{background:var(--grad-violet)}
-.icon svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-
-.info-box{
-  background:linear-gradient(135deg,rgba(56,189,248,.10),rgba(236,72,153,.10));
-  border:1px solid var(--border-strong);border-left:4px solid #ec4899;
-  border-radius:var(--radius);padding:22px 26px;box-shadow:var(--shadow);margin:18px 0;
-}
-.info-box p:last-child{margin-bottom:0}
-
-/* Article / Guide Editorial Layout */
-.article-shell{
-  display:grid;grid-template-columns:1fr 310px;gap:28px;align-items:start;margin-top:16px;
-}
-.article-body{
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-  padding:32px;box-shadow:var(--shadow);
-}
-.article-body h2:first-of-type{margin-top:1.4rem}
-.article-meta{
-  display:flex;gap:14px;flex-wrap:wrap;font-size:.86rem;color:var(--muted);
-  padding:12px 0 18px;border-bottom:1px solid var(--border);margin-bottom:20px;
-}
-.article-sidebar{position:sticky;top:86px;display:grid;gap:18px}
-.side-box{
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);
-  padding:20px;box-shadow:var(--shadow);
-}
-.side-box h3{margin:0 0 10px;font-size:1rem}
-.side-box ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:.9rem}
-.side-box a{text-decoration:none;font-weight:600}
+.card p{color:var(--muted);margin:.4rem 0 .8rem}
 
 /* Interactive Accordion FAQ */
 .faq-list{display:grid;gap:12px;margin-top:14px}
@@ -355,32 +277,19 @@ details.faq-item p{margin:12px 0 2px;color:var(--muted);font-size:.96rem}
 
 /* Tool Controls & Forms */
 label{display:block;font-weight:700;margin:14px 0 6px;font-size:.95rem}
+output{font-weight:800;color:#38bdf8}
+html[data-theme="light"] output{color:#4338ca}
 input,select,textarea{
   font:inherit;padding:11px 14px;border-radius:11px;border:1px solid var(--border-strong);
   background:var(--surface-2);color:var(--text);width:100%;max-width:460px;transition:border-color .2s,box-shadow .2s;
 }
 input:focus,select:focus,textarea:focus{outline:none;border-color:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.22)}
 input[type=range]{padding:0;accent-color:#ec4899;max-width:100%}
-textarea{max-width:100%;min-height:165px}
-progress{width:100%;height:10px;margin:14px 0;accent-color:#ec4899;border-radius:999px}
-.dropzone{
-  border:2px dashed var(--border-strong);border-radius:var(--radius);padding:36px 22px;text-align:center;
-  background:linear-gradient(135deg,rgba(56,189,248,.06),rgba(236,72,153,.06));transition:all .25s var(--ease);
-}
-.dropzone:hover,.dropzone.over{border-color:#ec4899;background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(236,72,153,.14));transform:scale(1.01)}
-.dropzone label{margin-top:0}
 .status{min-height:1.5em;margin:10px 0;color:var(--muted);font-size:.94rem}
 .error{color:var(--danger);font-weight:700}
 .preview{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
 .preview figure{margin:0;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:14px}
 .preview figcaption{font-weight:700;margin-bottom:10px;color:var(--muted);font-size:.9rem}
-.preview img{border-radius:10px;display:block;max-width:100%;height:auto}
-.stage{border-radius:10px;padding:10px;min-height:120px}
-.checker{
-  background-color:#e5e7eb;
-  background-image:linear-gradient(45deg,#c7cbd3 25%,transparent 25%),linear-gradient(-45deg,#c7cbd3 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#c7cbd3 75%),linear-gradient(-45deg,transparent 75%,#c7cbd3 75%);
-  background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;
-}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:16px}
 audio{width:100%;max-width:100%}
 section.card{margin-top:12px}
@@ -405,21 +314,11 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 /* Animations */
 @keyframes gradShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @keyframes orbFloat{0%{transform:translate(0,0) scale(1)}100%{transform:translate(40px,30px) scale(1.12)}}
-@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-
-.hero-copy>*{animation:fadeUp .75s var(--ease) both}
-.hero-copy>*:nth-child(2){animation-delay:.08s}
-.hero-copy>*:nth-child(3){animation-delay:.16s}
-.hero-copy>*:nth-child(4){animation-delay:.24s}
-.hero-copy>*:nth-child(5){animation-delay:.32s}
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
 .js .reveal.in{opacity:1;transform:none}
 
 @media (max-width:960px){
-  .hero-grid,.article-shell{grid-template-columns:1fr}
-  .article-sidebar{position:static}
   .footer-top{grid-template-columns:1fr 1fr}
 }
 @media (max-width:880px){
@@ -429,9 +328,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 }
 @media (max-width:640px){
   .preview{grid-template-columns:1fr}
-  .hero{padding-top:24px}
   h1{font-size:1.95rem}
-  .article-body{padding:22px}
   .footer-top{grid-template-columns:1fr;gap:22px;padding:32px 0 24px}
 }
 @media (prefers-reduced-motion: reduce){
@@ -485,6 +382,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 </header>
 <main id="main-content"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Voice Cleaner</span></nav>
+<span class="eyebrow">Web Audio DSP &middot; Zero Server Uploads</span>
 <h1>AI Voice Cleaner &amp; Podcast Enhancer</h1>
 <p class="lead">Reduce background hiss and rumble, add vocal clarity, and compare the original with the cleaned version.</p>
 <section class="card" aria-labelledby="tool"><h2 id="tool">Clean your recording</h2>
@@ -500,8 +398,8 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 <a class="btn ghost" id="dl" hidden download="luumiya-cleaned.wav">Download .wav</a>
 </div>
 <div class="preview">
-<figure><figcaption>Original</figcaption><audio id="orig" controls></audio></figure>
-<figure><figcaption>Cleaned</figcaption><audio id="clean" controls></audio></figure>
+<figure><figcaption>Original</figcaption><audio id="orig" controls preload="metadata"></audio></figure>
+<figure><figcaption>Cleaned</figcaption><audio id="clean" controls preload="metadata"></audio></figure>
 </div></section>
 <section class="reveal" aria-labelledby="how"><h2 id="how">How to use the voice cleaner</h2>
 <ol>
@@ -533,7 +431,25 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 <li>Cleaning cannot repair clipping, heavy distortion or missing words. Re-record if the original is badly damaged.</li>
 <li>Keep your original file. Export the final audio only after you are satisfied with the comparison.</li>
 </ul></section>
-<section class="reveal" aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2><h3>Are my recordings uploaded anywhere?</h3><p>No. Cleaning runs in your browser, so your recordings stay on your device.</p><h3>What does the cleaned file download as?</h3><p>The cleaned audio downloads as a 16-bit WAV file.</p><h3>How strong is the noise reduction?</h3><p>It is a lightweight browser process. It works best on steady background noise such as fans and hum, and less well on sudden noises.</p><h3>Can it fix a bad recording?</h3><p>It can reduce noise and improve clarity, but it cannot repair severe clipping, heavy distortion or missing speech.</p></section>
+<section class="reveal" aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2>
+<div class="faq-list">
+  <details class="faq-item" open>
+    <summary>Are my recordings uploaded anywhere?</summary>
+    <p>No. Cleaning runs in your browser, so your recordings stay on your device.</p>
+  </details>
+  <details class="faq-item">
+    <summary>What does the cleaned file download as?</summary>
+    <p>The cleaned audio downloads as a 16-bit WAV file.</p>
+  </details>
+  <details class="faq-item">
+    <summary>How strong is the noise reduction?</summary>
+    <p>It is a lightweight browser process. It works best on steady background noise such as fans and hum, and less well on sudden noises.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Can it fix a bad recording?</summary>
+    <p>It can reduce noise and improve clarity, but it cannot repair severe clipping, heavy distortion or missing speech.</p>
+  </details>
+</div></section>
 <div class="ad-slot" aria-hidden="true"></div>
 
 <section class="reveal">
@@ -609,29 +525,42 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     </div>
   </div>
 </footer>
-<script type="module">const $ = (id) => document.getElementById(id);
-let src = null, cleanedUrl = null;
+<script type="module">
+const $ = (id) => document.getElementById(id);
+let src = null, origUrl = null, cleanedUrl = null;
 const say = (m, err = false) => { $('status').textContent = m; $('status').classList.toggle('error', err); };
 
 ['nr', 'clar'].forEach((id) => $(id).addEventListener('input', () => ($(id + 'v').textContent = $(id).value)));
 $('file').addEventListener('change', (e) => load(e.target.files[0]));
 $('go').addEventListener('click', clean);
+window.addEventListener('pagehide', () => {
+  if (origUrl) URL.revokeObjectURL(origUrl);
+  if (cleanedUrl) URL.revokeObjectURL(cleanedUrl);
+});
 
 async function load(file) {
   if (!file) return;
-  if (!/\.(mp3|wav|ogg|m4a)$/i.test(file.name)) return say('Please choose an MP3, WAV, OGG or M4A file.', true);
+  const validExt = /\.(mp3|wav|ogg|m4a)$/i.test(file.name);
+  const validMime = /^audio\//i.test(file.type || '');
+  if (!validExt && !validMime) return say('Please choose an MP3, WAV, OGG or M4A file.', true);
   if (file.size > 100 * 1024 * 1024) return say('This file is larger than 100 MB. Please choose a shorter recording.', true);
-  $('orig').src = URL.createObjectURL(file);
+  if (origUrl) URL.revokeObjectURL(origUrl);
+  origUrl = URL.createObjectURL(file);
+  $('orig').src = origUrl;
   $('go').disabled = true;
+  src = null;
+  let ctx = null;
   try {
-    const ctx = new AudioContext();
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    ctx = new AudioCtx();
     src = await ctx.decodeAudioData(await file.arrayBuffer());
-    await ctx.close();
     $('go').disabled = false;
     say('Ready. Adjust the sliders, then press Clean voice.');
   } catch (err) {
     console.error(err);
     say('This file could not be decoded. Try another format or re-export it.', true);
+  } finally {
+    if (ctx) await ctx.close().catch(() => {});
   }
 }
 
@@ -641,7 +570,8 @@ async function clean() {
   say('Cleaning on your device…');
   const nr = $('nr').value / 100, clar = $('clar').value / 100;
   try {
-    const off = new OfflineAudioContext(src.numberOfChannels, src.length, src.sampleRate);
+    const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const off = new OfflineCtx(src.numberOfChannels, src.length, src.sampleRate);
     const node = off.createBufferSource();
     node.buffer = src;
     const hp = off.createBiquadFilter();
@@ -671,13 +601,19 @@ async function clean() {
 function gate(buf, nr) {
   const sr = buf.sampleRate, n = buf.length, ch = buf.numberOfChannels;
   const out = new AudioBuffer({ length: n, numberOfChannels: ch, sampleRate: sr });
-  const frame = Math.round(0.02 * sr);
+  const frame = Math.max(1, Math.round(0.02 * sr));
   const data = [...Array(ch)].map((_, c) => buf.getChannelData(c));
   const rms = [];
   for (let f = 0; f * frame < n; f++) {
-    let s = 0; const end = Math.min(n, (f + 1) * frame);
-    for (let i = f * frame; i < end; i++) s += data[0][i] * data[0][i];
-    rms.push(Math.sqrt(s / (end - f * frame)));
+    let peakSq = 0;
+    const end = Math.min(n, (f + 1) * frame);
+    for (let c = 0; c < ch; c++) {
+      let s = 0;
+      for (let i = f * frame; i < end; i++) s += data[c][i] * data[c][i];
+      const meanSq = s / (end - f * frame);
+      if (meanSq > peakSq) peakSq = meanSq;
+    }
+    rms.push(Math.sqrt(peakSq));
   }
   const sorted = [...rms].sort((a, b) => a - b);
   const floor = sorted[Math.floor(sorted.length * 0.1)] || 0;
