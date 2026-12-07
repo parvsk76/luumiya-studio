@@ -452,7 +452,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 <div class="row">
 <div><label for="bg">Background</label>
 <select id="bg"><option value="transparent">Transparent</option><option value="#ffffff">White</option><option value="#1e293b">Slate</option><option value="#fde68a">Soft yellow</option><option value="#bfdbfe">Sky blue</option></select></div>
-<label class="speed-opt"><input id="fastMode" type="checkbox" checked> Turbo mode (auto-resize &gt; 768px for fast runs)</label>
+<label class="speed-opt"><input id="fastMode" type="checkbox" checked> Fast mode (512px max side for quicker runs)</label>
 <button class="btn" id="dl" type="button" disabled>Download PNG</button>
 </div>
 <div class="preview">
@@ -608,7 +608,7 @@ const status = $('status'), prog = $('prog'), dz = $('dz'), out = $('out'), befo
 const fileInfo = $('fileInfo'), fileNameEl = $('fileName'), fileMetaEl = $('fileMeta'), removeImgBtn = $('removeImg'), fastModeEl = $('fastMode');
 const resultLoader = $('resultLoader'), loaderTitle = $('loaderTitle'), loaderSub = $('loaderSub');
 
-let beforeUrl = null, resultUrl = null, hfSegmenter = null, imglyRemover = null;
+let beforeUrl = null, resultUrl = null, hfSegmenter = null;
 let baseName = 'luumiya-background-removed', busy = false, jobId = 0, timerId = null;
 
 const say = (msg, isError = false) => { status.textContent = msg; status.classList.toggle('error', isError); };
@@ -645,8 +645,8 @@ async function inspectImage(file) {
   }
 }
 
-async function maybeDownscaleForSpeed(file, maxDim = 768) {
-  if (!fastModeEl?.checked) return file;
+async function resizeForSpeed(file) {
+  const maxDim = fastModeEl?.checked ? 512 : 768;
   const url = URL.createObjectURL(file);
   try {
     const img = new Image();
@@ -660,9 +660,9 @@ async function maybeDownscaleForSpeed(file, maxDim = 768) {
     canvas.height = Math.max(1, Math.round(h * scale));
     const ctx = canvas.getContext('2d');
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
+    ctx.imageSmoothingQuality = 'medium';
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    const resizedBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.9));
+    const resizedBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.88));
     return resizedBlob || file;
   } finally {
     URL.revokeObjectURL(url);
@@ -695,7 +695,7 @@ async function removeWithTransformers(file, currentJob) {
     env.backends.onnx.wasm.numThreads = 1;
     env.backends.onnx.wasm.proxy = false;
   }
-  hfSegmenter ??= await pipeline('image-segmentation', 'Xenova/modnet', {
+  hfSegmenter ??= await pipeline('image-segmentation', 'Xenova/rmbg-1.4', {
     device: 'wasm',
     dtype: 'q8',
     progress_callback: (p) => {
@@ -704,8 +704,8 @@ async function removeWithTransformers(file, currentJob) {
         prog.max = 100;
         prog.value = Math.max(prog.value, Math.min(85, Math.round(p.progress)));
       }
-      loaderTitle.textContent = 'Loading fast AI model…';
-      say('Loading fast AI model…');
+      loaderTitle.textContent = 'Loading AI model…';
+      say('Loading local AI model…');
     },
   });
 
@@ -715,7 +715,7 @@ async function removeWithTransformers(file, currentJob) {
     if (currentJob !== jobId) return null;
     loaderTitle.textContent = 'Removing background…';
     say('Removing background on your device…');
-    prog.value = Math.max(prog.value, 88);
+    prog.value = Math.max(prog.value, 90);
     const segResults = await hfSegmenter(image);
     if (currentJob !== jobId) return null;
 
@@ -746,33 +746,6 @@ async function removeWithTransformers(file, currentJob) {
   } finally {
     URL.revokeObjectURL(fileUrl);
   }
-}
-
-async function removeWithImglyFallback(file, currentJob, startedAt) {
-  if (!imglyRemover) {
-    try {
-      const mod = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm');
-      imglyRemover = mod.removeBackground || mod.default;
-    } catch {
-      const mod = await import('https://esm.sh/@imgly/background-removal@1.5.5?bundle');
-      imglyRemover = mod.removeBackground || mod.default;
-    }
-  }
-  return imglyRemover(file, {
-    debug: false,
-    model: 'isnet_quint8',
-    output: { format: 'image/png', quality: 0.9 },
-    onnxruntime: { numThreads: 1, simd: true },
-    progress: (_key, current, total) => {
-      if (currentJob !== jobId) return;
-      if (total > 0) {
-        prog.max = total;
-        prog.value = Math.max(prog.value, current);
-      }
-      const elapsed = ((performance.now() - startedAt) / 1000).toFixed(1);
-      say(`Processing on your device… (${elapsed}s)`);
-    },
-  });
 }
 
 $('file').addEventListener('change', (e) => {
@@ -837,21 +810,13 @@ async function handle(file) {
   startElapsedTimer(startedAt, currentJob);
 
   try {
-    say('Optimizing image & running fast local background removal…');
-    const inputForModel = await maybeDownscaleForSpeed(file, 768);
+    say('Optimizing image & removing background locally…');
+    const inputForModel = await resizeForSpeed(file);
     if (currentJob !== jobId) return;
 
-    let blob;
-    try {
-      blob = await removeWithTransformers(inputForModel, currentJob);
-    } catch (fastErr) {
-      if (currentJob !== jobId) return;
-      console.warn('Fast segmenter unavailable, trying backup model:', fastErr);
-      loaderTitle.textContent = 'Running backup model…';
-      blob = await removeWithImglyFallback(inputForModel, currentJob, startedAt);
-    }
-
+    const blob = await removeWithTransformers(inputForModel, currentJob);
     if (!blob || currentJob !== jobId) return;
+
     resultUrl = URL.createObjectURL(blob);
     out.src = resultUrl;
     prog.max = 100;
