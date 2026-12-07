@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fast Pro AI Voice Cleaner, Track Cutter, Zoom, EQ, Pitch &amp; Tempo | Luumiya Studio</title>
-<meta name="description" content="Cut any part of an audio track including mid-clip, zoom into the waveform, live-test Normalize, Pitch, Tempo, EQ and Voice Enhancer with Play or Space/Enter, and render WAV or WEBM locally.">
+<meta name="description" content="Cut any part of an audio track including mid-clip, zoom into the waveform, record live voice, live-test Normalize, Pitch, Tempo, EQ and Voice Enhancer with Play or Space/Enter, and render WAV or WEBM locally.">
 <meta name="keywords" content="AI voice cleaner, audio track cutter, waveform zoom editor, live audio normalize pitch tempo test, MPEG MP3 WAV OGG M4A WEBM editor">
 <meta name="author" content="Parveen Kumar">
 <link rel="canonical" href="https://studio.luumiya.com/voice-cleaner">
@@ -21,12 +21,12 @@
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"Voice Cleaner","item":"https://studio.luumiya.com/voice-cleaner"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luumiya Fast Pro Voice Cleaner","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I cut a middle part or trim a track cleanly?","acceptedAnswer":{"@type":"Answer","text":"Drag or click on the waveform (or adjust Selection Start and Selection End), zoom in if needed, and click Cut Mid Selection to remove the selected section or Keep Selection Only to trim to your selection."}},{"@type":"Question","name":"How do I live-test Normalize, Pitch, Tempo, EQ, and Voice Enhancer?","acceptedAnswer":{"@type":"Answer","text":"Adjust any control and press Play Live Test or hit Space / Enter to audition changes immediately in real time before clicking Render & Prepare Download."}},{"@type":"Question","name":"Are MPEG (.mpeg / .mpg) and other audio formats supported?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can upload MPEG, MPG, MP3, WAV, OGG, M4A, WEBM, and FLAC files up to 100 MB or record live voice when microphone permission is allowed."}},{"@type":"Question","name":"Do files stay private in the browser?","acceptedAnswer":{"@type":"Answer","text":"Yes. Track cutting, live DSP auditioning, rendering, and WAV/WEBM export run locally in your browser."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I cut a middle part or trim a track cleanly?","acceptedAnswer":{"@type":"Answer","text":"Drag or click on the waveform (or adjust Selection Start and Selection End), zoom in if needed, and click Cut Mid Selection to remove the selected section or Keep Selection Only to trim to your selection."}},{"@type":"Question","name":"How do I live-test Normalize, Pitch, Tempo, EQ, and Voice Enhancer?","acceptedAnswer":{"@type":"Answer","text":"Adjust any control and press Play Live Test or hit Space / Enter to audition changes immediately in real time before clicking Render & Prepare Download."}},{"@type":"Question","name":"What if microphone access still shows permission denied after allowing it?","acceptedAnswer":{"@type":"Answer","text":"Check browser site permissions, operating system microphone privacy toggles, whether another tab or app is locking the microphone, or open the page in a top-level secure HTTPS window."}},{"@type":"Question","name":"Are MPEG (.mpeg / .mpg) and other audio formats supported?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can upload MPEG, MPG, MP3, WAV, OGG, M4A, WEBM, and FLAC files up to 100 MB or record live voice when microphone permission is allowed."}}]}</script>
 
 <style>
 :root{
@@ -126,8 +126,8 @@ nav.primary-nav a:hover,nav.primary-nav a[aria-current="page"]{background:linear
 
 main{padding:28px 0 36px;width:100%;min-width:0}
 h1{font-size:clamp(1.9rem,4vw,3.1rem);line-height:1.14;letter-spacing:-.03em;margin:.5rem 0 .85rem;font-weight:800;overflow-wrap:break-word}
-h2{font-size:clamp(1.32rem,2.4vw,1.6rem);letter-spacing:-.018em;margin:0 0 .85rem;font-weight:800;overflow-wrap:break-word}
-h3{font-size:1.1rem;margin:0 0 .45rem;font-weight:700;overflow-wrap:break-word}
+h2{font-size:clamp(1.32rem,2.4vw,1.62rem);letter-spacing:-.018em;margin:0 0 .85rem;font-weight:800;overflow-wrap:break-word}
+h3{font-size:1.12rem;margin:0 0 .45rem;font-weight:700;overflow-wrap:break-word}
 p,li{color:var(--text);overflow-wrap:break-word}
 .lead{color:var(--muted);font-size:1.05rem;max-width:100%}
 .gradient{background:var(--grad);background-size:200% auto;animation:gradShift 6s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -136,7 +136,7 @@ p,li{color:var(--text);overflow-wrap:break-word}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--border-strong);border-radius:999px;font-size:.82rem;font-weight:700;color:var(--text);background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(236,72,153,.14));flex-wrap:wrap;max-width:100%}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#38bdf8;animation:pulseDot 2s infinite;flex-shrink:0}
 
-.card{position:relative;background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);overflow:hidden;margin-top:22px;width:100%;min-width:0}
+.card{position:relative;background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);overflow:hidden;margin-top:24px;width:100%;min-width:0}
 .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);opacity:.78}
 
 .workspace-stack{display:grid;gap:18px;margin-top:12px;width:100%;min-width:0}
@@ -203,13 +203,16 @@ progress{width:100%;max-width:100%;height:10px;margin:6px 0;accent-color:#ec4899
 audio{width:100%;max-width:100%;display:block}
 [hidden]{display:none!important}
 
-.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:12px;width:100%;min-width:0}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:14px;width:100%;min-width:0}
 .guide-box{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0}
-.guide-box p,.guide-box li{color:var(--muted);font-size:.94rem}
+.guide-box p,.guide-box li{color:var(--muted);font-size:.95rem}
 .guide-box ul,.guide-box ol{padding-left:20px;margin:8px 0 0}
 
+.article-block{margin-top:18px;display:grid;gap:10px}
+.article-block p{color:var(--muted);margin:0;font-size:.96rem}
+
 .table-scroll{width:100%;max-width:100%;overflow-x:auto;border-radius:14px;border:1px solid var(--border);margin-top:12px}
-.data-table{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--surface-2);min-width:600px}
+.data-table{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--surface-2);min-width:620px}
 .data-table th,.data-table td{padding:11px 14px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
 .data-table th{background:var(--surface);color:var(--text);font-weight:800}
 .data-table td{color:var(--muted)}
@@ -256,7 +259,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       <span class="topbar-pill">Space / Enter Play-Pause &middot; Fast WAV &amp; WEBM Export</span>
     </div>
     <div class="topbar-links">
-      <a href="#user-guide">Detailed Guide</a>
+      <a href="#user-guide">User Guide</a>
       <a href="#parameter-reference">DSP Reference</a>
       <a href="#faq">FAQ</a>
       <a href="/contact">Support</a>
@@ -311,11 +314,11 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Voice Cleaner &amp; Track Studio</span></nav>
 <span class="eyebrow">Fast Live Testing &middot; Track Cutter &middot; Waveform Zoom &middot; Normalize, Pitch, Tempo &amp; EQ</span>
 <h1>Fast Pro AI <span class="gradient">Voice Cleaner</span> &amp; Track Editor</h1>
-<p class="lead">Cut any section including mid-clip pauses or mistakes, zoom into the waveform, live-test Normalize, Pitch, Tempo, EQ, and Voice Enhancer with Play or Space/Enter, then render and download WAV or WEBM locally.</p>
+<p class="lead">Cut any section including mid-clip pauses or mistakes, zoom into the waveform, capture live microphone audio, live-test Normalize, Pitch, Tempo, EQ, and Voice Enhancer with Play or Space/Enter, then render and download WAV or WEBM locally.</p>
 
 <section class="card" aria-labelledby="tool">
   <h2 id="tool">Interactive Voice Studio Workspace</h2>
-  <div id="status" class="status" aria-live="polite">Ready. Upload an audio file (MPEG, MPG, MP3, WAV, OGG, M4A, WEBM — max 100 MB) or record live voice.</div>
+  <div id="status" class="status" aria-live="polite">Ready. Upload an audio file (MPEG, MPG, MP3, WAV, OGG, M4A, WEBM — max 100 MB) or click Record Live Voice.</div>
   <progress id="prog" max="100" value="0" aria-label="Processing progress"></progress>
 
   <div class="workspace-stack">
@@ -356,7 +359,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       </div>
 
       <div class="help-box">
-        <strong>Track cut &amp; mic tip:</strong> Drag or click on the waveform (or set <em>Selection Start</em> &amp; <em>Selection End</em>) to pick a range, zoom in with <strong>Zoom In (+)</strong>, and use <strong>Cut Mid Selection</strong> to remove the middle or <strong>Keep Selection Only</strong> to trim outside edges. If mic shows <em>Permission denied</em>, allow Microphone for this site in browser &amp; OS settings or upload a file directly.
+        <strong>Track cut &amp; microphone troubleshooting:</strong> Drag or click on the waveform (or set <em>Selection Start</em> &amp; <em>Selection End</em>) to select any range, zoom in with <strong>Zoom In (+)</strong>, and use <strong>Cut Mid Selection</strong> to remove a middle section or <strong>Keep Selection Only</strong> to trim outside edges. If microphone still reports a permission or device block after allowing it, check your OS Privacy &rarr; Microphone toggle, close other apps using the mic (such as Zoom, Meet, or a recorder), ensure the page is open directly on HTTPS rather than a restricted embedded frame, or upload an audio file.
       </div>
 
       <div class="meter-bar" aria-label="Microphone input level"><div id="micMeter" class="meter-fill"></div></div>
@@ -461,88 +464,108 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 </section>
 
 <section class="card" id="user-guide" aria-labelledby="how">
-  <h2 id="how">Detailed Studio Guide: Track Cutting, Zooming, Live Testing &amp; Fast Rendering</h2>
-  <p class="lead">A responsive, browser-local workflow to cut unwanted sections anywhere on a track, audition Normalize, Pitch, Tempo, EQ, and Voice Enhancer in real time, and export clean audio files.</p>
+  <h2 id="how">Complete User Guide: How to Edit Tracks, Test Live DSP &amp; Render Fast</h2>
+  <p class="lead">This guide explains how to prepare spoken audio, splice out unwanted mid-clip sections, zoom into waveforms for surgical edits, audition Normalize, Pitch, Tempo, EQ, and Voice Enhancer in real time, and export clean audio files without waiting on repeated full-file renders.</p>
+
+  <div class="article-block">
+    <h3>Why Real-Time Auditioning + Selective Rendering Matters for Creators</h3>
+    <p>When editing podcasts, YouTube voiceovers, educational lessons, or voice notes, waiting for a full offline render after every slider movement slows down creative flow. This workspace separates <strong>real-time Web Audio auditioning</strong> from <strong>final offline rendering</strong>. While you adjust EQ frequencies, vocal presence, noise gate threshold, pitch shift, tempo speed, or peak normalization, the live audio graph updates immediately so you can hear how your voice responds before committing to export.</p>
+    <p>All decoding, waveform cutting, live DSP auditioning, and file rendering run directly inside your browser session, keeping working drafts local on your device and avoiding round-trip upload delays for standard voice edits.</p>
+  </div>
 
   <div class="guide-grid">
     <div class="guide-box">
-      <h3>1. Zoom &amp; Cut Anywhere on the Track</h3>
+      <h3>Step 1: Load Audio or Record Live Voice</h3>
       <ol>
-        <li>Upload an audio file (MPEG, MPG, MP3, WAV, OGG, M4A, WEBM) or record live voice.</li>
-        <li>Click or drag on the waveform (or move <strong>Selection Start</strong> / <strong>Selection End</strong>) and use <strong>Zoom In (+)</strong> for fine placement.</li>
-        <li>Click <strong>Cut Mid Selection</strong> to remove a middle section or <strong>Keep Selection Only</strong> to trim to your selected span.</li>
+        <li>Click <strong>Choose File</strong> to load an audio file (MPEG, MPG, MP3, WAV, OGG, M4A, WEBM, AAC, or FLAC up to 100 MB), or click <strong>Record Live Voice</strong> to capture directly from your microphone.</li>
+        <li>Watch the live input level meter while recording, then click <strong>Stop Recording</strong> when finished.</li>
+        <li>Verify that the waveform renders cleanly and check the total clip duration in the top-right badge.</li>
       </ol>
     </div>
 
     <div class="guide-box">
-      <h3>2. Live Test Normalize, Pitch, Tempo, EQ &amp; Enhancer</h3>
+      <h3>Step 2: Zoom In &amp; Cut Mid-Clip or Edges</h3>
       <ol>
-        <li>Set <strong>Normalize Target Peak</strong>, <strong>Pitch Shift</strong>, <strong>Tempo / Speed</strong>, <strong>3-Band EQ</strong>, <strong>Noise Reduction</strong>, and <strong>Voice Enhancer</strong>.</li>
-        <li>Click <strong>Play Live Test</strong> (or press <strong>Space</strong> / <strong>Enter</strong>) to audition changes immediately without re-rendering the whole file.</li>
-        <li>Use <strong>Apply Normalize to Track</strong> if you want peak normalization applied directly to the working buffer.</li>
+        <li>Use <strong>Zoom In (+)</strong>, <strong>Zoom Out (-)</strong>, or <strong>Fit (1x)</strong> to expand the waveform and locate breaths, coughs, filler words, or dead air.</li>
+        <li>Click or drag across the waveform—or fine-tune <strong>Selection Start</strong> and <strong>Selection End</strong>—to highlight the target section.</li>
+        <li>Click <strong>Cut Mid Selection</strong> to remove a middle segment and join the surrounding audio, or click <strong>Keep Selection Only</strong> to trim everything outside your marked range.</li>
       </ol>
     </div>
 
     <div class="guide-box">
-      <h3>3. Render &amp; Download WAV or WEBM</h3>
+      <h3>Step 3: Live-Test DSP &amp; Render Final File</h3>
       <ol>
-        <li>Choose <strong>WAV (.wav)</strong> or <strong>WEBM (.webm)</strong> from <strong>Render Download Format</strong>.</li>
-        <li>Click <strong>Render &amp; Prepare Download</strong> to generate the processed file.</li>
-        <li>Listen in <strong>Rendered &amp; Enhanced Output</strong> and click <strong>Download Rendered File</strong>.</li>
+        <li>Select a starting preset (such as <em>Studio Podcast</em> or <em>Crisp Voiceover</em>) or adjust <strong>Normalize Target Peak</strong>, <strong>Noise Reduction &amp; Gate</strong>, <strong>Voice Enhancer</strong>, <strong>Pitch Shift</strong>, <strong>Tempo / Speed</strong>, and the <strong>3-Band EQ</strong>.</li>
+        <li>Press <strong>Play Live Test</strong> or tap <strong>Space</strong> / <strong>Enter</strong> (outside text boxes) to audition changes in real time from the current playhead position.</li>
+        <li>Once satisfied, pick <strong>WAV (.wav)</strong> or <strong>WEBM (.webm)</strong>, click <strong>Render &amp; Prepare Download</strong>, compare in the A/B players, and download your file.</li>
       </ol>
     </div>
   </div>
 
-  <h3 id="parameter-reference">DSP Control &amp; Speed Reference</h3>
+  <div class="article-block" id="parameter-reference">
+    <h3>DSP Controls, Acoustic Balance &amp; Export Reference</h3>
+    <p>Understanding how each parameter interacts helps you keep speech natural rather than over-processed. Start with mild adjustments, listen on headphones or studio speakers, and avoid pushing multiple boosts to maximum values at the same time.</p>
+  </div>
+
   <div class="table-scroll">
     <table class="data-table">
       <thead>
         <tr>
-          <th>Feature / Control</th>
-          <th>Function</th>
-          <th>Practical Tip</th>
+          <th>Control / Tool</th>
+          <th>Acoustic Role</th>
+          <th>Recommended Practice</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>Live Test (Play / Space / Enter)</strong></td>
-          <td>Auditions EQ, compression, high-pass, pitch/tempo, and normalization gain in real time via Web Audio.</td>
-          <td>Test settings live first so you only render once you like the sound.</td>
+          <td><strong>Waveform Zoom &amp; Mid-Clip Cut</strong></td>
+          <td>Expands timeline detail and splices out unwanted segments anywhere in a clip.</td>
+          <td>Zoom in to locate low-energy pauses so cuts do not clip consonants or syllables.</td>
         </tr>
         <tr>
-          <td><strong>Cut Mid Selection &amp; Keep Selection</strong></td>
-          <td>Removes a selected middle segment and joins remaining audio, or trims to your chosen range.</td>
-          <td>Zoom in first so cuts land cleanly during quiet pauses.</td>
+          <td><strong>Normalize Target Peak (0%–100%)</strong></td>
+          <td>Scales overall amplitude toward a chosen peak percentage (or bakes directly via <em>Apply Normalize to Track</em>).</td>
+          <td>Aim for 85%–95% target peak to keep consistent volume without digital clipping.</td>
         </tr>
         <tr>
-          <td><strong>Normalize Target Peak</strong></td>
-          <td>Scales peak amplitude up to your target percentage (0%–100%).</td>
-          <td>Keep around 85%–95% for consistent loudness without clipping.</td>
+          <td><strong>Noise Reduction &amp; Gate (0%–100%)</strong></td>
+          <td>Raises high-pass rumble filtering, subtle compression, and low-level noise gating during pauses.</td>
+          <td>Use moderate settings (40%–65%) so quiet word endings are not chopped off.</td>
         </tr>
         <tr>
-          <td><strong>3-Band EQ &amp; Voice Enhancer</strong></td>
-          <td>Adjusts 120 Hz low warmth, 2.8 kHz speech clarity, 8.5 kHz air, dynamics compression, and noise gate.</td>
-          <td>Start with <strong>Studio Podcast</strong> or <strong>Crisp Voiceover</strong> and fine-tune gently.</td>
+          <td><strong>Voice Enhancer &amp; 3-Band EQ</strong></td>
+          <td>Shapes 120 Hz low warmth, 2.8 kHz vocal intelligibility, and 8.5 kHz high-frequency air.</td>
+          <td>Boost 2.8 kHz gently for clarity and keep 120 Hz controlled if recording close to the mic.</td>
+        </tr>
+        <tr>
+          <td><strong>Pitch Shift &amp; Tempo / Speed</strong></td>
+          <td>Shifts semitone pitch (-8 to +8 st) and playback speed (0.70x to 1.40x) in live test and render.</td>
+          <td>Keep tempo changes subtle (such as 1.02x–1.10x) for natural speech pacing.</td>
+        </tr>
+        <tr>
+          <td><strong>WAV vs. WEBM Export</strong></td>
+          <td>WAV produces uncompressed 16-bit PCM audio quickly; WEBM encodes browser Web Audio output.</td>
+          <td>Choose WAV for further editing/mastering or reliable lossless compatibility; WEBM for compact web delivery.</td>
         </tr>
       </tbody>
     </table>
   </div>
 </section>
 
-<section class="card" id="use-cases-heading">
-  <h2 id="use-cases-heading">Practical Workflows for Creators</h2>
+<section class="card" aria-labelledby="use-cases-heading">
+  <h2 id="use-cases-heading">Practical Workflows &amp; Troubleshooting Tips</h2>
   <div class="grid">
     <article class="mini-card">
-      <h3>Splice Out Mid-Clip Pauses &amp; Mistakes</h3>
-      <p>Select any middle portion on the waveform, zoom in, click <strong>Cut Mid Selection</strong>, and audition with <strong>Space</strong> or <strong>Enter</strong>.</p>
+      <h3>Fixing Microphone Permission or Lock Issues</h3>
+      <p>If your browser says microphone access is denied even after enabling site permission, verify OS-level microphone permissions, close other apps holding the mic, reload the page in a top-level HTTPS tab, or upload your recorded audio file directly.</p>
     </article>
     <article class="mini-card">
-      <h3>Podcasts, Voiceovers &amp; Captions</h3>
-      <p>Clean background hum, boost vocal clarity, render to WAV or WEBM, and generate captions or transcripts in <a href="/audio-to-text">Audio to Text</a>.</p>
+      <h3>Preparing Audio for Transcription &amp; Captions</h3>
+      <p>Remove background noise, cut long silences, normalize levels, export WAV, and send the clean track to <a href="/audio-to-text">Audio to Text</a> for faster, cleaner speech-to-text results.</p>
     </article>
     <article class="mini-card">
-      <h3>Guides &amp; Related Tools</h3>
-      <p>Explore <a href="/guides">Creator Guides Hub</a>, <a href="/guides/clean-podcast-voice-recordings">Voice Cleaning Guide</a>, or <a href="/background-remover">AI Background Remover</a>.</p>
+      <h3>Creator Guides &amp; Companion Tools</h3>
+      <p>Read more practical tutorials on the <a href="/guides">Creator Guides Hub</a> and <a href="/guides/clean-podcast-voice-recordings">Voice Cleaning Guide</a>, or edit visuals with <a href="/background-remover">AI Background Remover</a>.</p>
     </article>
   </div>
 </section>
@@ -559,8 +582,12 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       <p>Change any slider and press <strong>Play Live Test</strong> or hit <strong>Space</strong> / <strong>Enter</strong> (outside text inputs) to hear changes immediately in real time before rendering.</p>
     </details>
     <details class="faq-item">
+      <summary>Why might Record Live Voice still show a permission or device error after allowing it?</summary>
+      <p>Operating system privacy settings, another application exclusively using the microphone, a restricted embedded frame context, or missing input hardware can block capture even when browser site permission is set to Allow.</p>
+    </details>
+    <details class="faq-item">
       <summary>Are MPEG (.mpeg / .mpg) files and local privacy supported?</summary>
-      <p>Yes. MPEG, MPG, MP3, WAV, OGG, M4A, WEBM, and FLAC files up to 100 MB are supported, and all processing runs locally in your browser. See <a href="/privacy-policy">Privacy Policy</a>, <a href="/terms">Terms of Service</a>, and <a href="/disclaimer">Disclaimer</a>.</p>
+      <p>Yes. MPEG, MPG, MP3, WAV, OGG, M4A, WEBM, AAC, and FLAC files up to 100 MB are supported, and processing runs locally in your browser. See <a href="/privacy-policy">Privacy Policy</a>, <a href="/terms">Terms of Service</a>, and <a href="/disclaimer">Disclaimer</a>.</p>
     </details>
   </div>
 </section>
@@ -1009,20 +1036,50 @@ async function loadFile(file) {
   }
 }
 
-function formatMicError(err) {
+async function requestMicrophoneStream() {
+  const preferred = {
+    audio: {
+      echoCancellation: true,
+      noiseSuppression: true,
+      autoGainControl: true
+    }
+  };
+  try {
+    return await navigator.mediaDevices.getUserMedia(preferred);
+  } catch (firstErr) {
+    if (firstErr?.name === 'NotAllowedError' || firstErr?.name === 'PermissionDeniedError') {
+      throw firstErr;
+    }
+    return await navigator.mediaDevices.getUserMedia({ audio: true });
+  }
+}
+
+async function formatMicError(err) {
   const name = err?.name || '';
   const msg = err?.message || '';
   const inIframe = window.self !== window.top;
+  let permState = '';
+  try {
+    if (navigator.permissions?.query) {
+      const p = await navigator.permissions.query({ name: 'microphone' });
+      permState = p.state;
+    }
+  } catch (_) {}
+
   if (!window.isSecureContext) {
-    return 'Microphone requires HTTPS or localhost. Upload an audio file instead.';
+    return 'Microphone requires HTTPS or localhost. Open over HTTPS or upload an audio file.';
   }
   if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || /permission denied/i.test(msg)) {
-    return inIframe
-      ? 'Microphone permission denied in embedded frame. Open directly in a browser tab or upload an audio file.'
-      : 'Microphone permission denied for this origin. Allow Microphone in browser & OS settings, reload, or upload an audio file.';
+    if (inIframe) {
+      return `Microphone blocked inside embedded frame (${permState || 'denied'}). Open the page directly in a full browser tab or upload an audio file.`;
+    }
+    return `Microphone access blocked by browser or OS privacy setting (${permState || 'denied'}). Check OS Microphone privacy settings, close other apps using the mic, reload, or upload an audio file.`;
   }
   if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
-    return 'No microphone device found. Upload an audio file instead.';
+    return 'No active microphone input device was detected. Connect a microphone or upload an audio file.';
+  }
+  if (name === 'NotReadableError' || name === 'TrackStartError') {
+    return 'Microphone hardware is currently busy or locked by another app. Close other mic apps and retry, or upload an audio file.';
   }
   return `Microphone error: ${msg || name || 'Unable to access microphone'}.`;
 }
@@ -1030,16 +1087,17 @@ function formatMicError(err) {
 async function startRecording() {
   if (busy || mediaRecorder) return;
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    return say('Microphone recording is not supported here. Upload an audio file instead.', true);
+    return say('Microphone recording is not supported in this browser. Upload an audio file instead.', true);
   }
   try {
-    recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recStream = await requestMicrophoneStream();
     recChunks = [];
     const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : '';
     mediaRecorder = mimeType ? new MediaRecorder(recStream, { mimeType }) : new MediaRecorder(recStream);
 
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     recCtx = new AudioCtx();
+    if (recCtx.state === 'suspended') await recCtx.resume().catch(() => {});
     const source = recCtx.createMediaStreamSource(recStream);
     recAnalyser = recCtx.createAnalyser();
     recAnalyser.fftSize = 256;
@@ -1077,7 +1135,7 @@ async function startRecording() {
       try {
         decodeCtx = new AudioCtx();
         const decoded = await decodeCtx.decodeAudioData(await blob.arrayBuffer());
-        setSourceBuffer(decoded, 'Live recording ready! Edit, live-test, or render.');
+        setSourceBuffer(decoded, 'Live recording ready! Cut, zoom, live-test DSP, or render.');
       } catch (err) {
         say(`Recording decode error: ${err.message}`, true);
       } finally {
@@ -1088,13 +1146,13 @@ async function startRecording() {
     mediaRecorder.start();
     $('recStartBtn').disabled = true;
     $('recStopBtn').disabled = false;
-    say('Recording live voice… click Stop Recording when finished.');
+    say('Recording live voice… speak now or click Stop Recording when finished.');
   } catch (err) {
     if (recStream) { recStream.getTracks().forEach((t) => t.stop()); recStream = null; }
     if (recCtx) { await recCtx.close().catch(() => {}); recCtx = null; }
     $('recStartBtn').disabled = false;
     $('recStopBtn').disabled = true;
-    say(formatMicError(err), true);
+    say(await formatMicError(err), true);
   }
 }
 
