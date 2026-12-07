@@ -1,19 +1,24 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free AI Voice Cleaner & Podcast Audio Enhancer — Remove Background Noise | Luumiya Studio</title>
-<meta name="description" content="Remove background hiss, fan hum, and room rumble from voice recordings locally in your browser and export uncompressed 16-bit WAV.">
-<meta name="keywords" content="AI voice cleaner, remove background noise browser, podcast audio enhancer, noise gate WAV, offline voice denoiser">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pro AI Voice Cleaner, EQ, Pitch, Tempo &amp; Audio Trimmer | Luumiya Studio</title>
+<meta name="description" content="Clean background noise, shape 3-band EQ, adjust pitch and tempo, enhance voice clarity, record or upload audio, crop clips, and export WAV or WEBM locally in your browser.">
+<meta name="keywords" content="AI voice cleaner, audio enhancer, 3 band EQ, pitch tempo shifter, audio trimmer cropper, record voice online, noise gate WAV WEBM, podcast studio browser">
 <meta name="author" content="Parveen Kumar">
 <link rel="canonical" href="https://studio.luumiya.com/voice-cleaner">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<meta property="og:title" content="Free AI Voice Cleaner & Podcast Audio Enhancer — Remove Background Noise | Luumiya Studio">
-<meta property="og:description" content="Remove background hiss, fan hum, and room rumble from voice recordings locally in your browser and export uncompressed 16-bit WAV.">
+<meta property="og:title" content="Pro AI Voice Cleaner, EQ, Pitch, Tempo &amp; Audio Trimmer | Luumiya Studio">
+<meta property="og:description" content="Studio-grade browser voice cleaner with live mic recording, waveform cropping, 3-band EQ, pitch, tempo, voice enhancer, and WAV/WEBM export.">
 <meta property="og:url" content="https://studio.luumiya.com/voice-cleaner">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Luumiya Studio">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Luumiya Studio">
 <meta property="og:image" content="https://studio.luumiya.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pro AI Voice Cleaner, EQ, Pitch, Tempo &amp; Audio Trimmer | Luumiya Studio">
+<meta name="twitter:description" content="Clean voice, trim audio clips, tune EQ, pitch, and tempo, and export WAV or WEBM locally.">
+<meta name="twitter:image" content="https://studio.luumiya.com/og-image.png">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
@@ -23,29 +28,26 @@
 <link rel="manifest" href="/site.webmanifest">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"Voice Cleaner","item":"https://studio.luumiya.com/voice-cleaner"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luumiya AI Voice Cleaner","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my recordings uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cleaning runs in your browser, so your recordings stay on your device."}}, {"@type": "Question", "name": "What does the cleaned file download as?", "acceptedAnswer": {"@type": "Answer", "text": "The cleaned audio downloads as a 16-bit WAV file."}}, {"@type": "Question", "name": "How strong is the noise reduction?", "acceptedAnswer": {"@type": "Answer", "text": "It is a lightweight browser process. It works best on steady background noise such as fans and hum, and less well on sudden noises."}}, {"@type": "Question", "name": "Can it fix a bad recording?", "acceptedAnswer": {"@type": "Answer", "text": "It can reduce noise and improve clarity, but it cannot repair severe clipping, heavy distortion or missing speech."}}]}</script>
-<style>/* Luumiya Studio – Ultimate Animated & SEO Studio Theme */
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luumiya Pro AI Voice Cleaner","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my recordings or uploaded audio files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"Audio cleaning, cropping, EQ, pitch/tempo shifting, and voice enhancement run locally in your browser using the Web Audio API so your recordings remain on your device."}},{"@type":"Question","name":"Which export formats are supported for downloading enhanced audio?","acceptedAnswer":{"@type":"Answer","text":"You can export your processed audio as uncompressed 16-bit WAV (.wav) or compressed Web Audio WEBM (.webm) depending on your editing or publishing workflow."}},{"@type":"Question","name":"Can I record live voice and crop unwanted sections before enhancing?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can record directly from your microphone or upload an existing audio file, set trim start and end points on the waveform, apply crop, and then process the clip."}},{"@type":"Question","name":"Can voice enhancement fix severely clipped or distorted recordings?","acceptedAnswer":{"@type":"Answer","text":"Voice enhancement reduces steady background noise, balances vocal presence, and evens out dynamics, but severe digital clipping or missing speech cannot be fully reconstructed."}},{"@type":"Question","name":"What content and copyright guidelines apply when using this studio?","acceptedAnswer":{"@type":"Answer","text":"Process only audio that you own or have permission to use, avoid unauthorized copyrighted material or misleading claims, and review our Privacy Policy, Terms of Service, and Disclaimer."}}]}</script>
+
+<style>
 :root{
   --bg:#050711;
   --bg-2:#0a0e1d;
-  --surface:rgba(16,21,39,.88);
+  --surface:rgba(16,21,39,.9);
   --surface-solid:#101527;
-  --surface-2:rgba(24,31,56,.92);
+  --surface-2:rgba(24,31,56,.94);
   --surface-3:#232d52;
   --topbar-bg:linear-gradient(90deg,#1e1b4b 0%,#3b0764 50%,#0f172a 100%);
-  --header-bg:rgba(7,10,20,.86);
+  --header-bg:rgba(7,10,20,.88);
   --text:#f8fafc;
   --muted:#cbd5e1;
   --subtle:#94a3b8;
-  --accent:#6366f1;
-  --accent-pink:#ec4899;
-  --accent-cyan:#06b6d4;
-  --accent-emerald:#10b981;
-  --accent-amber:#f59e0b;
   --border:rgba(129,140,248,.24);
   --border-strong:rgba(165,180,252,.42);
   --danger:#fb7185;
+  --ok:#34d399;
   --ring:#38bdf8;
   --radius:20px;
   --radius-sm:13px;
@@ -53,220 +55,128 @@
   --glow:0 0 45px -10px rgba(99,102,241,.48);
   --grad:linear-gradient(135deg,#38bdf8 0%,#818cf8 45%,#ec4899 100%);
   --grad-btn:linear-gradient(135deg,#4f46e5 0%,#9333ea 52%,#ec4899 100%);
-  --grad-cyan:linear-gradient(135deg,#06b6d4 0%,#3b82f6 100%);
-  --grad-pink:linear-gradient(135deg,#ec4899 0%,#f59e0b 100%);
-  --grad-emerald:linear-gradient(135deg,#10b981 0%,#06b6d4 100%);
-  --grad-violet:linear-gradient(135deg,#8b5cf6 0%,#ec4899 100%);
   --ease:cubic-bezier(.22,1,.36,1);
 }
-
 html[data-theme="light"]{
   --bg:#f4f7ff;
   --bg-2:#eef2ff;
-  --surface:rgba(255,255,255,.96);
+  --surface:rgba(255,255,255,.97);
   --surface-solid:#ffffff;
   --surface-2:#eef2ff;
   --surface-3:#e0e7ff;
   --topbar-bg:linear-gradient(90deg,#1e1b4b 0%,#4c1d95 50%,#1e3a8a 100%);
-  --header-bg:rgba(255,255,255,.93);
+  --header-bg:rgba(255,255,255,.94);
   --text:#0f172a;
   --muted:#334155;
   --subtle:#475569;
   --border:rgba(79,70,229,.20);
   --border-strong:rgba(79,70,229,.36);
+  --ok:#059669;
   --shadow:0 20px 45px -20px rgba(30,27,75,.14);
   --glow:0 12px 35px -12px rgba(79,70,229,.22);
 }
-
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;
-  min-height:100vh;
-  line-height:1.72;
-  color:var(--text);
+  margin:0;min-height:100vh;line-height:1.72;color:var(--text);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
   background-color:var(--bg);
   background-image:
     radial-gradient(920px 540px at 10% 6%,rgba(56,189,248,.16),transparent 60%),
     radial-gradient(880px 540px at 90% 10%,rgba(236,72,153,.16),transparent 60%),
     radial-gradient(820px 520px at 50% 88%,rgba(99,102,241,.14),transparent 65%);
-  background-attachment:fixed;
-  overflow-x:hidden;
+  background-attachment:fixed;overflow-x:hidden;
 }
-
 .bg-orbs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .bg-orbs span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.32;animation:orbFloat 18s ease-in-out infinite alternate}
 .bg-orbs span:nth-child(1){width:430px;height:430px;top:-110px;left:-90px;background:radial-gradient(circle,#38bdf8,transparent 70%)}
 .bg-orbs span:nth-child(2){width:470px;height:470px;top:15%;right:-120px;background:radial-gradient(circle,#ec4899,transparent 70%);animation-delay:-6s}
 .bg-orbs span:nth-child(3){width:390px;height:390px;bottom:-100px;left:35%;background:radial-gradient(circle,#8b5cf6,transparent 70%);animation-delay:-12s}
-
-a:not(.btn):not(.brand):not(.mini-item):not(.more):not(.guide-card-link){color:#38bdf8;text-underline-offset:3px;transition:color .2s var(--ease)}
-html[data-theme="light"] a:not(.btn):not(.brand):not(.mini-item):not(.more):not(.guide-card-link){color:#4338ca}
-a:not(.btn):not(.brand):not(.mini-item):hover{color:var(--text)}
-
+a:not(.btn):not(.brand){color:#38bdf8;text-underline-offset:3px}
+html[data-theme="light"] a:not(.btn):not(.brand){color:#4338ca}
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
 :focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:8px}
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:14px;top:14px;background:var(--surface-solid);color:var(--text);padding:10px 16px;border-radius:10px;z-index:60;box-shadow:var(--shadow);font-weight:700}
 
-/* Top Utility Bar */
-.topbar{
-  background:var(--topbar-bg);
-  background-size:200% 200%;
-  animation:gradShift 10s ease infinite;
-  border-bottom:1px solid rgba(255,255,255,.14);
-  font-size:.82rem;
-  color:#f1f5f9;
-}
+.topbar{background:var(--topbar-bg);background-size:200% 200%;animation:gradShift 10s ease infinite;border-bottom:1px solid rgba(255,255,255,.14);font-size:.82rem;color:#f1f5f9}
 .topbar-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:38px;padding:6px 0;flex-wrap:wrap}
 .topbar-pills{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
 .topbar-pill{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:#f8fafc}
-.topbar-pill .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulseDot 2s infinite}
+.topbar-pill .dot{width:8px;height:8px;border-radius:50%;background:#34d399;animation:pulseDot 2s infinite}
 .topbar-links{display:flex;align-items:center;gap:16px}
 .topbar .topbar-links a,html[data-theme="light"] .topbar .topbar-links a{color:#e0e7ff !important;text-decoration:none;font-weight:600}
-.topbar .topbar-links a:hover,html[data-theme="light"] .topbar .topbar-links a:hover{color:#ffffff !important;text-decoration:underline}
 
-/* Sticky Glass Header */
-header.site{
-  position:sticky;top:0;z-index:40;
-  background:var(--header-bg);
-  backdrop-filter:saturate(1.6) blur(16px);
-  -webkit-backdrop-filter:saturate(1.6) blur(16px);
-  border-bottom:1px solid var(--border);
-  box-shadow:0 10px 30px -18px rgba(0,0,0,.5);
-}
+header.site{position:sticky;top:0;z-index:40;background:var(--header-bg);backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid var(--border)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0}
 .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none;color:var(--text);flex-shrink:0}
-.brand:hover{color:var(--text)}
-.brand-badge{
-  width:38px;height:38px;border-radius:12px;
-  background:var(--grad);background-size:200% 200%;animation:gradShift 6s ease infinite;
-  display:grid;place-items:center;box-shadow:0 8px 22px -6px rgba(236,72,153,.55);flex-shrink:0;
-}
+.brand-badge{width:38px;height:38px;border-radius:12px;background:var(--grad);background-size:200% 200%;animation:gradShift 6s ease infinite;display:grid;place-items:center;flex-shrink:0}
 .brand-badge svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2}
 .brand-text{background:var(--grad);background-size:200% auto;animation:gradShift 7s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand-tag{
-  font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;
-  padding:3px 8px;border-radius:999px;
-  background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(236,72,153,.18));
-  border:1px solid var(--border-strong);color:var(--text);
-}
+.brand-tag{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;padding:3px 8px;border-radius:999px;background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(236,72,153,.18));border:1px solid var(--border-strong);color:var(--text)}
 .nav-wrap{display:flex;align-items:center;gap:8px}
 nav.primary-nav ul{list-style:none;display:flex;align-items:center;gap:3px;margin:0;padding:0}
-nav.primary-nav a{
-  display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:999px;
-  color:var(--muted) !important;text-decoration:none;font-size:.9rem;font-weight:600;
-  transition:all .22s var(--ease);white-space:nowrap;
-}
-nav.primary-nav a:hover{background:var(--surface-2);color:var(--text) !important;transform:translateY(-1px)}
-nav.primary-nav a[aria-current="page"]{
-  background:linear-gradient(135deg,rgba(99,102,241,.24),rgba(236,72,153,.20));
-  color:var(--text) !important;box-shadow:inset 0 0 0 1px var(--border-strong);
-}
-.theme-btn{
-  width:38px;height:38px;border-radius:11px;border:1px solid var(--border-strong);
-  background:var(--surface-2);color:var(--text);display:inline-flex;align-items:center;justify-content:center;
-  cursor:pointer;transition:all .2s var(--ease);flex-shrink:0;
-}
-.theme-btn:hover{border-color:#ec4899;transform:rotate(12deg)}
+nav.primary-nav a{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:999px;color:var(--muted) !important;text-decoration:none;font-size:.9rem;font-weight:600;white-space:nowrap}
+nav.primary-nav a:hover,nav.primary-nav a[aria-current="page"]{background:linear-gradient(135deg,rgba(99,102,241,.24),rgba(236,72,153,.20));color:var(--text) !important}
+.theme-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .theme-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
 .header-cta{padding:9px 15px;font-size:.86rem;border-radius:11px;white-space:nowrap}
-.nav-toggle{
-  display:none;align-items:center;justify-content:center;width:42px;height:42px;
-  border-radius:11px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);cursor:pointer;
-}
+.nav-toggle{display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);cursor:pointer}
 .nav-toggle svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2}
-
-/* Mobile Drawer */
-.mobile-drawer{border-top:1px solid var(--border);background:var(--surface-solid);padding:14px 22px 22px;box-shadow:var(--shadow)}
+.mobile-drawer{border-top:1px solid var(--border);background:var(--surface-solid);padding:14px 22px 22px}
 .mobile-drawer ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-.mobile-drawer a:not(.btn){
-  display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:12px;
-  text-decoration:none;color:var(--text) !important;font-weight:600;background:var(--surface-2);border:1px solid transparent;
-}
-.mobile-drawer a:not(.btn)[aria-current="page"]{border-color:#ec4899;background:linear-gradient(135deg,rgba(99,102,241,.2),rgba(236,72,153,.18))}
+.mobile-drawer a:not(.btn){display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:12px;text-decoration:none;color:var(--text) !important;font-weight:600;background:var(--surface-2)}
 .mobile-drawer .drawer-cta{margin-top:12px;width:100%;justify-content:center}
 
-/* Typography & Layout */
 main{padding:34px 0 30px}
 h1{font-size:clamp(2.1rem,4.4vw,3.3rem);line-height:1.12;letter-spacing:-.03em;margin:.5rem 0 .9rem;font-weight:800}
-h2{font-size:1.58rem;letter-spacing:-.018em;margin:2.6rem 0 .9rem;font-weight:800}
-h3{font-size:1.15rem;margin:1.3rem 0 .45rem;font-weight:700}
+h2{font-size:1.58rem;letter-spacing:-.018em;margin:0 0 .9rem;font-weight:800}
+h3{font-size:1.14rem;margin:0 0 .5rem;font-weight:700}
 p,li{color:var(--text)}
-.lead{color:var(--muted);font-size:1.12rem;max-width:66ch}
+.lead{color:var(--muted);font-size:1.1rem;max-width:72ch}
 .gradient{background:var(--grad);background-size:200% auto;animation:gradShift 6s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
-
-.crumbs{
-  display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);
-  background:var(--surface);border:1px solid var(--border);padding:6px 14px;border-radius:999px;margin-bottom:12px;flex-wrap:wrap;
-}
+.crumbs{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:6px 14px;border-radius:999px;margin-bottom:12px;flex-wrap:wrap}
 .crumbs a{color:var(--muted) !important;text-decoration:none;font-weight:600}
-.crumbs a:hover{color:var(--text) !important}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 15px;border:1px solid var(--border-strong);border-radius:999px;font-size:.84rem;font-weight:700;color:var(--text);background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(236,72,153,.14))}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#38bdf8;animation:pulseDot 2s infinite}
 
-.eyebrow{
-  display:inline-flex;align-items:center;gap:8px;padding:6px 15px;border:1px solid var(--border-strong);border-radius:999px;
-  font-size:.84rem;font-weight:700;color:var(--text);
-  background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(236,72,153,.14));
-}
-.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 0 rgba(56,189,248,.7);animation:pulseDot 2s infinite}
+.card{position:relative;background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);overflow:hidden;margin-top:26px}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);opacity:.78}
 
-.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin:2.8rem 0 1.2rem}
-.sec-head h2{margin:0}
-.sec-sub{color:var(--muted);font-size:.94rem;margin:0}
+.workspace-stack{display:grid;gap:20px;margin-top:14px}
+.subpanel{background:var(--surface-2);border:1px solid var(--border-strong);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{font-size:.76rem;font-weight:800;padding:4px 11px;border-radius:999px;background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(236,72,153,.18));border:1px solid var(--border-strong);color:var(--text)}
+.preset-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.preset-btn{padding:8px 13px;font-size:.84rem;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-weight:700;cursor:pointer}
+.preset-btn.active,.preset-btn:hover{border-color:#ec4899;background:linear-gradient(135deg,rgba(79,70,229,.22),rgba(236,72,153,.22))}
 
-/* Cards & Grids */
-.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.card{
-  position:relative;background:var(--surface);backdrop-filter:blur(12px);
-  border:1px solid var(--border);border-radius:var(--radius);padding:26px;
-  box-shadow:var(--shadow);transition:transform .32s var(--ease),border-color .32s var(--ease),box-shadow .32s var(--ease);
-  overflow:hidden;
-}
-.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);opacity:.78;transition:opacity .3s}
-.card:hover{transform:translateY(-5px);border-color:var(--border-strong);box-shadow:var(--shadow),var(--glow)}
-.card:hover::before{opacity:1}
-.card h3{margin-top:12px}
-.card h3 a{color:var(--text) !important;text-decoration:none}
-.card h3 a:hover{color:#38bdf8 !important}
-html[data-theme="light"] .card h3 a:hover{color:#4f46e5 !important}
-.card p{color:var(--muted);margin:.4rem 0 .8rem}
+.controls-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.slider-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+.slider-top{display:flex;justify-content:space-between;font-size:.84rem;font-weight:700;color:var(--muted);margin-bottom:5px}
+.slider-top output{font-weight:800;color:#38bdf8}
+html[data-theme="light"] .slider-top output{color:#4338ca}
 
-/* Interactive Accordion FAQ */
-.faq-list{display:grid;gap:12px;margin-top:14px}
-details.faq-item{
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);
-  padding:16px 20px;transition:border-color .25s var(--ease),box-shadow .25s var(--ease);
-}
-details.faq-item[open]{border-color:#ec4899;box-shadow:0 12px 30px -18px rgba(236,72,153,.45)}
-details.faq-item summary{
-  cursor:pointer;font-weight:700;font-size:1.03rem;list-style:none;
-  display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--text);
-}
-details.faq-item summary::-webkit-details-marker{display:none}
-details.faq-item summary::after{
-  content:"+";font-size:1.3rem;font-weight:800;color:#38bdf8;transition:transform .25s var(--ease);
-}
-details.faq-item[open] summary::after{content:"−";color:#ec4899}
-details.faq-item p{margin:12px 0 2px;color:var(--muted);font-size:.96rem}
+.wave-wrap{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px}
+canvas.wave-canvas{width:100%;height:110px;display:block;border-radius:10px;background:rgba(5,7,17,.55)}
+html[data-theme="light"] canvas.wave-canvas{background:#e2e8f0}
+.meter-bar{height:10px;border-radius:999px;background:var(--surface);border:1px solid var(--border);overflow:hidden}
+.meter-fill{height:100%;width:0%;background:var(--grad);transition:width .08s linear}
 
-/* Buttons — High-Contrast Guaranteed in Both Dark & Light Mode */
 .btn,a.btn,button.btn,html[data-theme="light"] .btn,html[data-theme="light"] a.btn,html[data-theme="light"] button.btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   background:var(--grad-btn);background-size:200% auto;
   color:#ffffff !important;-webkit-text-fill-color:#ffffff;text-shadow:0 1px 2px rgba(0,0,0,.28);
   border:1px solid rgba(255,255,255,.18);border-radius:12px;
-  padding:12px 21px;font:inherit;font-weight:700;font-size:.95rem;
+  padding:11px 19px;font:inherit;font-weight:700;font-size:.92rem;
   cursor:pointer;text-decoration:none;box-shadow:0 12px 26px -12px rgba(236,72,153,.65);
   transition:all .22s var(--ease);
 }
 .btn:hover,a.btn:hover,button.btn:hover,html[data-theme="light"] .btn:hover,html[data-theme="light"] a.btn:hover,html[data-theme="light"] button.btn:hover{
   background-position:right center;transform:translateY(-2px);
-  color:#ffffff !important;-webkit-text-fill-color:#ffffff;box-shadow:0 16px 32px -12px rgba(99,102,241,.8);
+  color:#ffffff !important;-webkit-text-fill-color:#ffffff;
 }
-.btn:active{transform:scale(.98)}
-.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
-
+.btn:disabled{opacity:.48;cursor:not-allowed;transform:none;box-shadow:none}
 .btn.ghost,a.btn.ghost,button.btn.ghost,html[data-theme="light"] .btn.ghost,html[data-theme="light"] a.btn.ghost,html[data-theme="light"] button.btn.ghost{
   background:var(--surface) !important;color:var(--text) !important;-webkit-text-fill-color:var(--text);
   text-shadow:none;border:1px solid var(--border-strong);box-shadow:none;
@@ -275,28 +185,40 @@ details.faq-item p{margin:12px 0 2px;color:var(--muted);font-size:.96rem}
   background:var(--surface-2) !important;border-color:#4f46e5;color:var(--text) !important;-webkit-text-fill-color:var(--text);
 }
 
-/* Tool Controls & Forms */
-label{display:block;font-weight:700;margin:14px 0 6px;font-size:.95rem}
-output{font-weight:800;color:#38bdf8}
-html[data-theme="light"] output{color:#4338ca}
-input,select,textarea{
-  font:inherit;padding:11px 14px;border-radius:11px;border:1px solid var(--border-strong);
-  background:var(--surface-2);color:var(--text);width:100%;max-width:460px;transition:border-color .2s,box-shadow .2s;
+label{display:block;font-weight:700;margin:0 0 6px;font-size:.92rem}
+input,select{
+  font:inherit;padding:10px 13px;border-radius:11px;border:1px solid var(--border-strong);
+  background:var(--surface-2);color:var(--text);width:100%;
 }
-input:focus,select:focus,textarea:focus{outline:none;border-color:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.22)}
-input[type=range]{padding:0;accent-color:#ec4899;max-width:100%}
-.status{min-height:1.5em;margin:10px 0;color:var(--muted);font-size:.94rem}
+input[type=range]{padding:0;accent-color:#ec4899;border:none;background:transparent}
+progress{width:100%;height:10px;margin:8px 0;accent-color:#ec4899;border-radius:999px}
+.status{min-height:1.5em;margin:8px 0;color:var(--muted);font-size:.94rem;font-weight:600}
+.status.ok{color:var(--ok)}
 .error{color:var(--danger);font-weight:700}
-.preview{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
-.preview figure{margin:0;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:14px}
+.preview{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+.preview figure{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px}
 .preview figcaption{font-weight:700;margin-bottom:10px;color:var(--muted);font-size:.9rem}
-.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px}
 audio{width:100%;max-width:100%}
-section.card{margin-top:12px}
-.ad-slot{min-height:96px;margin:48px 0;display:flex;align-items:center;justify-content:center}
 [hidden]{display:none!important}
 
-/* Multi-Column Footer */
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:12px}
+.guide-box{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:18px}
+.guide-box p,.guide-box li{color:var(--muted);font-size:.94rem}
+.guide-box ul,.guide-box ol{padding-left:20px;margin:8px 0 0}
+
+.faq-list{display:grid;gap:12px;margin-top:14px}
+details.faq-item{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px 20px}
+details.faq-item summary{cursor:pointer;font-weight:700;font-size:1.03rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--text)}
+details.faq-item summary::-webkit-details-marker{display:none}
+details.faq-item summary::after{content:"+";font-size:1.3rem;font-weight:800;color:#38bdf8}
+details.faq-item[open] summary::after{content:"−";color:#ec4899}
+details.faq-item p{margin:12px 0 2px;color:var(--muted);font-size:.96rem}
+
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:14px}
+.mini-card{background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:20px}
+.mini-card p{color:var(--muted);margin:.4rem 0 0;font-size:.95rem}
+
 footer.site{border-top:1px solid var(--border);background:var(--surface-solid);color:var(--muted);font-size:.9rem;margin-top:64px}
 .footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;padding:46px 0 34px}
 .footer-brand-desc{color:var(--muted);font-size:.9rem;margin:12px 0 14px;max-width:36ch}
@@ -304,37 +226,16 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 .footer-col h4{margin:0 0 12px;font-size:.84rem;text-transform:uppercase;letter-spacing:.07em;color:var(--text)}
 .footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .footer-col a{color:var(--muted) !important;text-decoration:none;font-size:.9rem}
-.footer-col a:hover{color:#38bdf8 !important}
-html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 .footer-bottom{border-top:1px solid var(--border);padding:18px 0;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:.84rem;color:var(--subtle)}
 .footer-bottom-links{display:flex;gap:16px;flex-wrap:wrap}
 .footer-bottom-links a{color:var(--muted) !important;text-decoration:none}
-.footer-bottom-links a:hover{color:var(--text) !important}
 
-/* Animations */
 @keyframes gradShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @keyframes orbFloat{0%{transform:translate(0,0) scale(1)}100%{transform:translate(40px,30px) scale(1.12)}}
 @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
-.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
-.js .reveal.in{opacity:1;transform:none}
-
-@media (max-width:960px){
-  .footer-top{grid-template-columns:1fr 1fr}
-}
-@media (max-width:880px){
-  nav.primary-nav,.header-cta{display:none}
-  .nav-toggle{display:inline-flex}
-  .brand-tag{display:none}
-}
-@media (max-width:640px){
-  .preview{grid-template-columns:1fr}
-  h1{font-size:1.95rem}
-  .footer-top{grid-template-columns:1fr;gap:22px;padding:32px 0 24px}
-}
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .js .reveal{opacity:1;transform:none}
-}
+@media (max-width:960px){.footer-top{grid-template-columns:1fr 1fr}}
+@media (max-width:880px){nav.primary-nav,.header-cta{display:none}.nav-toggle{display:inline-flex}.brand-tag{display:none}}
+@media (max-width:640px){.preview{grid-template-columns:1fr}h1{font-size:1.95rem}.footer-top{grid-template-columns:1fr;gap:22px;padding:32px 0 24px}}
 </style>
 </head>
 <body>
@@ -343,12 +244,13 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 <div class="topbar" role="region" aria-label="Studio status and quick links">
   <div class="wrap topbar-inner">
     <div class="topbar-pills">
-      <span class="topbar-pill"><span class="dot" aria-hidden="true"></span>100% Browser-Local AI Processing</span>
-      <span class="topbar-pill">Zero File Uploads &middot; Free Forever</span>
+      <span class="topbar-pill"><span class="dot" aria-hidden="true"></span>Pro Web Audio DSP &middot; EQ &middot; Pitch &middot; Tempo &middot; Crop</span>
+      <span class="topbar-pill">Record or Upload &middot; WAV &amp; WEBM Export</span>
     </div>
     <div class="topbar-links">
-      <a href="/guides">Guides</a>
-      <a href="/privacy-policy">Privacy First</a>
+      <a href="#user-guide">User Guide</a>
+      <a href="#faq">FAQ</a>
+      <a href="/audio-to-text">Audio to Text</a>
       <a href="/contact">Support</a>
     </div>
   </div>
@@ -357,120 +259,252 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="Luumiya Studio Home">
       <span class="brand-badge" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3l2.4 5.2L20 10.6l-5.6 2.4L12 18.2l-2.4-5.2L4 10.6l5.6-2.4L12 3z"/><path d="M19 16l1 2.2L22 19l-2 .8L19 22l-1-2.2L16 19l2-.8L19 16z"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3l2.4 5.2L20 10.6l-5.6 2.4L12 18.2l-2.4-5.2L4 10.6l5.6-2.4L12 3z"/></svg>
       </span>
       <span class="brand-text">Luumiya Studio</span>
       <span class="brand-tag">AI Suite</span>
     </a>
     <div class="nav-wrap">
       <nav class="primary-nav" aria-label="Main navigation">
-        <ul><li><a href="/">Home</a></li><li><a href="/background-remover">Background Remover</a></li><li><a href="/audio-to-text">Audio to Text</a></li><li><a href="/voice-cleaner" aria-current="page">Voice Cleaner</a></li><li><a href="/guides">Guides</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/background-remover">Background Remover</a></li>
+          <li><a href="/audio-to-text">Audio to Text</a></li>
+          <li><a href="/voice-cleaner" aria-current="page">Voice Cleaner</a></li>
+          <li><a href="/guides">Guides</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
       </nav>
       <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch light or dark mode" title="Toggle Light/Dark Mode">
         <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
-      <a class="btn header-cta" href="/background-remover">Launch Studio</a>
+      <a class="btn header-cta" href="/audio-to-text">Audio to Text</a>
       <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle menu">
         <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
       </button>
     </div>
   </div>
   <div id="mobileDrawer" class="mobile-drawer" hidden>
-    <ul><li><a href="/">Home<span>&rsaquo;</span></a></li><li><a href="/background-remover">Background Remover<span>&rsaquo;</span></a></li><li><a href="/audio-to-text">Audio to Text<span>&rsaquo;</span></a></li><li><a href="/voice-cleaner" aria-current="page">Voice Cleaner<span>&rsaquo;</span></a></li><li><a href="/guides">Guides<span>&rsaquo;</span></a></li><li><a href="/about">About<span>&rsaquo;</span></a></li><li><a href="/contact">Contact<span>&rsaquo;</span></a></li></ul>
-    <a class="btn drawer-cta" href="/background-remover">Launch AI Tools</a>
+    <ul>
+      <li><a href="/">Home<span>&rsaquo;</span></a></li>
+      <li><a href="/background-remover">Background Remover<span>&rsaquo;</span></a></li>
+      <li><a href="/audio-to-text">Audio to Text<span>&rsaquo;</span></a></li>
+      <li><a href="/voice-cleaner" aria-current="page">Voice Cleaner<span>&rsaquo;</span></a></li>
+      <li><a href="/guides">Guides<span>&rsaquo;</span></a></li>
+      <li><a href="/about">About<span>&rsaquo;</span></a></li>
+      <li><a href="/contact">Contact<span>&rsaquo;</span></a></li>
+    </ul>
+    <a class="btn drawer-cta" href="/audio-to-text">Open Audio to Text Studio</a>
   </div>
 </header>
-<main id="main-content"><div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Voice Cleaner</span></nav>
-<span class="eyebrow">Web Audio DSP &middot; Zero Server Uploads</span>
-<h1>AI Voice Cleaner &amp; Podcast Enhancer</h1>
-<p class="lead">Reduce background hiss and rumble, add vocal clarity, and compare the original with the cleaned version.</p>
-<section class="card" aria-labelledby="tool"><h2 id="tool">Clean your recording</h2>
-<label for="file">Choose an MP3, WAV, OGG or M4A file (max 100 MB)</label>
-<input id="file" type="file" accept=".mp3,.wav,.ogg,.m4a,audio/*">
-<div id="status" class="status" aria-live="polite"></div>
-<label for="nr">Noise reduction: <output id="nrv" for="nr">50</output>%</label>
-<input id="nr" type="range" min="0" max="100" value="50">
-<label for="clar">Voice clarity: <output id="clv" for="clar">50</output>%</label>
-<input id="clar" type="range" min="0" max="100" value="50">
-<div class="row">
-<button class="btn" id="go" type="button" disabled>Clean voice</button>
-<a class="btn ghost" id="dl" hidden download="luumiya-cleaned.wav">Download .wav</a>
-</div>
-<div class="preview">
-<figure><figcaption>Original</figcaption><audio id="orig" controls preload="metadata"></audio></figure>
-<figure><figcaption>Cleaned</figcaption><audio id="clean" controls preload="metadata"></audio></figure>
-</div></section>
-<section class="reveal" aria-labelledby="how"><h2 id="how">How to use the voice cleaner</h2>
-<ol>
-<li>Choose an MP3, WAV, OGG or M4A file up to 100 MB. A single-speaker recording with some background noise is the typical case.</li>
-<li>Set Noise reduction. Start at 50 percent and move it up only if the hiss or hum is still obvious.</li>
-<li>Set Voice clarity. Higher values add presence around 3 kHz, where speech is easiest to understand.</li>
-<li>Press Clean voice. Typical clips take a few seconds on an ordinary laptop.</li>
-<li>Play the Original and Cleaned players one after the other at the same volume, then download the WAV file.</li>
-</ol></section>
-<section class="reveal" aria-labelledby="features"><h2 id="features">Key features and supported formats</h2>
-<p>The cleaner combines four stages. A high-pass filter removes low rumble from fans, traffic and handling noise. A peaking equaliser adds vocal presence. A dynamics compressor evens out loud and quiet passages. An adaptive gate reduces quiet hiss between words.</p>
-<p>All processing happens in an offline audio render inside your browser. The output is a 16-bit WAV file, which most video editors, podcast hosts and audio tools accept without conversion.</p></section>
-<section class="reveal" aria-labelledby="use-cases"><h2 id="use-cases">Practical use cases</h2>
-<h3>Podcasters</h3>
-<p>Clean a recording made in a room with a fridge humming or a fan running. A small improvement in clarity can make an episode more comfortable to listen to on long drives.</p>
-<h3>YouTubers</h3>
-<p>Improve voice-over narration recorded on a laptop microphone. Clear narration helps viewers stay engaged and keeps your channel sounding consistent.</p>
-<h3>Teachers</h3>
-<p>Make lecture recordings easier to follow for students in noisy classrooms or on home connections. Clean audio is especially helpful for students who are learning in a second language.</p>
-<h3>Small businesses</h3>
-<p>Tidy up voicemail greetings, product explainers or recorded announcements before you publish them on a website or messaging service.</p>
-<h3>Students</h3>
-<p>Improve interview recordings for a project, so that transcription and listening both become easier. Keep the original file in case you need to compare.</p></section>
-<section class="reveal" aria-labelledby="tips"><h2 id="tips">Tips for best results and browser performance</h2>
-<ul>
-<li>Record in the quietest room you have, with soft furnishings nearby to reduce echo.</li>
-<li>Use moderate noise reduction. Very high settings can make speech sound thin or watery.</li>
-<li>Compare the two players at the same volume, because louder audio always sounds better in a quick test.</li>
-<li>Cleaning cannot repair clipping, heavy distortion or missing words. Re-record if the original is badly damaged.</li>
-<li>Keep your original file. Export the final audio only after you are satisfied with the comparison.</li>
-</ul></section>
-<section class="reveal" aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2>
-<div class="faq-list">
-  <details class="faq-item" open>
-    <summary>Are my recordings uploaded anywhere?</summary>
-    <p>No. Cleaning runs in your browser, so your recordings stay on your device.</p>
-  </details>
-  <details class="faq-item">
-    <summary>What does the cleaned file download as?</summary>
-    <p>The cleaned audio downloads as a 16-bit WAV file.</p>
-  </details>
-  <details class="faq-item">
-    <summary>How strong is the noise reduction?</summary>
-    <p>It is a lightweight browser process. It works best on steady background noise such as fans and hum, and less well on sudden noises.</p>
-  </details>
-  <details class="faq-item">
-    <summary>Can it fix a bad recording?</summary>
-    <p>It can reduce noise and improve clarity, but it cannot repair severe clipping, heavy distortion or missing speech.</p>
-  </details>
-</div></section>
-<div class="ad-slot" aria-hidden="true"></div>
 
-<section class="reveal">
-  <h2>How each stage improves voice clarity</h2>
-  <div class="grid">
-    <article class="card">
-      <h3>85 Hz High-Pass Filter</h3>
-      <p>Removes low-frequency air-conditioner rumble, traffic vibration, and desk bumps without thinning natural vocal tone.</p>
-    </article>
-    <article class="card">
-      <h3>3 kHz Clarity EQ &amp; Compression</h3>
-      <p>Boosts consonant articulation and balances quiet and loud phrases so speech stays clear on phone speakers and headphones.</p>
-    </article>
-    <article class="card">
-      <h3>Read the Audio Cleanup Guide</h3>
-      <p>Learn recommended slider settings and mic placement tips in <a href="/guides/clean-podcast-voice-recordings">How to Clean Background Noise from Voice Recordings</a>, then transcribe with <a href="/audio-to-text">Audio to Text</a>.</p>
-    </article>
+<main id="main-content"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Voice Cleaner &amp; Studio Enhancer</span></nav>
+<span class="eyebrow">Pro Voice Enhancer &middot; 3-Band EQ &middot; Pitch &amp; Tempo &middot; Waveform Cropper</span>
+<h1>Pro AI <span class="gradient">Voice Cleaner</span> &amp; Studio Enhancer</h1>
+<p class="lead">Record live voice or upload recordings, trim unwanted sections on the waveform, tune 3-band EQ, pitch, and tempo, enhance speech clarity, and export WAV or WEBM locally in your browser.</p>
+
+<section class="card" aria-labelledby="tool">
+  <h2 id="tool">Interactive Voice Studio Workspace</h2>
+  <div id="status" class="status" aria-live="polite">Ready. Record live audio from your mic or upload a file (MP3, WAV, OGG, M4A, WEBM — max 100 MB).</div>
+  <progress id="prog" max="100" value="0" aria-label="Processing progress"></progress>
+
+  <div class="workspace-stack">
+    <!-- 1. Input: Record or Upload + Waveform & Crop -->
+    <div class="subpanel" aria-labelledby="inTitle">
+      <div class="panel-head">
+        <h3 id="inTitle">1. Capture / Upload &amp; Waveform Cropper</h3>
+        <span id="clipMetaBadge" class="badge">Duration: 0.00s</span>
+      </div>
+
+      <div class="controls-grid">
+        <div>
+          <label for="file">Upload Audio File (MP3, WAV, OGG, M4A, WEBM)</label>
+          <input id="file" type="file" accept=".mp3,.wav,.ogg,.m4a,.webm,.aac,.flac,audio/*">
+        </div>
+        <div class="slider-box">
+          <div class="slider-top"><span>Crop Start</span><output id="trimStartVal">0.00s</output></div>
+          <input id="trimStart" type="range" min="0" max="10" step="0.05" value="0" disabled>
+        </div>
+        <div class="slider-box">
+          <div class="slider-top"><span>Crop End</span><output id="trimEndVal">0.00s</output></div>
+          <input id="trimEnd" type="range" min="0" max="10" step="0.05" value="0" disabled>
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="btn" id="recStartBtn" type="button">Record Live Voice</button>
+        <button class="btn ghost" id="recStopBtn" type="button" disabled>Stop Recording</button>
+        <button class="btn ghost" id="applyCropBtn" type="button" disabled>Crop / Trim Selected Range</button>
+        <button class="btn ghost" id="resetTrimBtn" type="button" disabled>Reset Crop Range</button>
+        <button class="btn ghost" id="clearClipBtn" type="button" disabled>Clear Audio</button>
+      </div>
+
+      <div class="meter-bar" aria-label="Microphone input level"><div id="micMeter" class="meter-fill"></div></div>
+      <div class="wave-wrap">
+        <canvas id="waveCanvas" class="wave-canvas" width="1080" height="110" aria-label="Audio waveform with crop selection"></canvas>
+      </div>
+    </div>
+
+    <!-- 2. Presets, Voice Enhancer, 3-Band EQ, Pitch & Tempo -->
+    <div class="subpanel" aria-labelledby="dspTitle">
+      <div class="panel-head">
+        <h3 id="dspTitle">2. Voice Enhancer, 3-Band EQ, Pitch &amp; Tempo</h3>
+        <span class="badge">Local Offline Render</span>
+      </div>
+
+      <div class="preset-bar" role="group" aria-label="Studio presets">
+        <button class="preset-btn active" data-preset="podcast" type="button">Studio Podcast</button>
+        <button class="preset-btn" data-preset="voiceover" type="button">Crisp Voiceover</button>
+        <button class="preset-btn" data-preset="radio" type="button">Warm Radio</button>
+        <button class="preset-btn" data-preset="punch" type="button">Broadcast Punch</button>
+        <button class="preset-btn" data-preset="flat" type="button">Reset Flat</button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="slider-box">
+          <div class="slider-top"><span>Noise Reduction &amp; Gate</span><output id="nrv">55%</output></div>
+          <input id="nr" type="range" min="0" max="100" value="55">
+        </div>
+        <div class="slider-box">
+          <div class="slider-top"><span>Voice Enhancer / Presence</span><output id="enhv">55%</output></div>
+          <input id="enh" type="range" min="0" max="100" value="55">
+        </div>
+        <div class="slider-box">
+          <div class="slider-top"><span>Pitch Shift</span><output id="pitchv">0 st</output></div>
+          <input id="pitch" type="range" min="-8" max="8" step="0.5" value="0">
+        </div>
+        <div class="slider-box">
+          <div class="slider-top"><span>Tempo / Speed</span><output id="tempov">1.00x</output></div>
+          <input id="tempo" type="range" min="0.7" max="1.4" step="0.02" value="1">
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="slider-box">
+          <div class="slider-top"><span>EQ Low (120 Hz)</span><output id="eqLowVal">+1.0 dB</output></div>
+          <input id="eqLow" type="range" min="-12" max="12" step="0.5" value="1">
+        </div>
+        <div class="slider-box">
+          <div class="slider-top"><span>EQ Mid (2.8 kHz)</span><output id="eqMidVal">+3.0 dB</output></div>
+          <input id="eqMid" type="range" min="-12" max="12" step="0.5" value="3">
+        </div>
+        <div class="slider-box">
+          <div class="slider-top"><span>EQ High (8.5 kHz)</span><output id="eqHighVal">+2.0 dB</output></div>
+          <input id="eqHigh" type="range" min="-12" max="12" step="0.5" value="2">
+        </div>
+        <div>
+          <label for="exportFormat">Export Audio Format</label>
+          <select id="exportFormat">
+            <option value="wav" selected>WAV (.wav — 16-bit Uncompressed)</option>
+            <option value="webm">WEBM (.webm — Web Audio)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="btn" id="go" type="button" disabled>Enhance &amp; Render Voice</button>
+        <a class="btn ghost" id="dl" hidden download="luumiya-enhanced-voice.wav">Download Enhanced File</a>
+      </div>
+    </div>
+
+    <!-- 3. A/B Preview Players -->
+    <div class="subpanel" aria-labelledby="abTitle">
+      <div class="panel-head">
+        <h3 id="abTitle">3. A/B Listen &amp; Compare</h3>
+        <span class="badge">Original vs Enhanced</span>
+      </div>
+      <div class="preview">
+        <figure>
+          <figcaption>Original / Cropped Source</figcaption>
+          <audio id="orig" controls preload="metadata"></audio>
+        </figure>
+        <figure>
+          <figcaption>Cleaned &amp; Enhanced Output</figcaption>
+          <audio id="clean" controls preload="metadata"></audio>
+        </figure>
+      </div>
+    </div>
   </div>
 </section>
 
+<section class="card" id="user-guide" aria-labelledby="how">
+  <h2 id="how">Complete Studio Guide: Cleaning, Cropping, EQ, Pitch &amp; Tempo</h2>
+  <p class="lead">Practical workflow to turn raw recordings into clean, balanced audio for podcasts, YouTube videos, lectures, and voiceovers.</p>
+  <div class="guide-grid">
+    <div class="guide-box">
+      <h3>Record or Upload &amp; Crop</h3>
+      <ol>
+        <li>Click <strong>Record Live Voice</strong> or choose an audio file (MP3, WAV, OGG, M4A, WEBM up to 100 MB).</li>
+        <li>Adjust <strong>Crop Start</strong> and <strong>Crop End</strong> sliders while viewing the highlighted region on the waveform.</li>
+        <li>Click <strong>Crop / Trim Selected Range</strong> to remove silence or mistakes at the start or end.</li>
+      </ol>
+    </div>
+    <div class="guide-box">
+      <h3>Shape EQ, Pitch, Tempo &amp; Enhancer</h3>
+      <ol>
+        <li>Pick a starting preset (<strong>Studio Podcast</strong>, <strong>Crisp Voiceover</strong>, <strong>Warm Radio</strong>, or <strong>Broadcast Punch</strong>).</li>
+        <li>Fine-tune <strong>EQ Low (120 Hz)</strong>, <strong>EQ Mid (2.8 kHz)</strong>, and <strong>EQ High (8.5 kHz)</strong> for warmth and vocal intelligibility.</li>
+        <li>Adjust <strong>Pitch Shift</strong> (semitones) and <strong>Tempo / Speed</strong> (playback rate), then set <strong>Noise Reduction</strong> and <strong>Voice Enhancer</strong>.</li>
+      </ol>
+    </div>
+    <div class="guide-box">
+      <h3>Compare &amp; Export WAV or WEBM</h3>
+      <ol>
+        <li>Click <strong>Enhance &amp; Render Voice</strong> to render your changes locally.</li>
+        <li>Compare the <strong>Original</strong> and <strong>Cleaned &amp; Enhanced</strong> players at matched volume.</li>
+        <li>Select <strong>WAV (.wav)</strong> or <strong>WEBM (.webm)</strong> and click <strong>Download Enhanced File</strong>.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="faq" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">Frequently Asked Questions (FAQ)</h2>
+  <div class="faq-list">
+    <details class="faq-item" open>
+      <summary>Are my recordings or uploaded files sent to a remote server?</summary>
+      <p>No. Audio capture, waveform trimming, EQ filtering, pitch and tempo adjustments, dynamics compression, noise gating, and export encoding run in your browser on your device.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Which download formats are available?</summary>
+      <p>You can export your final audio as <strong>WAV (.wav)</strong> for broad editor/DAW compatibility or <strong>WEBM (.webm)</strong> via browser media recording.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How do Pitch Shift and Tempo work together?</summary>
+      <p>In Web Audio buffer playback, changing speed alters both playback tempo and pitch naturally; our processor computes the combined playback rate cleanly so your rendered file matches your selected pitch and tempo values.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can this tool fix severely clipped or distorted audio?</summary>
+      <p>It reduces steady background hum/hiss, shapes tonal balance, and levels dynamics, but severe digital clipping or missing syllables cannot be fully restored. Always keep an unedited backup of your original file.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What copyright, privacy, and AdSense content guidelines apply?</summary>
+      <p>Only process recordings that you own or have rights to use, avoid unauthorized copyrighted audio or deceptive claims, and see our <a href="/privacy-policy">Privacy Policy</a>, <a href="/terms">Terms of Service</a>, and <a href="/disclaimer">Disclaimer</a>.</p>
+    </details>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="next-steps">
+  <h2 id="next-steps">Connected Tools &amp; Creator Guides</h2>
+  <div class="grid">
+    <article class="mini-card">
+      <h3>Transcribe Cleaned Voice</h3>
+      <p>After cleaning your recording, open <a href="/audio-to-text">Audio to Text &amp; Voice Studio</a> to generate editable transcripts, translate languages, or export SRT and VTT captions.</p>
+    </article>
+    <article class="mini-card">
+      <h3>Creator Guides &amp; Tutorials</h3>
+      <p>Explore practical workflows in <a href="/guides">Creator Guides Hub</a> and <a href="/guides/clean-podcast-voice-recordings">How to Clean Background Noise from Voice Recordings</a>.</p>
+    </article>
+    <article class="mini-card">
+      <h3>Visual &amp; Studio Resources</h3>
+      <p>Pair your cleaned voiceovers with visuals using <a href="/background-remover">AI Background Remover</a> or learn more on <a href="/about">About Luumiya Studio</a>.</p>
+    </article>
+  </div>
+</section>
 </div></main>
+
 <footer class="site">
   <div class="wrap">
     <div class="footer-top">
@@ -481,23 +515,21 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
           </span>
           <span class="brand-text">Luumiya Studio</span>
         </a>
-        <p class="footer-brand-desc">Privacy-first browser AI tools for background removal, audio transcription, and voice enhancement. Everything runs locally on your device with zero server uploads.</p>
-        <p class="footer-meta">Publisher: Parveen Kumar &middot; Hansi, Haryana, India</p>
+        <p class="footer-brand-desc">Browser-based audio cleaning, EQ/pitch/tempo shaping, waveform cropping, transcription, and visual creator tools.</p>
+        <p class="footer-meta">Publisher: Parveen Kumar &middot; India</p>
       </div>
       <div class="footer-col">
         <h4>AI Tools</h4>
         <ul>
           <li><a href="/background-remover">AI Background Remover</a></li>
-          <li><a href="/audio-to-text">Audio to Text &amp; SRT</a></li>
-          <li><a href="/voice-cleaner">AI Voice Cleaner</a></li>
+          <li><a href="/audio-to-text">Audio to Text &amp; Voice Studio</a></li>
+          <li><a href="/voice-cleaner">Pro AI Voice Cleaner</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Guides &amp; Studio</h4>
         <ul>
           <li><a href="/guides">Creator Guides Hub</a></li>
-          <li><a href="/guides/remove-image-background-privately">Background Removal Guide</a></li>
-          <li><a href="/guides/create-srt-subtitles-from-audio">SRT Subtitle Guide</a></li>
           <li><a href="/guides/clean-podcast-voice-recordings">Voice Cleaning Guide</a></li>
           <li><a href="/about">About Luumiya Studio</a></li>
         </ul>
@@ -525,85 +557,331 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     </div>
   </div>
 </footer>
+
 <script type="module">
 const $ = (id) => document.getElementById(id);
-let src = null, origUrl = null, cleanedUrl = null;
-const say = (m, err = false) => { $('status').textContent = m; $('status').classList.toggle('error', err); };
 
-['nr', 'clar'].forEach((id) => $(id).addEventListener('input', () => ($(id + 'v').textContent = $(id).value)));
-$('file').addEventListener('change', (e) => load(e.target.files[0]));
-$('go').addEventListener('click', clean);
-window.addEventListener('pagehide', () => {
-  if (origUrl) URL.revokeObjectURL(origUrl);
-  if (cleanedUrl) URL.revokeObjectURL(cleanedUrl);
-});
+let srcBuf = null;
+let origUrl = null;
+let cleanedUrl = null;
+let busy = false;
 
-async function load(file) {
-  if (!file) return;
-  const validExt = /\.(mp3|wav|ogg|m4a)$/i.test(file.name);
-  const validMime = /^audio\//i.test(file.type || '');
-  if (!validExt && !validMime) return say('Please choose an MP3, WAV, OGG or M4A file.', true);
-  if (file.size > 100 * 1024 * 1024) return say('This file is larger than 100 MB. Please choose a shorter recording.', true);
+let mediaRecorder = null;
+let recChunks = [];
+let recStream = null;
+let recCtx = null;
+let recAnalyser = null;
+let meterRaf = null;
+
+const say = (m, err = false, ok = false) => {
+  const el = $('status');
+  el.textContent = m;
+  el.classList.toggle('error', Boolean(err));
+  el.classList.toggle('ok', Boolean(ok && !err));
+};
+const setProg = (v) => { $('prog').value = v; };
+const setIndeterminate = () => { $('prog').removeAttribute('value'); };
+
+const PRESETS = {
+  podcast:  { nr: 55, enh: 55, pitch: 0,  tempo: 1.00, low: 1.5,  mid: 3.5, high: 2.5 },
+  voiceover:{ nr: 65, enh: 70, pitch: 0,  tempo: 1.00, low: -1.0, mid: 4.5, high: 3.5 },
+  radio:    { nr: 60, enh: 60, pitch: -1, tempo: 1.00, low: 3.5,  mid: 3.0, high: 1.5 },
+  punch:    { nr: 70, enh: 80, pitch: 0,  tempo: 1.04, low: 2.5,  mid: 5.0, high: 4.0 },
+  flat:     { nr: 0,  enh: 0,  pitch: 0,  tempo: 1.00, low: 0,    mid: 0,   high: 0 },
+};
+
+function updateControlLabels() {
+  $('nrv').textContent = `${$('nr').value}%`;
+  $('enhv').textContent = `${$('enh').value}%`;
+  const p = Number($('pitch').value);
+  $('pitchv').textContent = `${p > 0 ? '+' : ''}${p.toFixed(1)} st`;
+  $('tempov').textContent = `${Number($('tempo').value).toFixed(2)}x`;
+  const l = Number($('eqLow').value);
+  const m = Number($('eqMid').value);
+  const h = Number($('eqHigh').value);
+  $('eqLowVal').textContent = `${l > 0 ? '+' : ''}${l.toFixed(1)} dB`;
+  $('eqMidVal').textContent = `${m > 0 ? '+' : ''}${m.toFixed(1)} dB`;
+  $('eqHighVal').textContent = `${h > 0 ? '+' : ''}${h.toFixed(1)} dB`;
+}
+
+function applyPreset(name) {
+  const cfg = PRESETS[name];
+  if (!cfg) return;
+  $('nr').value = String(cfg.nr);
+  $('enh').value = String(cfg.enh);
+  $('pitch').value = String(cfg.pitch);
+  $('tempo').value = String(cfg.tempo);
+  $('eqLow').value = String(cfg.low);
+  $('eqMid').value = String(cfg.mid);
+  $('eqHigh').value = String(cfg.high);
+  document.querySelectorAll('.preset-btn').forEach((b) => {
+    b.classList.toggle('active', b.dataset.preset === name);
+  });
+  updateControlLabels();
+  drawWaveform();
+}
+
+function syncTrimControls() {
+  if (!srcBuf) {
+    $('trimStart').disabled = true;
+    $('trimEnd').disabled = true;
+    $('trimStart').value = '0';
+    $('trimEnd').value = '0';
+    $('trimStartVal').textContent = '0.00s';
+    $('trimEndVal').textContent = '0.00s';
+    $('clipMetaBadge').textContent = 'Duration: 0.00s';
+    $('applyCropBtn').disabled = true;
+    $('resetTrimBtn').disabled = true;
+    $('clearClipBtn').disabled = true;
+    $('go').disabled = true;
+    return;
+  }
+  const dur = Number(srcBuf.duration.toFixed(2));
+  $('trimStart').disabled = busy;
+  $('trimEnd').disabled = busy;
+  $('trimStart').max = String(dur);
+  $('trimEnd').max = String(dur);
+  if (Number($('trimEnd').value) <= 0 || Number($('trimEnd').value) > dur) {
+    $('trimEnd').value = String(dur);
+  }
+  if (Number($('trimStart').value) >= Number($('trimEnd').value)) {
+    $('trimStart').value = '0';
+  }
+  $('trimStartVal').textContent = `${Number($('trimStart').value).toFixed(2)}s`;
+  $('trimEndVal').textContent = `${Number($('trimEnd').value).toFixed(2)}s`;
+  $('clipMetaBadge').textContent = `Duration: ${dur.toFixed(2)}s · ${srcBuf.numberOfChannels}ch · ${srcBuf.sampleRate}Hz`;
+  $('applyCropBtn').disabled = busy;
+  $('resetTrimBtn').disabled = busy;
+  $('clearClipBtn').disabled = busy;
+  $('go').disabled = busy;
+}
+
+function drawWaveform() {
+  const canvas = $('waveCanvas');
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width;
+  const h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  if (!srcBuf) {
+    ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+    ctx.beginPath();
+    ctx.moveTo(0, h / 2);
+    ctx.lineTo(w, h / 2);
+    ctx.stroke();
+    return;
+  }
+
+  const ch0 = srcBuf.getChannelData(0);
+  const step = Math.max(1, Math.floor(ch0.length / w));
+  const dur = srcBuf.duration || 1;
+  const startSec = Math.min(Number($('trimStart').value), Number($('trimEnd').value));
+  const endSec = Math.max(Number($('trimStart').value), Number($('trimEnd').value));
+  const xStart = Math.max(0, Math.min(w, (startSec / dur) * w));
+  const xEnd = Math.max(0, Math.min(w, (endSec / dur) * w));
+
+  ctx.fillStyle = 'rgba(56,189,248,0.14)';
+  ctx.fillRect(xStart, 0, Math.max(2, xEnd - xStart), h);
+
+  for (let x = 0; x < w; x++) {
+    const startIdx = x * step;
+    const endIdx = Math.min(ch0.length, startIdx + step);
+    let peak = 0;
+    for (let i = startIdx; i < endIdx; i++) {
+      const v = Math.abs(ch0[i]);
+      if (v > peak) peak = v;
+    }
+    const barH = Math.max(2, peak * (h * 0.88));
+    const inCrop = x >= xStart && x <= xEnd;
+    ctx.fillStyle = inCrop ? '#818cf8' : 'rgba(148,163,184,0.32)';
+    ctx.fillRect(x, (h - barH) / 2, 1, barH);
+  }
+
+  ctx.strokeStyle = '#ec4899';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(xStart, 0); ctx.lineTo(xStart, h);
+  ctx.moveTo(xEnd, 0); ctx.lineTo(xEnd, h);
+  ctx.stroke();
+}
+
+function setSourceBuffer(buffer, labelMsg) {
+  srcBuf = buffer;
+  $('trimStart').value = '0';
+  $('trimEnd').value = String(buffer.duration.toFixed(2));
+  syncTrimControls();
+  drawWaveform();
+  if (labelMsg) say(labelMsg, false, true);
+}
+
+async function loadFile(file) {
+  if (!file || busy) return;
+  const validExt = /\.(mp3|wav|ogg|m4a|webm|aac|flac)$/i.test(file.name);
+  const validMime = /^(audio|video)\//i.test(file.type || '');
+  if (!validExt && !validMime) {
+    return say('Please choose an MP3, WAV, OGG, M4A, WEBM or FLAC file.', true);
+  }
+  if (file.size > 100 * 1024 * 1024) {
+    return say('This file is larger than 100 MB. Please choose a shorter recording.', true);
+  }
+  busy = true;
+  syncTrimControls();
+  say('Decoding audio file on your device…');
+  setIndeterminate();
   if (origUrl) URL.revokeObjectURL(origUrl);
   origUrl = URL.createObjectURL(file);
   $('orig').src = origUrl;
-  $('go').disabled = true;
-  src = null;
+
   let ctx = null;
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     ctx = new AudioCtx();
-    src = await ctx.decodeAudioData(await file.arrayBuffer());
-    $('go').disabled = false;
-    say('Ready. Adjust the sliders, then press Clean voice.');
+    const decoded = await ctx.decodeAudioData(await file.arrayBuffer());
+    busy = false;
+    setProg(0);
+    setSourceBuffer(decoded, `Loaded "${file.name}". Adjust crop range, EQ, pitch/tempo, or click Enhance & Render Voice.`);
   } catch (err) {
     console.error(err);
-    say('This file could not be decoded. Try another format or re-export it.', true);
+    busy = false;
+    setProg(0);
+    syncTrimControls();
+    say('Could not decode this audio file. Try another file or format.', true);
   } finally {
     if (ctx) await ctx.close().catch(() => {});
   }
 }
 
-async function clean() {
-  if (!src) return;
-  $('go').disabled = true;
-  say('Cleaning on your device…');
-  const nr = $('nr').value / 100, clar = $('clar').value / 100;
-  try {
-    const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-    const off = new OfflineCtx(src.numberOfChannels, src.length, src.sampleRate);
-    const node = off.createBufferSource();
-    node.buffer = src;
-    const hp = off.createBiquadFilter();
-    hp.type = 'highpass'; hp.frequency.value = 60 + nr * 120; hp.Q.value = 0.7;
-    const eq = off.createBiquadFilter();
-    eq.type = 'peaking'; eq.frequency.value = 3000; eq.Q.value = 1; eq.gain.value = clar * 6;
-    const comp = off.createDynamicsCompressor();
-    comp.threshold.value = -24; comp.ratio.value = 3 + nr * 3; comp.attack.value = 0.01; comp.release.value = 0.2;
-    node.connect(hp).connect(eq).connect(comp).connect(off.destination);
-    node.start();
-    const out = gate(await off.startRendering(), nr);
-    const url = URL.createObjectURL(wav(out));
-    if (cleanedUrl) URL.revokeObjectURL(cleanedUrl);
-    cleanedUrl = url;
-    $('clean').src = url;
-    $('dl').href = url;
-    $('dl').hidden = false;
-    say('Done. Compare the original and cleaned players.');
-  } catch (err) {
-    console.error(err);
-    say('Cleaning failed in this browser. Try a shorter file.', true);
+async function startRecording() {
+  if (busy || mediaRecorder) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    return say('Microphone recording is not supported in this browser.', true);
   }
-  $('go').disabled = false;
+  try {
+    recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recChunks = [];
+    const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : '';
+    mediaRecorder = mimeType ? new MediaRecorder(recStream, { mimeType }) : new MediaRecorder(recStream);
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    recCtx = new AudioCtx();
+    const source = recCtx.createMediaStreamSource(recStream);
+    recAnalyser = recCtx.createAnalyser();
+    recAnalyser.fftSize = 256;
+    source.connect(recAnalyser);
+    const freqData = new Uint8Array(recAnalyser.frequencyBinCount);
+
+    const tickMeter = () => {
+      if (!recAnalyser) return;
+      recAnalyser.getByteFrequencyData(freqData);
+      let sum = 0;
+      for (let i = 0; i < freqData.length; i++) sum += freqData[i];
+      const pct = Math.min(100, Math.round((sum / (freqData.length * 255)) * 180));
+      $('micMeter').style.width = `${pct}%`;
+      meterRaf = requestAnimationFrame(tickMeter);
+    };
+    tickMeter();
+
+    mediaRecorder.ondataavailable = (e) => {
+      if (e.data && e.data.size > 0) recChunks.push(e.data);
+    };
+    mediaRecorder.onstop = async () => {
+      if (meterRaf) cancelAnimationFrame(meterRaf);
+      $('micMeter').style.width = '0%';
+      if (recStream) { recStream.getTracks().forEach((t) => t.stop()); recStream = null; }
+      if (recCtx) { await recCtx.close().catch(() => {}); recCtx = null; recAnalyser = null; }
+
+      const blob = new Blob(recChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+      mediaRecorder = null;
+      $('recStartBtn').disabled = false;
+      $('recStopBtn').disabled = true;
+
+      if (origUrl) URL.revokeObjectURL(origUrl);
+      origUrl = URL.createObjectURL(blob);
+      $('orig').src = origUrl;
+
+      let decodeCtx = null;
+      try {
+        decodeCtx = new AudioCtx();
+        const decoded = await decodeCtx.decodeAudioData(await blob.arrayBuffer());
+        setSourceBuffer(decoded, 'Live recording captured! Crop if needed and click Enhance & Render Voice.');
+      } catch (err) {
+        say(`Could not process recording: ${err.message}`, true);
+      } finally {
+        if (decodeCtx) await decodeCtx.close().catch(() => {});
+      }
+    };
+
+    mediaRecorder.start();
+    $('recStartBtn').disabled = true;
+    $('recStopBtn').disabled = false;
+    say('Recording live voice… speak clearly and click Stop Recording when done.');
+  } catch (err) {
+    say(`Microphone permission/error: ${err.message}`, true);
+  }
 }
 
-// Simple adaptive noise gate: frames quieter than an estimated noise floor get attenuated.
-function gate(buf, nr) {
-  const sr = buf.sampleRate, n = buf.length, ch = buf.numberOfChannels;
+function stopRecording() {
+  if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+    mediaRecorder.stop();
+  }
+}
+
+async function applyCrop() {
+  if (!srcBuf || busy) return;
+  const sTime = Math.min(Number($('trimStart').value), Number($('trimEnd').value));
+  const eTime = Math.max(Number($('trimStart').value), Number($('trimEnd').value));
+  const startSample = Math.max(0, Math.min(srcBuf.length - 1, Math.floor(sTime * srcBuf.sampleRate)));
+  const endSample = Math.max(startSample + 1, Math.min(srcBuf.length, Math.floor(eTime * srcBuf.sampleRate)));
+  const newLen = endSample - startSample;
+
+  const cropped = new AudioBuffer({
+    length: newLen,
+    numberOfChannels: srcBuf.numberOfChannels,
+    sampleRate: srcBuf.sampleRate,
+  });
+  for (let c = 0; c < srcBuf.numberOfChannels; c++) {
+    cropped.getChannelData(c).set(srcBuf.getChannelData(c).subarray(startSample, endSample));
+  }
+
+  if (origUrl) URL.revokeObjectURL(origUrl);
+  origUrl = URL.createObjectURL(encodeWavBlob(cropped));
+  $('orig').src = origUrl;
+  setSourceBuffer(cropped, `Cropped to ${sTime.toFixed(2)}s – ${eTime.toFixed(2)}s (${cropped.duration.toFixed(2)}s).`);
+}
+
+function resetTrim() {
+  if (!srcBuf || busy) return;
+  $('trimStart').value = '0';
+  $('trimEnd').value = String(srcBuf.duration.toFixed(2));
+  syncTrimControls();
+  drawWaveform();
+  say('Crop range reset to full recording.');
+}
+
+function clearAudio() {
+  if (busy) return;
+  stopRecording();
+  srcBuf = null;
+  $('file').value = '';
+  if (origUrl) { URL.revokeObjectURL(origUrl); origUrl = null; }
+  if (cleanedUrl) { URL.revokeObjectURL(cleanedUrl); cleanedUrl = null; }
+  $('orig').removeAttribute('src');
+  $('clean').removeAttribute('src');
+  $('dl').hidden = true;
+  syncTrimControls();
+  drawWaveform();
+  say('Audio cleared.');
+}
+
+function applyNoiseGate(buf, nrNorm) {
+  const sr = buf.sampleRate;
+  const n = buf.length;
+  const ch = buf.numberOfChannels;
   const out = new AudioBuffer({ length: n, numberOfChannels: ch, sampleRate: sr });
   const frame = Math.max(1, Math.round(0.02 * sr));
   const data = [...Array(ch)].map((_, c) => buf.getChannelData(c));
   const rms = [];
+
   for (let f = 0; f * frame < n; f++) {
     let peakSq = 0;
     const end = Math.min(n, (f + 1) * frame);
@@ -615,57 +893,246 @@ function gate(buf, nr) {
     }
     rms.push(Math.sqrt(peakSq));
   }
+
   const sorted = [...rms].sort((a, b) => a - b);
   const floor = sorted[Math.floor(sorted.length * 0.1)] || 0;
-  const threshold = floor * (1.5 + nr * 4);
-  const reduction = 1 - nr * 0.9;
-  let g = 1;
+  const threshold = floor * (1.4 + nrNorm * 4.2);
+  const reduction = Math.max(0.05, 1 - nrNorm * 0.9);
+  let gain = 1;
+
   for (let f = 0; f < rms.length; f++) {
     const target = rms[f] < threshold ? reduction : 1;
-    g = g * 0.8 + target * 0.2;
+    gain = gain * 0.78 + target * 0.22;
     const end = Math.min(n, (f + 1) * frame);
     for (let c = 0; c < ch; c++) {
-      const src = data[c], dst = out.getChannelData(c);
-      for (let i = f * frame; i < end; i++) dst[i] = src[i] * g;
+      const sArr = data[c];
+      const dArr = out.getChannelData(c);
+      for (let i = f * frame; i < end; i++) dArr[i] = sArr[i] * gain;
     }
   }
   return out;
 }
 
-function wav(b) {
-  const ch = b.numberOfChannels, sr = b.sampleRate, n = b.length;
+function normalizePeak(buf, targetPeak = 0.92) {
+  const ch = buf.numberOfChannels;
+  const n = buf.length;
+  let maxPeak = 0;
+  for (let c = 0; c < ch; c++) {
+    const d = buf.getChannelData(c);
+    for (let i = 0; i < n; i++) {
+      const a = Math.abs(d[i]);
+      if (a > maxPeak) maxPeak = a;
+    }
+  }
+  if (maxPeak <= 0.0001) return buf;
+  const scale = Math.min(2.5, targetPeak / maxPeak);
+  for (let c = 0; c < ch; c++) {
+    const d = buf.getChannelData(c);
+    for (let i = 0; i < n; i++) d[i] = Math.max(-1, Math.min(1, d[i] * scale));
+  }
+  return buf;
+}
+
+function encodeWavBlob(b) {
+  const ch = b.numberOfChannels;
+  const sr = b.sampleRate;
+  const n = b.length;
   const view = new DataView(new ArrayBuffer(44 + n * ch * 2));
   const put = (o, s) => { for (let i = 0; i < s.length; i++) view.setUint8(o + i, s.charCodeAt(i)); };
-  put(0, 'RIFF'); view.setUint32(4, 36 + n * ch * 2, true); put(8, 'WAVE');
-  put(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
-  view.setUint16(22, ch, true); view.setUint32(24, sr, true); view.setUint32(28, sr * ch * 2, true);
-  view.setUint16(32, ch * 2, true); view.setUint16(34, 16, true);
-  put(36, 'data'); view.setUint32(40, n * ch * 2, true);
+  put(0, 'RIFF');
+  view.setUint32(4, 36 + n * ch * 2, true);
+  put(8, 'WAVE');
+  put(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, ch, true);
+  view.setUint32(24, sr, true);
+  view.setUint32(28, sr * ch * 2, true);
+  view.setUint16(32, ch * 2, true);
+  view.setUint16(34, 16, true);
+  put(36, 'data');
+  view.setUint32(40, n * ch * 2, true);
   const chans = [...Array(ch)].map((_, i) => b.getChannelData(i));
   let o = 44;
-  for (let i = 0; i < n; i++) for (let c = 0; c < ch; c++) {
-    const s = Math.max(-1, Math.min(1, chans[c][i]));
-    view.setInt16(o, s < 0 ? s * 0x8000 : s * 0x7fff, true); o += 2;
+  for (let i = 0; i < n; i++) {
+    for (let c = 0; c < ch; c++) {
+      const s = Math.max(-1, Math.min(1, chans[c][i]));
+      view.setInt16(o, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+      o += 2;
+    }
   }
   return new Blob([view], { type: 'audio/wav' });
 }
+
+async function wavToWebmBlob(wavBlob) {
+  if (typeof MediaRecorder === 'undefined') return wavBlob;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+    const dest = ctx.createMediaStreamDestination();
+    const decoded = await ctx.decodeAudioData(await wavBlob.arrayBuffer());
+    const src = ctx.createBufferSource();
+    src.buffer = decoded;
+    src.connect(dest);
+    const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : 'audio/webm';
+    const rec = new MediaRecorder(dest.stream, { mimeType: mime });
+    const chunks = [];
+    rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+    const stopped = new Promise((res) => { rec.onstop = res; });
+    rec.start();
+    src.start();
+    src.onended = () => { try { if (rec.state !== 'inactive') rec.stop(); } catch (_) {} };
+    await stopped;
+    await ctx.close().catch(() => {});
+    const out = new Blob(chunks, { type: mime });
+    return out.size > 200 ? out : wavBlob;
+  } catch (_) {
+    return wavBlob;
+  }
+}
+
+async function enhanceAndRender() {
+  if (!srcBuf || busy) return;
+  busy = true;
+  syncTrimControls();
+  setIndeterminate();
+  say('Rendering voice enhancement, EQ, pitch/tempo, and noise gate…');
+
+  const nrNorm = Number($('nr').value) / 100;
+  const enhNorm = Number($('enh').value) / 100;
+  const pitchSemis = Number($('pitch').value);
+  const tempoRate = Number($('tempo').value);
+  const lowDb = Number($('eqLow').value);
+  const midDb = Number($('eqMid').value);
+  const highDb = Number($('eqHigh').value);
+  const fmt = $('exportFormat').value;
+
+  try {
+    const pitchRatio = Math.pow(2, pitchSemis / 12);
+    const playbackRate = Math.max(0.4, Math.min(2.2, tempoRate * pitchRatio));
+    const renderedLength = Math.max(1, Math.ceil(srcBuf.length / playbackRate));
+
+    const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const off = new OfflineCtx(srcBuf.numberOfChannels, renderedLength, srcBuf.sampleRate);
+
+    const srcNode = off.createBufferSource();
+    srcNode.buffer = srcBuf;
+    srcNode.playbackRate.value = playbackRate;
+
+    const hp = off.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 55 + nrNorm * 115 + enhNorm * 35;
+    hp.Q.value = 0.72;
+
+    const lowShelf = off.createBiquadFilter();
+    lowShelf.type = 'lowshelf';
+    lowShelf.frequency.value = 120;
+    lowShelf.gain.value = lowDb;
+
+    const midPeak = off.createBiquadFilter();
+    midPeak.type = 'peaking';
+    midPeak.frequency.value = 2800;
+    midPeak.Q.value = 1.1;
+    midPeak.gain.value = midDb + enhNorm * 4.5;
+
+    const highShelf = off.createBiquadFilter();
+    highShelf.type = 'highshelf';
+    highShelf.frequency.value = 8500;
+    highShelf.gain.value = highDb + enhNorm * 2.5;
+
+    const comp = off.createDynamicsCompressor();
+    comp.threshold.value = -22 - enhNorm * 6;
+    comp.knee.value = 16;
+    comp.ratio.value = 2.5 + nrNorm * 2.5 + enhNorm * 2;
+    comp.attack.value = 0.008;
+    comp.release.value = 0.18;
+
+    srcNode.connect(hp).connect(lowShelf).connect(midPeak).connect(highShelf).connect(comp).connect(off.destination);
+    srcNode.start();
+
+    const filtered = await off.startRendering();
+    const gated = nrNorm > 0 ? applyNoiseGate(filtered, nrNorm) : filtered;
+    const finalBuf = normalizePeak(gated, 0.92);
+
+    const wavBlob = encodeWavBlob(finalBuf);
+    let outBlob = wavBlob;
+    let ext = 'wav';
+    if (fmt === 'webm') {
+      outBlob = await wavToWebmBlob(wavBlob);
+      ext = outBlob.type.includes('webm') ? 'webm' : 'wav';
+    }
+
+    if (cleanedUrl) URL.revokeObjectURL(cleanedUrl);
+    cleanedUrl = URL.createObjectURL(outBlob);
+    $('clean').src = cleanedUrl;
+    $('dl').href = cleanedUrl;
+    $('dl').download = `luumiya-enhanced-voice.${ext}`;
+    $('dl').hidden = false;
+
+    setProg(100);
+    say(`Enhanced audio ready (${ext.toUpperCase()}). Listen in A/B players or download.`, false, true);
+  } catch (err) {
+    console.error(err);
+    say(`Processing error: ${err?.message || 'Unknown error'}`, true);
+  } finally {
+    setProg(0);
+    busy = false;
+    syncTrimControls();
+  }
+}
+
+$('file').addEventListener('change', (e) => loadFile(e.target.files[0]));
+$('recStartBtn').addEventListener('click', startRecording);
+$('recStopBtn').addEventListener('click', stopRecording);
+$('applyCropBtn').addEventListener('click', applyCrop);
+$('resetTrimBtn').addEventListener('click', resetTrim);
+$('clearClipBtn').addEventListener('click', clearAudio);
+$('go').addEventListener('click', enhanceAndRender);
+
+['nr', 'enh', 'pitch', 'tempo', 'eqLow', 'eqMid', 'eqHigh'].forEach((id) => {
+  $(id).addEventListener('input', () => {
+    document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+    updateControlLabels();
+  });
+});
+
+$('trimStart').addEventListener('input', () => {
+  const s = Number($('trimStart').value);
+  const e = Number($('trimEnd').value);
+  if (s > e) $('trimEnd').value = String(s);
+  $('trimStartVal').textContent = `${Number($('trimStart').value).toFixed(2)}s`;
+  $('trimEndVal').textContent = `${Number($('trimEnd').value).toFixed(2)}s`;
+  drawWaveform();
+});
+
+$('trimEnd').addEventListener('input', () => {
+  const s = Number($('trimStart').value);
+  const e = Number($('trimEnd').value);
+  if (e < s) $('trimStart').value = String(e);
+  $('trimStartVal').textContent = `${Number($('trimStart').value).toFixed(2)}s`;
+  $('trimEndVal').textContent = `${Number($('trimEnd').value).toFixed(2)}s`;
+  drawWaveform();
+});
+
+document.querySelectorAll('.preset-btn').forEach((btn) => {
+  btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+});
+
+window.addEventListener('pagehide', () => {
+  stopRecording();
+  if (origUrl) URL.revokeObjectURL(origUrl);
+  if (cleanedUrl) URL.revokeObjectURL(cleanedUrl);
+});
+
+updateControlLabels();
+syncTrimControls();
+drawWaveform();
 </script>
+
 <script>
-document.documentElement.classList.add('js');
 (function(){
   const saved = localStorage.getItem('luumiya-theme');
-  if (saved === 'light' || saved === 'dark') {
-    document.documentElement.setAttribute('data-theme', saved);
-  }
-  const items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.1 });
-    items.forEach((el) => io.observe(el));
-  } else {
-    items.forEach((el) => el.classList.add('in'));
-  }
+  if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
   const btn = document.getElementById('navToggle');
   const drawer = document.getElementById('mobileDrawer');
   if (btn && drawer) {
@@ -673,12 +1140,6 @@ document.documentElement.classList.add('js');
       const expanded = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', String(!expanded));
       drawer.hidden = expanded;
-    });
-    drawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        btn.setAttribute('aria-expanded', 'false');
-        drawer.hidden = true;
-      });
     });
   }
   const themeBtn = document.getElementById('themeToggle');
