@@ -26,7 +26,7 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"Background Remover","item":"https://studio.luumiya.com/background-remover"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luumiya AI Background Remover","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my photos uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The model runs in your browser, and your image stays on your device during processing."}}, {"@type": "Question", "name": "Which file formats can I use?", "acceptedAnswer": {"@type": "Answer", "text": "You can upload PNG, JPG and WEBP files up to 25 MB. The result always downloads as PNG."}}, {"@type": "Question", "name": "Why does the first run take longer?", "acceptedAnswer": {"@type": "Answer", "text": "The background-removal model downloads once and your browser caches it. Later runs start faster."}}, {"@type": "Question", "name": "Will every background be removed perfectly?", "acceptedAnswer": {"@type": "Answer", "text": "No. Fine hair, glass, smoke and busy patterns can leave soft or rough edges, so review the result before you publish it."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my photos uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The model runs in your browser, and your image stays on your device during processing."}}, {"@type": "Question", "name": "Which file formats can I use?", "acceptedAnswer": {"@type": "Answer", "text": "You can upload PNG, JPG and WEBP files up to 25 MB. The result always downloads as PNG."}}, {"@type":"Question", "name": "Why does the first run take longer?", "acceptedAnswer": {"@type": "Answer", "text": "The background-removal model downloads once and your browser caches it. Later runs start faster."}}, {"@type": "Question", "name": "Will every background be removed perfectly?", "acceptedAnswer": {"@type": "Answer", "text": "No. Fine hair, glass, smoke and busy patterns can leave soft or rough edges, so review the result before you publish it."}}]}</script>
 <style>/* Luumiya Studio – Ultimate Animated & SEO Studio Theme */
 :root{
   --bg:#050711;
@@ -454,6 +454,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 <select id="bg"><option value="transparent">Transparent</option><option value="#ffffff">White</option><option value="#1e293b">Slate</option><option value="#fde68a">Soft yellow</option><option value="#bfdbfe">Sky blue</option></select></div>
 <div><label for="qualityMode">Edge &amp; Speed</label>
 <select id="qualityMode"><option value="fast">Fast (512px · quantized)</option><option value="clean" selected>Clean Edges (1024px · full ISNet)</option></select></div>
+<label class="speed-opt"><input id="logoClean" type="checkbox" checked> Remove logo/text smudges (no dhabbe)</label>
 <button class="btn" id="dl" type="button" disabled>Download PNG</button>
 </div>
 <div class="preview">
@@ -606,7 +607,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 <script type="module">
 const $ = (id) => document.getElementById(id);
 const status = $('status'), prog = $('prog'), dz = $('dz'), out = $('out'), before = $('before'), dl = $('dl');
-const fileInfo = $('fileInfo'), fileNameEl = $('fileName'), fileMetaEl = $('fileMeta'), removeImgBtn = $('removeImg'), qualityModeEl = $('qualityMode');
+const fileInfo = $('fileInfo'), fileNameEl = $('fileName'), fileMetaEl = $('fileMeta'), removeImgBtn = $('removeImg'), qualityModeEl = $('qualityMode'), logoCleanEl = $('logoClean');
 const resultLoader = $('resultLoader'), loaderTitle = $('loaderTitle'), loaderSub = $('loaderSub');
 
 let beforeUrl = null, resultUrl = null, removeBgFn = null;
@@ -666,6 +667,70 @@ async function resizeForMode(file, isCleanMode) {
     const mime = isCleanMode ? 'image/png' : 'image/jpeg';
     const resizedBlob = await new Promise((resolve) => canvas.toBlob(resolve, mime, isCleanMode ? undefined : 0.9));
     return resizedBlob || file;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+async function cleanLogoSmudges(blob) {
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const w = img.naturalWidth, h = img.naturalHeight;
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const d = imgData.data;
+    const rawAlpha = new Uint8Array(w * h);
+    for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+      rawAlpha[p] = d[i + 3];
+    }
+
+    // Suppress semi-transparent background smudges (e.g. 12..185 alpha) while keeping crisp foreground
+    const cleanedAlpha = new Uint8Array(w * h);
+    for (let p = 0; p < rawAlpha.length; p++) {
+      const a = rawAlpha[p];
+      if (a <= 28) {
+        cleanedAlpha[p] = 0;
+      } else if (a >= 210) {
+        cleanedAlpha[p] = 255;
+      } else {
+        // Remap mid-alpha cleanly so faint background smudges disappear
+        const norm = (a - 28) / (210 - 28);
+        cleanedAlpha[p] = norm < 0.35 ? 0 : Math.min(255, Math.round(Math.pow((norm - 0.35) / 0.65, 1.35) * 255));
+      }
+    }
+
+    // Light 3x3 smoothing pass on edge transition pixels to prevent jagged stairs
+    const finalAlpha = new Uint8Array(cleanedAlpha);
+    for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        const idx = y * w + x;
+        const cur = cleanedAlpha[idx];
+        if (cur === 0 || cur === 255) continue;
+        let sum = 0;
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            sum += cleanedAlpha[(y + dy) * w + (x + dx)];
+          }
+        }
+        finalAlpha[idx] = Math.round(sum / 9);
+      }
+    }
+
+    for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+      d[i + 3] = finalAlpha[p];
+    }
+    ctx.putImageData(imgData, 0, 0);
+    return await new Promise((resolve, reject) => {
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Failed to clean alpha channel'))), 'image/png');
+    });
   } finally {
     URL.revokeObjectURL(url);
   }
@@ -775,7 +840,7 @@ async function handle(file) {
     if (currentJob !== jobId) return;
 
     loaderTitle.textContent = 'Removing background…';
-    const blob = await removeBackground(inputForModel, {
+    let blob = await removeBackground(inputForModel, {
       debug: false,
       model: isCleanMode ? 'isnet' : 'isnet_quint8',
       output: { format: 'image/png', quality: 1 },
@@ -792,6 +857,12 @@ async function handle(file) {
     });
 
     if (!blob || currentJob !== jobId) return;
+    if (logoCleanEl?.checked) {
+      loaderTitle.textContent = 'Cleaning smudges…';
+      blob = await cleanLogoSmudges(blob);
+    }
+    if (!blob || currentJob !== jobId) return;
+
     resultUrl = URL.createObjectURL(blob);
     out.src = resultUrl;
     prog.max = 100;
