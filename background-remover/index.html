@@ -529,7 +529,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 <script type="module">
 const $ = (id) => document.getElementById(id);
 const status = $('status'), prog = $('prog'), dz = $('dz'), out = $('out'), before = $('before'), dl = $('dl');
-let beforeUrl = null, resultUrl = null, removeBgFn = null, baseName = 'luumiya-background-removed';
+let beforeUrl = null, resultUrl = null, removeBgFn = null, baseName = 'luumiya-background-removed', busy = false;
 
 const say = (msg, isError = false) => { status.textContent = msg; status.classList.toggle('error', isError); };
 
@@ -546,7 +546,11 @@ async function getRemover() {
   return removeBgFn;
 }
 
-$('file').addEventListener('change', (e) => handle(e.target.files[0]));
+$('file').addEventListener('change', (e) => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  handle(f);
+});
 ['dragenter', 'dragover'].forEach((t) => dz.addEventListener(t, (e) => { e.preventDefault(); dz.classList.add('over'); }));
 ['dragleave', 'drop'].forEach((t) => dz.addEventListener(t, (e) => { e.preventDefault(); dz.classList.remove('over'); }));
 dz.addEventListener('drop', (e) => handle(e.dataTransfer.files[0]));
@@ -566,26 +570,32 @@ function applyBackground() {
 }
 
 async function handle(file) {
-  if (!file) return;
+  if (!file || busy) return;
   const validExt = /\.(png|jpe?g|webp)$/i.test(file.name);
   const validMime = ['image/png', 'image/jpeg', 'image/webp'].includes(file.type);
   if (!validExt && !validMime) return say('Please choose a PNG, JPG or WEBP image.', true);
   if (file.size > 25 * 1024 * 1024) return say('This file is larger than 25 MB. Please choose a smaller image.', true);
 
+  busy = true;
+  $('file').disabled = true;
   baseName = (file.name.replace(/\.[^.]+$/, '') || 'luumiya-cutout').replace(/[^a-z0-9-_]+/gi, '-').toLowerCase();
   if (beforeUrl) URL.revokeObjectURL(beforeUrl);
   beforeUrl = URL.createObjectURL(file);
   before.src = beforeUrl;
-  prog.value = 0;
+  prog.max = 100;
+  prog.value = 5;
   dl.disabled = true;
   try {
     say('Loading the AI model. The first run downloads it once and then it is cached.');
     const removeBackground = await getRemover();
     const blob = await removeBackground(file, {
+      debug: false,
+      model: 'isnet_quint8',
+      output: { format: 'image/png', quality: 0.92 },
       progress: (_key, current, total) => {
         if (total > 0) {
           prog.max = total;
-          prog.value = current;
+          prog.value = Math.max(prog.value, current);
         }
         say('Processing on your device…');
       },
@@ -600,6 +610,9 @@ async function handle(file) {
   } catch (err) {
     console.error(err);
     say(`Could not process this image: ${err?.message || 'Unknown error'}`, true);
+  } finally {
+    busy = false;
+    $('file').disabled = false;
   }
 }
 
