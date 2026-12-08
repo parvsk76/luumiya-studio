@@ -79,7 +79,10 @@
           "@type": "ContactPoint",
           "email": "vaniparveenhindi@gmail.com",
           "contactType": "customer support",
-          "availableLanguage": ["English", "Hindi"]
+          "availableLanguage": [
+            "English",
+            "Hindi"
+          ]
         }
       }
     },
@@ -116,6 +119,30 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Visit our Creator Guides hub for step-by-step instructions, quality tips, and troubleshooting walkthroughs across background removal, image compression, and voice cleaning."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take to get a reply?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We read every message and usually reply within a few business days. Replies can take longer during holidays or when many messages arrive at once. Including your browser, device, the tool name and a short description of the problem helps us answer faster."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you recover a file I forgot to download?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Because your photos and audio are processed in your browser and are never uploaded to our servers, we have no copy of them. If you close or refresh the tab before downloading, the result is lost and you will need to run the tool again with the original file. Save exports before leaving the page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I stop the morning and evening reminders or change cookie choices?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open the Cookie & Reminder Settings link in the footer of any page and switch reminders or advertising cookies off, or block notifications for studio.luumiya.com in your browser settings. You do not need to contact us for this, but we are happy to help if the controls do not work on your device."
           }
         }
       ]
@@ -463,7 +490,24 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   .bar{gap:8px}
   .brand-text{font-size:1rem}
 }
+
+/* Related links + consent footer helpers */
+.related-links .rel-grid{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.related-links .rel-grid li{border:1px solid var(--border,#2b3560);border-radius:14px;padding:14px 16px;background:var(--surface,rgba(16,21,39,.88));display:flex;flex-direction:column;gap:4px}
+.related-links .rel-grid a{font-weight:700;text-decoration:none}
+.related-links .rel-grid span{font-size:.88rem;color:var(--muted,#cbd5e1);line-height:1.45}
+.lc-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline}
 </style>
+<meta name="theme-color" content="#050711">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luumiya Studio – free private browser tools for images and audio">
+<meta name="twitter:image" content="https://studio.luumiya.com/og-image.png">
+<meta name="twitter:image:alt" content="Luumiya Studio – free private browser tools for images and audio">
+<link rel="alternate" hreflang="en" href="https://studio.luumiya.com/contact/">
+<link rel="alternate" hreflang="x-default" href="https://studio.luumiya.com/contact/">
+<script src="/assets/consent.js" defer></script>
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -587,6 +631,19 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   </div>
 </section>
 
+<!--lc-content-->
+<section class="reveal">
+  <h2>Other Reasons to Get in Touch</h2>
+  <ul>
+    <li><strong>Privacy and data requests:</strong> Ask what is stored on your device, request an explanation of our <a href="/privacy-policy/">Privacy Policy</a> or tell us you would like a consent or reminder setting explained. Most choices can be changed immediately with the <em>Cookie &amp; Reminder Settings</em> link in the footer.</li>
+    <li><strong>Copyright or content concerns:</strong> If you believe a page on Luumiya Studio uses your work without permission, send the page address, a description of the work and how to reach you. We review such notices promptly and remove or correct content when appropriate.</li>
+    <li><strong>Advertising quality:</strong> If an ad looks inappropriate, misleading or broken, tell us the page and a short description (and a screenshot if you can). We can report problem ads to the ad provider.</li>
+    <li><strong>Accessibility:</strong> If something on the site is hard to read, reach with a keyboard or use with a screen reader, let us know so we can improve it.</li>
+    <li><strong>Collaboration and guest ideas:</strong> We welcome suggestions for new tools, guides and honest partnerships that fit our privacy-first approach.</li>
+  </ul>
+  <p>We read every message and usually reply within a few business days. Please do not send passwords, bank details or confidential ID documents by email, and remember that we cannot see or recover files you processed in your browser.</p>
+</section>
+
 <section class="reveal">
   <h2>Quick Answers Before You Email</h2>
   <div class="faq-list">
@@ -606,9 +663,32 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
       <summary>Where can I find step-by-step tutorials for using the tools?</summary>
       <p>Visit our <a href="/guides/">Creator Guides hub</a>, including our <a href="/guides/remove-image-background-privately/">Background Removal Guide</a>, <a href="/guides/compress-resize-convert-images/">Image Compression Guide</a>, and <a href="/guides/clean-podcast-voice-recordings/">Voice Cleaning Guide</a>.</p>
     </details>
+      <details class="faq-item">
+      <summary>How long does it take to get a reply?</summary>
+      <p>We read every message and usually reply within a few business days. Replies can take longer during holidays or when many messages arrive at once. Including your browser, device, the tool name and a short description of the problem helps us answer faster.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can you recover a file I forgot to download?</summary>
+      <p>No. Because your photos and audio are processed in your browser and are never uploaded to our servers, we have no copy of them. If you close or refresh the tab before downloading, the result is lost and you will need to run the tool again with the original file. Save exports before leaving the page.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How do I stop the morning and evening reminders or change cookie choices?</summary>
+      <p>Open the <em>Cookie &amp; Reminder Settings</em> link in the footer of any page and switch reminders or advertising cookies off, or block notifications for studio.luumiya.com in your browser settings. You do not need to contact us for this, but we are happy to help if the controls do not work on your device.</p>
+    </details>
   </div>
 </section>
 
+<section class="reveal related-links">
+  <h2>Keep exploring Luumiya Studio</h2>
+  <ul class="rel-grid">
+    <li><a href="/guides/">All Creator Guides</a><span>Browse every tutorial in one place.</span></li>
+    <li><a href="/cookie-policy/">Cookie Policy</a><span>Cookies, ads and reminder settings explained.</span></li>
+    <li><a href="/privacy-policy/">Privacy Policy</a><span>How your files and data are handled.</span></li>
+    <li><a href="/about/">About Luumiya Studio</a><span>Who builds the tools and why they run locally.</span></li>
+    <li><a href="/background-remover/">AI Background Remover</a><span>Make transparent PNG cutouts or solid studio backdrops.</span></li>
+    <li><a href="/image-studio/">Image Compressor &amp; Resizer</a><span>Shrink KB, set exact pixels and convert WebP, JPG, PNG.</span></li>
+  </ul>
+</section>
 </div></main>
 <footer class="site">
   <div class="wrap">
@@ -648,6 +728,8 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms/">Terms of Service</a></li>
           <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+          <li><a href="#cookie-settings" data-cookie-settings>Cookie &amp; Reminder Settings</a></li>
         </ul>
       </div>
     </div>
@@ -659,6 +741,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
         <a href="/privacy-policy/">Privacy</a>
         <a href="/terms/">Terms</a>
         <a href="/disclaimer/">Disclaimer</a>
+        <a href="/cookie-policy/">Cookies</a>
         <a href="/contact/">Contact</a>
       </div>
     </div>

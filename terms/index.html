@@ -54,7 +54,7 @@
       "name": "Terms of Service — Luumiya Studio",
       "description": "Read the Terms of Service governing your use of Luumiya Studio's browser-local AI tools, creator guides, and website content.",
       "inLanguage": "en",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-08",
       "isPartOf": {
         "@type": "WebSite",
         "@id": "https://studio.luumiya.com/#website",
@@ -102,6 +102,30 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "No. Luumiya Studio is provided on an as-is and as-available basis and tools, models, or guides may be updated, modified, or discontinued at any time without prior notice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use the tools for client work or my business?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You may use the tools for personal, educational and business projects as long as you have the rights to the photos and audio you process and you follow the law. Luumiya Studio claims no ownership of your files or exports. The service is provided as is, so review all results before delivering them to customers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if the site changes or a tool is removed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We may update, replace or retire tools to improve the service. Because your files stay on your device, nothing you created is held by us and nothing is lost when a tool changes. Download and keep your own copies of important exports."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the morning and evening notifications part of the terms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are optional. By turning them on you agree to receive at most two browser notifications per day from this site while you are online, and you can switch them off at any time in the footer settings or your browser. They do not affect your access to any tool."
           }
         }
       ]
@@ -427,7 +451,24 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   .bar{gap:8px}
   .brand-text{font-size:1rem}
 }
+
+/* Related links + consent footer helpers */
+.related-links .rel-grid{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.related-links .rel-grid li{border:1px solid var(--border,#2b3560);border-radius:14px;padding:14px 16px;background:var(--surface,rgba(16,21,39,.88));display:flex;flex-direction:column;gap:4px}
+.related-links .rel-grid a{font-weight:700;text-decoration:none}
+.related-links .rel-grid span{font-size:.88rem;color:var(--muted,#cbd5e1);line-height:1.45}
+.lc-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline}
 </style>
+<meta name="theme-color" content="#050711">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luumiya Studio – free private browser tools for images and audio">
+<meta name="twitter:image" content="https://studio.luumiya.com/og-image.png">
+<meta name="twitter:image:alt" content="Luumiya Studio – free private browser tools for images and audio">
+<link rel="alternate" hreflang="en" href="https://studio.luumiya.com/terms/">
+<link rel="alternate" hreflang="x-default" href="https://studio.luumiya.com/terms/">
+<script src="/assets/consent.js" defer></script>
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -521,8 +562,34 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   <p>To the fullest extent permitted by applicable law, Luumiya Studio and founder and publisher <strong>Parveen Kumar</strong> (Hansi, Haryana, India) shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, revenue, or goodwill arising from your use of or inability to use the website. Questions may be sent to <a href="mailto:vaniparveenhindi@gmail.com">vaniparveenhindi@gmail.com</a> or via our <a href="/contact/">Contact page</a>.</p>
 </section>
 
+<!--lc-content-->
 <section class="reveal">
-  <h2>7. Frequently Asked Questions About These Terms</h2>
+  <h2>7. Prohibited Uses in More Detail</h2>
+  <p>You agree not to use Luumiya Studio to process material you have no right to use, to create content that is unlawful, defamatory, harassing or sexually exploitative, to impersonate a person or mislead others (for example, with deceptive edited images or voices), to infringe copyright or privacy, or to overload, probe or attack the site and its infrastructure. Automated scraping that harms performance is not permitted. You are responsible for what you create with the tools and for following the laws that apply to you.</p>
+</section>
+
+<section class="reveal">
+  <h2>8. Copyright Complaints and Content Reports</h2>
+  <p>We respect intellectual property. If you believe content on this site infringes your rights, send us the page address, a clear description of the work, your contact details and a statement that you are the owner or authorised to act for the owner, through the <a href="/contact/">Contact page</a>. We will review valid notices promptly and may remove or correct material. Because your media is not uploaded to us, we cannot remove files you processed on your own device.</p>
+</section>
+
+<section class="reveal">
+  <h2>9. Advertising, Cookies and Optional Notifications</h2>
+  <p>The service is supported by advertising. By using the site you acknowledge that ads may appear and that personalized advertising is only used if you consent. You must not click ads for any improper purpose, and we do not encourage anyone to do so. Optional reminder notifications are enabled only by your choice and can be turned off at any time. See the <a href="/cookie-policy/">Cookie Policy</a> and <a href="/privacy-policy/">Privacy Policy</a>.</p>
+</section>
+
+<section class="reveal">
+  <h2>10. Availability, Changes and Termination</h2>
+  <p>We may change, suspend or discontinue any tool or page at any time, for example to fix problems, comply with the law or improve performance. We may block access that harms the site or other users. We do not guarantee uninterrupted or error-free operation, and you should keep copies of your source files. Your rights to your own media continue regardless of any change to the service.</p>
+</section>
+
+<section class="reveal">
+  <h2>11. Governing Law and Contact</h2>
+  <p>These terms are governed by the laws of India. Disputes will be handled by the courts with jurisdiction over Haryana, India, unless local consumer law gives you the right to use another forum. If any part of these terms is found unenforceable, the rest continues to apply. We may update the terms and will change the &ldquo;last updated&rdquo; date when we do; continued use after an update means you accept the revised terms. Questions: <a href="mailto:vaniparveenhindi@gmail.com">vaniparveenhindi@gmail.com</a>. <strong>Last updated: December 8, 2026.</strong></p>
+</section>
+
+<section class="reveal">
+  <h2>12. Frequently Asked Questions About These Terms</h2>
   <div class="faq-list">
     <details class="faq-item" open>
       <summary>Who owns the PNG, JPG, WebP, and WAV files exported from Luumiya Studio?</summary>
@@ -536,9 +603,32 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
       <summary>Is Luumiya Studio guaranteed to be available 24/7 without changes?</summary>
       <p>No. Luumiya Studio is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis and tools, models, or guides may be updated, modified, or discontinued at any time without prior notice.</p>
     </details>
+      <details class="faq-item">
+      <summary>Can I use the tools for client work or my business?</summary>
+      <p>Yes. You may use the tools for personal, educational and business projects as long as you have the rights to the photos and audio you process and you follow the law. Luumiya Studio claims no ownership of your files or exports. The service is provided as is, so review all results before delivering them to customers.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What happens if the site changes or a tool is removed?</summary>
+      <p>We may update, replace or retire tools to improve the service. Because your files stay on your device, nothing you created is held by us and nothing is lost when a tool changes. Download and keep your own copies of important exports.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Are the morning and evening notifications part of the terms?</summary>
+      <p>They are optional. By turning them on you agree to receive at most two browser notifications per day from this site while you are online, and you can switch them off at any time in the footer settings or your browser. They do not affect your access to any tool.</p>
+    </details>
   </div>
 </section>
 
+<section class="reveal related-links">
+  <h2>Keep exploring Luumiya Studio</h2>
+  <ul class="rel-grid">
+    <li><a href="/privacy-policy/">Privacy Policy</a><span>How your files and data are handled.</span></li>
+    <li><a href="/cookie-policy/">Cookie Policy</a><span>Cookies, ads and reminder settings explained.</span></li>
+    <li><a href="/disclaimer/">Disclaimer</a><span>Accuracy limits and advertising disclosure.</span></li>
+    <li><a href="/contact/">Contact</a><span>Questions, bug reports and feedback.</span></li>
+    <li><a href="/guides/">All Creator Guides</a><span>Browse every tutorial in one place.</span></li>
+    <li><a href="/about/">About Luumiya Studio</a><span>Who builds the tools and why they run locally.</span></li>
+  </ul>
+</section>
 </div></main>
 <footer class="site">
   <div class="wrap">
@@ -578,6 +668,8 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms/">Terms of Service</a></li>
           <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+          <li><a href="#cookie-settings" data-cookie-settings>Cookie &amp; Reminder Settings</a></li>
         </ul>
       </div>
     </div>
@@ -589,6 +681,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
         <a href="/privacy-policy/">Privacy</a>
         <a href="/terms/">Terms</a>
         <a href="/disclaimer/">Disclaimer</a>
+        <a href="/cookie-policy/">Cookies</a>
         <a href="/contact/">Contact</a>
       </div>
     </div>

@@ -124,6 +124,30 @@
             "@type": "Answer",
             "text": "Visit our Contact page or email vaniparveenhindi@gmail.com with your browser and device details."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is behind Luumiya Studio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Luumiya Studio is an independent project founded and published by Parveen Kumar in Hansi, Haryana, India. Parveen writes the guides, builds and tests the tools and answers messages sent through the contact page. The site is run as a small, privacy-first utility project rather than by a large company."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I report a mistake, bug or copyright concern?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the Contact page or email the address shown there. For a bug, include the tool, your browser and device and what you expected to happen. For a copyright concern, include the page address, a description of the work and your contact details so that we can review it promptly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does advertising influence the guides or the tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Advertisers cannot pay for placement inside guides, change our advice or access your files. Ads are served by Google AdSense in separate ad units and are governed by the consent choices you make. Guides are written to help readers complete a task, not to promote a product."
+          }
         }
       ]
     }
@@ -488,7 +512,24 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   .bar{gap:8px}
   .brand-text{font-size:1rem}
 }
+
+/* Related links + consent footer helpers */
+.related-links .rel-grid{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.related-links .rel-grid li{border:1px solid var(--border,#2b3560);border-radius:14px;padding:14px 16px;background:var(--surface,rgba(16,21,39,.88));display:flex;flex-direction:column;gap:4px}
+.related-links .rel-grid a{font-weight:700;text-decoration:none}
+.related-links .rel-grid span{font-size:.88rem;color:var(--muted,#cbd5e1);line-height:1.45}
+.lc-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline}
 </style>
+<meta name="theme-color" content="#050711">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luumiya Studio – free private browser tools for images and audio">
+<meta name="twitter:image" content="https://studio.luumiya.com/og-image.png">
+<meta name="twitter:image:alt" content="Luumiya Studio – free private browser tools for images and audio">
+<link rel="alternate" hreflang="en" href="https://studio.luumiya.com/about/">
+<link rel="alternate" hreflang="x-default" href="https://studio.luumiya.com/about/">
+<script src="/assets/consent.js" defer></script>
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -587,6 +628,35 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   <p><strong>How We Keep Luumiya Studio Free:</strong> Because heavy neural network and signal processing workloads execute on each user&rsquo;s own device rather than expensive cloud GPU clusters, our server overhead stays lean. Non-intrusive display advertising—including <strong>Google AdSense</strong>—helps cover domain registration, global CDN bandwidth, and ongoing software maintenance while keeping every tool 100% free with zero paywalls. For full details on cookies, local storage, and user rights, please review our <a href="/privacy-policy/">Privacy Policy</a>, <a href="/terms/">Terms of Service</a>, and <a href="/disclaimer/">Disclaimer</a>.</p>
 </section>
 
+<!--lc-content-->
+<section class="reveal">
+  <h2>Our Content, Accuracy &amp; Correction Standards</h2>
+  <p>Luumiya Studio publishes tools and tutorials for people who want to get a practical job done. Our standards are simple:</p>
+  <ul>
+    <li><strong>Original, hands-on content.</strong> Guides are written for this website and describe workflows we have tried ourselves. We do not copy text from other sites or publish auto-generated filler pages.</li>
+    <li><strong>Plain language and honest limits.</strong> We explain what a tool does well and where it struggles, such as hair edges in background removal or clipped audio that cannot be repaired.</li>
+    <li><strong>Clear separation of content and ads.</strong> Advertising is labelled by the ad provider, never disguised as navigation or a download button, and we do not ask visitors to click ads.</li>
+    <li><strong>Prompt corrections.</strong> If you find a mistake, tell us through the <a href="/contact/">Contact page</a>. Verified errors are corrected and the page&rsquo;s &ldquo;Updated&rdquo; date changes.</li>
+  </ul>
+</section>
+
+<section class="reveal">
+  <h2>The Technology Behind the Tools</h2>
+  <p>The tools rely on standard web technologies that run on your device: the HTML Canvas API for image resizing and encoding, the Web Audio API for audio decoding, filtering and rendering, and WebAssembly-based machine-learning runtimes for background segmentation. Model files are downloaded once from public content delivery networks and cached by your browser. Pages are static files delivered through a content delivery network, which keeps the site fast and keeps our running costs low enough to offer the tools for free.</p>
+  <p>Because there is no account system and no media upload, the personal data we hold is minimal. See the <a href="/privacy-policy/">Privacy Policy</a> and <a href="/cookie-policy/">Cookie Policy</a> for exactly what is stored, which choices you control and how to change them.</p>
+</section>
+
+<section class="reveal">
+  <h2>Our Commitments to Visitors</h2>
+  <ul>
+    <li>We will not upload your photos, recordings or exports to our servers.</li>
+    <li>We will ask for your consent before using advertising cookies and keep &ldquo;Reject non-essential&rdquo; as easy as &ldquo;Accept all&rdquo;.</li>
+    <li>We will keep optional reminder notifications to a maximum of two a day and make them easy to switch off.</li>
+    <li>We will keep the tools free to use, with no watermarks or daily credit limits.</li>
+    <li>We will keep improving the tools and guides based on your feedback.</li>
+  </ul>
+</section>
+
 <section class="reveal">
   <h2>Frequently Asked Questions About Luumiya Studio</h2>
   <div class="faq-list">
@@ -610,6 +680,18 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
       <summary>How can I report a bug or suggest a feature?</summary>
       <p>Visit our <a href="/contact/">Contact page</a> or email <a href="mailto:vaniparveenhindi@gmail.com">vaniparveenhindi@gmail.com</a> with your browser version, operating system, and a brief description of the issue.</p>
     </details>
+      <details class="faq-item">
+      <summary>Who is behind Luumiya Studio?</summary>
+      <p>Luumiya Studio is an independent project founded and published by Parveen Kumar in Hansi, Haryana, India. Parveen writes the guides, builds and tests the tools and answers messages sent through the contact page. The site is run as a small, privacy-first utility project rather than by a large company.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How can I report a mistake, bug or copyright concern?</summary>
+      <p>Use the <a href="/contact/">Contact page</a> or email the address shown there. For a bug, include the tool, your browser and device and what you expected to happen. For a copyright concern, include the page address, a description of the work and your contact details so that we can review it promptly.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does advertising influence the guides or the tools?</summary>
+      <p>No. Advertisers cannot pay for placement inside guides, change our advice or access your files. Ads are served by Google AdSense in separate ad units and are governed by the consent choices you make. Guides are written to help readers complete a task, not to promote a product.</p>
+    </details>
   </div>
 </section>
 
@@ -623,6 +705,17 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   </div>
 </section>
 
+<section class="reveal related-links">
+  <h2>Keep exploring Luumiya Studio</h2>
+  <ul class="rel-grid">
+    <li><a href="/guides/">All Creator Guides</a><span>Browse every tutorial in one place.</span></li>
+    <li><a href="/background-remover/">AI Background Remover</a><span>Make transparent PNG cutouts or solid studio backdrops.</span></li>
+    <li><a href="/image-studio/">Image Compressor &amp; Resizer</a><span>Shrink KB, set exact pixels and convert WebP, JPG, PNG.</span></li>
+    <li><a href="/voice-cleaner/">AI Voice Cleaner</a><span>Cut, clean and enhance speech, then export audio.</span></li>
+    <li><a href="/privacy-policy/">Privacy Policy</a><span>How your files and data are handled.</span></li>
+    <li><a href="/contact/">Contact</a><span>Questions, bug reports and feedback.</span></li>
+  </ul>
+</section>
 </div></main>
 <footer class="site">
   <div class="wrap">
@@ -662,6 +755,8 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms/">Terms of Service</a></li>
           <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+          <li><a href="#cookie-settings" data-cookie-settings>Cookie &amp; Reminder Settings</a></li>
         </ul>
       </div>
     </div>
@@ -673,6 +768,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
         <a href="/privacy-policy/">Privacy</a>
         <a href="/terms/">Terms</a>
         <a href="/disclaimer/">Disclaimer</a>
+        <a href="/cookie-policy/">Cookies</a>
         <a href="/contact/">Contact</a>
       </div>
     </div>

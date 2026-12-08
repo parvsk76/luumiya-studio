@@ -26,7 +26,94 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"Voice Cleaner","item":"https://studio.luumiya.com/voice-cleaner/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luumiya Fast Pro Voice Cleaner","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I undo or redo a cut on the track?","acceptedAnswer":{"@type":"Answer","text":"Click Undo (Back) or press Ctrl+Z / Cmd+Z to restore a cut or trimmed track state, and click Redo or press Ctrl+Y / Ctrl+Shift+Z / Cmd+Shift+Z to reapply it."}},{"@type":"Question","name":"How do I cut a middle part or trim a track cleanly?","acceptedAnswer":{"@type":"Answer","text":"Drag or click on the waveform (or adjust Selection Start and Selection End), zoom in if needed, and click Cut Mid Selection to remove the selected section or Keep Selection Only to trim to your selection."}},{"@type":"Question","name":"How do I live-test Normalize, Pitch, Tempo, EQ, and Voice Enhancer?","acceptedAnswer":{"@type":"Answer","text":"Adjust any control and press Play Live Test or hit Space / Enter to audition changes immediately in real time before clicking Render & Prepare Download."}},{"@type":"Question","name":"Are MPEG (.mpeg / .mpg) and other audio formats supported?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can upload MPEG, MPG, MP3, WAV, OGG, M4A, WEBM, and FLAC files up to 100 MB or record live voice when microphone permission is allowed."}}]}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I undo or redo a cut on the track?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click Undo (Back) or press Ctrl+Z / Cmd+Z to restore a cut or trimmed track state, and click Redo or press Ctrl+Y / Ctrl+Shift+Z / Cmd+Shift+Z to reapply it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I cut a middle part or trim a track cleanly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Drag or click on the waveform (or adjust Selection Start and Selection End), zoom in if needed, and click Cut Mid Selection to remove the selected section or Keep Selection Only to trim to your selection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I live-test Normalize, Pitch, Tempo, EQ, and Voice Enhancer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Adjust any control and press Play Live Test or hit Space / Enter to audition changes immediately in real time before clicking Render & Prepare Download."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are MPEG (.mpeg / .mpg) and other audio formats supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can upload MPEG, MPG, MP3, WAV, OGG, M4A, WEBM, and FLAC files up to 100 MB or record live voice when microphone permission is allowed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I record my voice directly in the studio, and is it private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can capture live voice from your microphone after your browser asks for permission, then cut, clean and render it in the same page. The recording is held in your browser memory and is not uploaded to Luumiya Studio. Your browser shows a microphone indicator while recording, and you can revoke the permission at any time in the site settings of your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which export format should I choose: WAV or WEBM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose WAV for the highest fidelity and for further editing, because it is uncompressed and works in almost every editor. WAV files are large, however. Choose WEBM when you need a smaller file for quick sharing or web use and you do not plan to edit it again. Keep the original recording in case you want to render a different version later."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my voice sound thin or robotic after noise reduction?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That usually means the reduction or gate is set too high. Strong settings can remove quiet parts of words and cut natural room warmth, leaving a watery or metallic sound. Lower the noise reduction to roughly 40% to 65%, avoid stacking large boosts on EQ and enhancer at once, and compare with the original in the A/B player. Recording closer to the microphone in a quieter room will help more than any extreme setting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I use pitch and tempo without making speech sound unnatural?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Make small changes and listen on headphones. Tempo changes of about 1.02x to 1.10x keep speech natural, and a pitch shift of one or two semitones is usually enough for a subtle change. Large shifts can create artefacts, especially on fast speech. Use the live test controls to audition the effect before you render the final file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the Voice Cleaner work on large files and on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It works on common audio formats up to the memory limits of your device. Longer recordings use more memory, so on phones it is safer to trim silences first and process shorter sections. Keep the tab open and avoid switching apps while rendering. If a very long file struggles, split it into parts, clean each part with the same settings and join them in your editor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the tool fix audio that is clipped or badly distorted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Filters and compression can reduce hiss, hum and some room noise, but they cannot rebuild peaks that were flattened by clipping or recover words lost in heavy distortion. If your recording clips, record again with the input level lower. See the Disclaimer for the general limits of automated audio processing."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
 :root{
@@ -266,7 +353,26 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   .bar{gap:8px}
   .brand-text{font-size:1rem}
 }
+
+/* Related links + consent footer helpers */
+.related-links .rel-grid{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.related-links .rel-grid li{border:1px solid var(--border,#2b3560);border-radius:14px;padding:14px 16px;background:var(--surface,rgba(16,21,39,.88));display:flex;flex-direction:column;gap:4px}
+.related-links .rel-grid a{font-weight:700;text-decoration:none}
+.related-links .rel-grid span{font-size:.88rem;color:var(--muted,#cbd5e1);line-height:1.45}
+.lc-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline}
 </style>
+<meta name="theme-color" content="#050711">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luumiya Studio – free private browser tools for images and audio">
+<meta name="twitter:title" content="Fast Pro AI Voice Cleaner, Track Cutter, Zoom, EQ, Pitch &amp; Tempo | Luumiya Studio">
+<meta name="twitter:description" content="Cut any section of a track, undo or redo edits, zoom waveform, live-test Normalize, Pitch, Tempo, EQ &amp; Voice Enhancer, and render WAV or WEBM fast.">
+<meta name="twitter:image" content="https://studio.luumiya.com/og-image.png">
+<meta name="twitter:image:alt" content="Luumiya Studio – free private browser tools for images and audio">
+<link rel="alternate" hreflang="en" href="https://studio.luumiya.com/voice-cleaner/">
+<link rel="alternate" hreflang="x-default" href="https://studio.luumiya.com/voice-cleaner/">
+<script src="/assets/consent.js" defer></script>
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -591,6 +697,37 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   </div>
 </section>
 
+<!--lc-content-->
+<section class="card" id="recording-tips" aria-labelledby="recording-tips-heading">
+  <h2 id="recording-tips-heading">Recording Better Audio Before You Edit</h2>
+  <p>Editing tools can reduce noise, but the cleanest result always begins with a good recording. A few minutes of preparation before you press record will save far more time than any filter can recover later. Use this checklist before you capture live voice in the studio or upload a file.</p>
+  <ul>
+    <li><strong>Choose a quiet, soft room.</strong> Curtains, sofas, carpets and bookshelves absorb echo. Bare walls and tiled bathrooms bounce sound and make speech harsh.</li>
+    <li><strong>Switch off steady noise sources.</strong> Fans, air conditioners and refrigerators create the low hum and hiss that no setting removes perfectly.</li>
+    <li><strong>Keep a steady distance.</strong> About 15 to 20 centimetres from the microphone gives presence without breath pops. Speak slightly across the microphone rather than straight into it.</li>
+    <li><strong>Set safe levels.</strong> Aim for peaks well below the maximum, because clipped, distorted audio cannot be repaired. Leave headroom and normalize afterwards.</li>
+    <li><strong>Record a few seconds of room tone.</strong> Silence at the start helps you judge how much noise reduction you need.</li>
+    <li><strong>Use headphones to monitor.</strong> Speakers can leak into the microphone and cause echo.</li>
+  </ul>
+
+  <h3>Suggested starting points by scenario</h3>
+  <div class="table-wrap">
+    <table class="guide-table">
+      <thead><tr><th>Scenario</th><th>Noise reduction / gate</th><th>Normalize target</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Podcast or interview in a quiet room</td><td>30% to 45%</td><td>85% to 95%</td><td>Light touch, then a gentle clarity boost around 2.8 kHz.</td></tr>
+        <tr><td>Voiceover with fan or AC hum</td><td>45% to 65%</td><td>85% to 95%</td><td>Listen to pauses so word endings are not chopped.</td></tr>
+        <tr><td>Phone voice note</td><td>40% to 60%</td><td>90%</td><td>Trim long silences first, then clean.</td></tr>
+        <tr><td>Lecture recorded in a large room</td><td>35% to 55%</td><td>85% to 90%</td><td>Echo is only partly fixable, so keep the speaker close next time.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>These ranges are starting points for your ears, not guarantees. Compare the original and the rendered version with the A/B player, and lower the settings if the voice begins to sound thin, watery or &ldquo;pumping&rdquo;.</p>
+
+  <h3>Export choices and next steps</h3>
+  <p>Use WAV when you plan to continue editing in a video editor or audio workstation because it avoids another round of lossy compression. Use the smaller WEBM option for quick sharing. When you finish a video, remember the picture too: compress your thumbnail and cover art with the <a href="/image-studio/">Image Compressor &amp; Resizer</a>, and read the <a href="/guides/clean-podcast-voice-recordings/">Voice Cleaning Guide</a> for a deeper explanation of high-pass filtering, noise gating and vocal EQ.</p>
+</section>
+
 <section class="card" id="faq" aria-labelledby="faq-heading">
   <h2 id="faq-heading">Frequently Asked Questions (FAQ)</h2>
   <div class="faq-list">
@@ -610,7 +747,42 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
       <summary>Are MPEG (.mpeg / .mpg) files and local privacy supported?</summary>
       <p>Yes. MPEG, MPG, MP3, WAV, OGG, M4A, WEBM, AAC, and FLAC files up to 100 MB are supported, and processing runs locally in your browser. See <a href="/privacy-policy/">Privacy Policy</a>, <a href="/terms/">Terms of Service</a>, and <a href="/disclaimer/">Disclaimer</a>.</p>
     </details>
+      <details class="faq-item">
+      <summary>Can I record my voice directly in the studio, and is it private?</summary>
+      <p>Yes. You can capture live voice from your microphone after your browser asks for permission, then cut, clean and render it in the same page. The recording is held in your browser memory and is not uploaded to Luumiya Studio. Your browser shows a microphone indicator while recording, and you can revoke the permission at any time in the site settings of your browser.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Which export format should I choose: WAV or WEBM?</summary>
+      <p>Choose WAV for the highest fidelity and for further editing, because it is uncompressed and works in almost every editor. WAV files are large, however. Choose WEBM when you need a smaller file for quick sharing or web use and you do not plan to edit it again. Keep the original recording in case you want to render a different version later.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Why does my voice sound thin or robotic after noise reduction?</summary>
+      <p>That usually means the reduction or gate is set too high. Strong settings can remove quiet parts of words and cut natural room warmth, leaving a watery or metallic sound. Lower the noise reduction to roughly 40% to 65%, avoid stacking large boosts on EQ and enhancer at once, and compare with the original in the A/B player. Recording closer to the microphone in a quieter room will help more than any extreme setting.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How should I use pitch and tempo without making speech sound unnatural?</summary>
+      <p>Make small changes and listen on headphones. Tempo changes of about 1.02x to 1.10x keep speech natural, and a pitch shift of one or two semitones is usually enough for a subtle change. Large shifts can create artefacts, especially on fast speech. Use the live test controls to audition the effect before you render the final file.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does the Voice Cleaner work on large files and on my phone?</summary>
+      <p>It works on common audio formats up to the memory limits of your device. Longer recordings use more memory, so on phones it is safer to trim silences first and process shorter sections. Keep the tab open and avoid switching apps while rendering. If a very long file struggles, split it into parts, clean each part with the same settings and join them in your editor.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can the tool fix audio that is clipped or badly distorted?</summary>
+      <p>No. Filters and compression can reduce hiss, hum and some room noise, but they cannot rebuild peaks that were flattened by clipping or recover words lost in heavy distortion. If your recording clips, record again with the input level lower. See the <a href="/disclaimer/">Disclaimer</a> for the general limits of automated audio processing.</p>
+    </details>
   </div>
+</section>
+<section class="reveal related-links">
+  <h2>Keep exploring Luumiya Studio</h2>
+  <ul class="rel-grid">
+    <li><a href="/image-studio/">Image Compressor &amp; Resizer</a><span>Shrink KB, set exact pixels and convert WebP, JPG, PNG.</span></li>
+    <li><a href="/guides/clean-podcast-voice-recordings/">Voice Cleaning Guide</a><span>Fix hum, hiss and room noise step by step.</span></li>
+    <li><a href="/background-remover/">AI Background Remover</a><span>Make transparent PNG cutouts or solid studio backdrops.</span></li>
+    <li><a href="/guides/">All Creator Guides</a><span>Browse every tutorial in one place.</span></li>
+    <li><a href="/cookie-policy/">Cookie Policy</a><span>Cookies, ads and reminder settings explained.</span></li>
+    <li><a href="/contact/">Contact</a><span>Questions, bug reports and feedback.</span></li>
+  </ul>
 </section>
 </div></main>
 
@@ -650,6 +822,8 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms/">Terms of Service</a></li>
           <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+          <li><a href="#cookie-settings" data-cookie-settings>Cookie &amp; Reminder Settings</a></li>
         </ul>
       </div>
     </div>
@@ -661,6 +835,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
         <a href="/privacy-policy/">Privacy</a>
         <a href="/terms/">Terms</a>
         <a href="/disclaimer/">Disclaimer</a>
+        <a href="/cookie-policy/">Cookies</a>
         <a href="/contact/">Contact</a>
       </div>
     </div>

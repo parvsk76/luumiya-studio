@@ -54,7 +54,7 @@
       "name": "Privacy Policy — Luumiya Studio (Zero-Upload Browser AI)",
       "description": "Read Luumiya Studio's Privacy Policy detailing our zero-upload local file processing, browser cache usage, cookies, and Google AdSense disclosures.",
       "inLanguage": "en",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-08",
       "isPartOf": {
         "@type": "WebSite",
         "@id": "https://studio.luumiya.com/#website",
@@ -102,6 +102,30 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Your browser may cache downloaded AI model weights for faster loading and save a lightweight theme preference (luumiya-theme) in localStorage. You can clear this data anytime from your browser settings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which cookies and storage items does Luumiya Studio use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "By default only a consent record (luumiya_consent cookie and matching local-storage entry), your theme choice and, if you enable reminders, a small counter that stops more than two notifications a day. With your permission Google AdSense may add advertising cookies. The full table is in the Cookie Policy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I withdraw consent or turn off the reminders?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the Cookie & Reminder Settings link in the footer to change advertising and reminder choices instantly, or clear site data for studio.luumiya.com in your browser. Blocking notifications in your browser also stops reminders. Withdrawing consent does not affect the tools, which keep working normally."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you share any personal data with advertisers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We do not send your name, email address or files to advertisers. If you allow advertising cookies, Google and its partners may collect cookie identifiers and browsing information as described in Google’s policies. If you reject them, ads are non-personalized. We do not sell personal data."
           }
         }
       ]
@@ -470,7 +494,24 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   .bar{gap:8px}
   .brand-text{font-size:1rem}
 }
+
+/* Related links + consent footer helpers */
+.related-links .rel-grid{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.related-links .rel-grid li{border:1px solid var(--border,#2b3560);border-radius:14px;padding:14px 16px;background:var(--surface,rgba(16,21,39,.88));display:flex;flex-direction:column;gap:4px}
+.related-links .rel-grid a{font-weight:700;text-decoration:none}
+.related-links .rel-grid span{font-size:.88rem;color:var(--muted,#cbd5e1);line-height:1.45}
+.lc-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline}
 </style>
+<meta name="theme-color" content="#050711">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luumiya Studio – free private browser tools for images and audio">
+<meta name="twitter:image" content="https://studio.luumiya.com/og-image.png">
+<meta name="twitter:image:alt" content="Luumiya Studio – free private browser tools for images and audio">
+<link rel="alternate" hreflang="en" href="https://studio.luumiya.com/privacy-policy/">
+<link rel="alternate" hreflang="x-default" href="https://studio.luumiya.com/privacy-policy/">
+<script src="/assets/consent.js" defer></script>
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -600,8 +641,45 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   <p>If you have questions or requests regarding this Privacy Policy, please contact founder and publisher <strong>Parveen Kumar</strong> (Hansi, Haryana, India) at <a href="mailto:vaniparveenhindi@gmail.com">vaniparveenhindi@gmail.com</a> or visit our <a href="/contact/">Contact page</a>, and see our <a href="/terms/">Terms of Service</a> and <a href="/disclaimer/">Disclaimer</a> for complete legal context.</p>
 </section>
 
+<!--lc-content-->
 <section class="reveal">
-  <h2>7. Frequently Asked Questions About Privacy</h2>
+  <h2>7. Cookie Consent, Google Consent Mode &amp; Your Advertising Choices</h2>
+  <p>When you first visit, a consent banner asks whether you allow advertising cookies. <strong>Reject non-essential</strong> and <strong>Accept all</strong> have equal prominence, and <strong>Customize</strong> lets you choose by category. Until you choose, advertising-related permissions are set to <em>denied</em> using Google Consent Mode, and only strictly necessary storage (your consent record and theme) is used. Your choice is saved in a first-party cookie named <code>luumiya_consent</code> and in local storage for up to 12 months. You can change or withdraw it at any time through <a href="#" data-cookie-settings>Cookie &amp; Reminder Settings</a> in the footer. A full list of items we store is in the <a href="/cookie-policy/">Cookie Policy</a>.</p>
+  <p>Where advertising cookies are allowed, Google and its partners may use cookies and identifiers to personalize ads, limit repetition, measure performance and prevent fraud. If you do not allow them, ads shown are non-personalized. You can also manage ad personalization at <a href="https://adssettings.google.com" rel="noopener noreferrer" target="_blank">Google Ads Settings</a> and learn how Google uses data from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">policies.google.com/technologies/partner-sites</a>.</p>
+</section>
+
+<section class="reveal">
+  <h2>8. Optional Reminder Notifications</h2>
+  <p>If you switch on reminders and grant your browser&rsquo;s notification permission, Luumiya Studio may show up to two notifications a day, one in the morning and one in the evening, when you open or return to the site while online. The timing is calculated in your browser from your device clock; we do not collect or store your location, time zone, phone number or email address for this feature, and no notification identifier is sent to our servers. Notifications contain tool tips and guide links only, never advertising. You can turn reminders off in the footer settings or by blocking notifications for this site in your browser.</p>
+</section>
+
+<section class="reveal">
+  <h2>9. Third-Party Services We Rely On</h2>
+  <ul>
+    <li><strong>Content delivery and hosting:</strong> Our pages and assets are delivered through a static hosting and CDN provider that may log standard request data such as IP address and user-agent for security and reliability.</li>
+    <li><strong>Model and runtime files:</strong> The first time you use a tool, your browser may download model or runtime files from public CDNs. Those providers can see the request (including your IP address) in the same way as any website file request, but they do not receive your photos or audio.</li>
+    <li><strong>Google AdSense:</strong> Provides advertising as described above and in Google&rsquo;s own privacy policy.</li>
+    <li><strong>Fonts, scripts and embeds:</strong> We do not load social media widgets or tracking pixels.</li>
+  </ul>
+</section>
+
+<section class="reveal">
+  <h2>10. Data Retention, Security &amp; International Transfers</h2>
+  <p>We keep almost no personal data. Cookie and local-storage items stay on your device until they expire or you delete them. Emails you send us are kept only as long as needed to answer you and to keep a record of important requests, and are then deleted. Server and CDN logs are retained by the infrastructure provider according to its own schedule. We use HTTPS, avoid collecting unnecessary data and keep the site as static files, which limits what could be exposed. Because our providers operate globally, request data may be processed in countries other than your own; by using the site you understand this normal feature of internet delivery.</p>
+</section>
+
+<section class="reveal">
+  <h2>11. Your Rights Under GDPR, UK GDPR, India&rsquo;s DPDP Act and California Law</h2>
+  <p>Depending on where you live, you may have the right to ask what personal data is held about you, to have inaccurate data corrected, to have data deleted, to object to or restrict some processing, to withdraw consent at any time, and to complain to a data-protection authority. California residents may also have rights to know, delete and opt out of the sale or sharing of personal information; we do not sell personal information, and you can opt out of personalized advertising using the cookie settings. People in India can contact us about grievances under the Digital Personal Data Protection Act, 2023. To exercise a right, email <a href="mailto:vaniparveenhindi@gmail.com">vaniparveenhindi@gmail.com</a> or use the <a href="/contact/">Contact page</a>. Because your media never reaches our servers, requests usually concern emails you sent us or consent records stored in your own browser, which you can clear yourself.</p>
+</section>
+
+<section class="reveal">
+  <h2>12. Browser Signals, Children and Contact</h2>
+  <p>We respect browser privacy features such as private browsing and cookie blocking. The site is intended for a general audience and is not directed at children under 13 (or the applicable age in your region). If you believe a child has sent us personal information, please tell us so we can delete it. For any privacy question, write to Parveen Kumar, Hansi, Haryana, India at <a href="mailto:vaniparveenhindi@gmail.com">vaniparveenhindi@gmail.com</a>. <strong>Last updated: December 8, 2026.</strong></p>
+</section>
+
+<section class="reveal">
+  <h2>13. Frequently Asked Questions About Privacy</h2>
   <div class="faq-list">
     <details class="faq-item" open>
       <summary>Are my images or audio files uploaded to Luumiya Studio servers?</summary>
@@ -615,9 +693,32 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
       <summary>What data is stored locally in my browser?</summary>
       <p>Your browser may cache downloaded AI model weights for faster loading and save a lightweight theme preference (<code>luumiya-theme</code>) in <code>localStorage</code>. You can clear this data anytime from your browser settings.</p>
     </details>
+      <details class="faq-item">
+      <summary>Which cookies and storage items does Luumiya Studio use?</summary>
+      <p>By default only a consent record (<code>luumiya_consent</code> cookie and matching local-storage entry), your theme choice and, if you enable reminders, a small counter that stops more than two notifications a day. With your permission Google AdSense may add advertising cookies. The full table is in the <a href="/cookie-policy/">Cookie Policy</a>.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How do I withdraw consent or turn off the reminders?</summary>
+      <p>Use the <em>Cookie &amp; Reminder Settings</em> link in the footer to change advertising and reminder choices instantly, or clear site data for studio.luumiya.com in your browser. Blocking notifications in your browser also stops reminders. Withdrawing consent does not affect the tools, which keep working normally.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Do you share any personal data with advertisers?</summary>
+      <p>We do not send your name, email address or files to advertisers. If you allow advertising cookies, Google and its partners may collect cookie identifiers and browsing information as described in Google&rsquo;s policies. If you reject them, ads are non-personalized. We do not sell personal data.</p>
+    </details>
   </div>
 </section>
 
+<section class="reveal related-links">
+  <h2>Keep exploring Luumiya Studio</h2>
+  <ul class="rel-grid">
+    <li><a href="/cookie-policy/">Cookie Policy</a><span>Cookies, ads and reminder settings explained.</span></li>
+    <li><a href="/terms/">Terms of Service</a><span>Rules for using the free tools.</span></li>
+    <li><a href="/disclaimer/">Disclaimer</a><span>Accuracy limits and advertising disclosure.</span></li>
+    <li><a href="/contact/">Contact</a><span>Questions, bug reports and feedback.</span></li>
+    <li><a href="/about/">About Luumiya Studio</a><span>Who builds the tools and why they run locally.</span></li>
+    <li><a href="/guides/">All Creator Guides</a><span>Browse every tutorial in one place.</span></li>
+  </ul>
+</section>
 </div></main>
 <footer class="site">
   <div class="wrap">
@@ -657,6 +758,8 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms/">Terms of Service</a></li>
           <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+          <li><a href="#cookie-settings" data-cookie-settings>Cookie &amp; Reminder Settings</a></li>
         </ul>
       </div>
     </div>
@@ -668,6 +771,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
         <a href="/privacy-policy/">Privacy</a>
         <a href="/terms/">Terms</a>
         <a href="/disclaimer/">Disclaimer</a>
+        <a href="/cookie-policy/">Cookies</a>
         <a href="/contact/">Contact</a>
       </div>
     </div>

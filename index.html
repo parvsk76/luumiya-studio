@@ -23,7 +23,78 @@
 <link rel="manifest" href="/site.webmanifest">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Luumiya Studio","url":"https://studio.luumiya.com/","logo":"https://studio.luumiya.com/icon-512x512.png","founder":{"@type":"Person","name":"Parveen Kumar"},"address":{"@type":"PostalAddress","addressLocality":"Hansi","addressRegion":"Haryana","addressCountry":"IN"},"email":"vaniparveenhindi@gmail.com"},{"@type":"WebSite","name":"Luumiya Studio","url":"https://studio.luumiya.com/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Luumiya Studio completely free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every tool on Luumiya Studio is free to use without signups, watermarks, or daily paywalls."}},{"@type":"Question","name":"Are my photos or audio files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. All AI models run locally inside your web browser using WebAssembly and WebAudio, so your files never leave your device."}},{"@type":"Question","name":"Why does the first run take a few seconds to load?","acceptedAnswer":{"@type":"Answer","text":"On your first visit, the browser downloads and caches the AI model weights locally. Subsequent runs start almost immediately."}},{"@type":"Question","name":"Where can I learn step-by-step workflows for each tool?","acceptedAnswer":{"@type":"Answer","text":"Visit our dedicated Guides section for detailed tutorials on product background removal, image compression and resizing, and voice noise cleanup."}}]}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Luumiya Studio completely free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every tool on Luumiya Studio is free to use without signups, watermarks, or daily paywalls."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my photos or audio files uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All AI models run locally inside your web browser using WebAssembly and WebAudio, so your files never leave your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the first run take a few seconds to load?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On your first visit, the browser downloads and caches the AI model weights locally. Subsequent runs start almost immediately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I learn step-by-step workflows for each tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Visit our dedicated Guides section for detailed tutorials on product background removal, image compression and resizing, and voice noise cleanup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to create an account or install anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Luumiya Studio works in a modern web browser on Windows, macOS, Linux, Android and iOS. Open a tool, add your file, adjust the settings and download the result. There is no registration, no email verification, no software to install and no watermark on the files you export."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Luumiya Studio make money if the tools are free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The site is supported by display advertising through Google AdSense. Ads help cover the domain, hosting and ongoing development. You choose whether personalized advertising cookies are allowed through the consent banner, and you can change your decision at any time from the footer. We never sell your files, because your files never reach our servers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the morning and evening reminder notifications?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are an optional feature. If you switch reminders on and allow notifications in your browser, Luumiya Studio can show one tip notification in the morning and one in the evening when you open or return to the site while you are online. They never contain ads, need no email address and can be turned off in the footer settings or in your browser at any time. Details are in the Cookie Policy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which browsers and devices are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Current versions of Chrome, Edge, Firefox and Safari work for most features. Large photos and long audio files need more memory, so older phones may be slower. If a tool does not start, update your browser, close heavy tabs and try again, or tell us your device and browser through the Contact page."
+      }
+    }
+  ]
+}
+</script>
 <style>/* Luumiya Studio – Ultimate Animated & SEO Studio Theme */
 :root{
   --bg:#050711;
@@ -458,7 +529,28 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   .bar{gap:8px}
   .brand-text{font-size:1rem}
 }
+
+/* Related links + consent footer helpers */
+.related-links .rel-grid{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.related-links .rel-grid li{border:1px solid var(--border,#2b3560);border-radius:14px;padding:14px 16px;background:var(--surface,rgba(16,21,39,.88));display:flex;flex-direction:column;gap:4px}
+.related-links .rel-grid a{font-weight:700;text-decoration:none}
+.related-links .rel-grid span{font-size:.88rem;color:var(--muted,#cbd5e1);line-height:1.45}
+.lc-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline}
 </style>
+<meta name="theme-color" content="#050711">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luumiya Studio – free private browser tools for images and audio">
+<meta name="twitter:title" content="Luumiya Studio — Free Browser-Local AI Image & Audio Tools">
+<meta name="twitter:description" content="Free, privacy-first AI tools that run directly in your browser. Remove photo backgrounds, compress &amp; resize images (WebP/JPG/PNG), and clean voice recordings with zero server uploads.">
+<meta name="twitter:image" content="https://studio.luumiya.com/og-image.png">
+<meta name="twitter:image:alt" content="Luumiya Studio – free private browser tools for images and audio">
+<meta name="author" content="Parveen Kumar">
+<link rel="alternate" hreflang="en" href="https://studio.luumiya.com/">
+<link rel="alternate" hreflang="x-default" href="https://studio.luumiya.com/">
+<meta name="keywords" content="free image compressor, background remover online, voice cleaner, resize image online, WebP converter, privacy-first browser tools, no upload photo editor, Luumiya Studio">
+<script src="/assets/consent.js" defer></script>
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -624,6 +716,48 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   </div>
 </section>
 
+<!--lc-content-->
+<section class="reveal" aria-labelledby="how-3">
+  <div class="sec-head"><h2 id="how-3">How Luumiya Studio works in <span class="gradient">three simple steps</span></h2></div>
+  <div class="grid">
+    <article class="card"><h3>1. Choose a tool</h3><p>Open the <a href="/background-remover/">Background Remover</a>, the <a href="/image-studio/">Image Compressor &amp; Resizer</a> or the <a href="/voice-cleaner/">Voice Cleaner</a>. There is nothing to install and no account to create.</p></article>
+    <article class="card"><h3>2. Add your file</h3><p>Select a photo or audio file from your device. It is opened by your browser and processed in your device memory, so the file is not uploaded to our servers.</p></article>
+    <article class="card"><h3>3. Preview and download</h3><p>Compare the before and after, adjust the settings and download the result as PNG, WebP, JPG or WAV. Your exports belong to you.</p></article>
+  </div>
+</section>
+
+<section class="reveal" aria-labelledby="compare">
+  <h2 id="compare">Which tool should you use?</h2>
+  <div class="table-wrap">
+    <table class="guide-table">
+      <thead><tr><th>You want to&hellip;</th><th>Use</th><th>You get</th><th>Learn more</th></tr></thead>
+      <tbody>
+        <tr><td>Cut a person or product out of a photo</td><td><a href="/background-remover/">AI Background Remover</a></td><td>Transparent or coloured-background PNG</td><td><a href="/guides/remove-image-background-privately/">Background guide</a></td></tr>
+        <tr><td>Make photos smaller for a website, form or chat</td><td><a href="/image-studio/">Image Compressor &amp; Resizer</a></td><td>Smaller WebP, JPG or PNG files, single or batch</td><td><a href="/guides/compress-resize-convert-images/">Compression guide</a></td></tr>
+        <tr><td>Clean up a podcast, voiceover or voice note</td><td><a href="/voice-cleaner/">AI Voice Cleaner</a></td><td>Cut, filtered and normalized WAV or WEBM audio</td><td><a href="/guides/clean-podcast-voice-recordings/">Voice guide</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="reveal" aria-labelledby="commitments">
+  <h2 id="commitments">What we promise visitors</h2>
+  <div class="info-box">
+    <p><strong>No account, no watermark, no upload of your media.</strong> Luumiya Studio is a free website supported by advertising. Ads are shown only through Google AdSense, personalized ads need your consent, and you can change your choice at any time using the <em>Cookie &amp; Reminder Settings</em> link in the footer. Optional reminder notifications (at most one in the morning and one in the evening) are off until you switch them on. Our guides are written by the publisher, Parveen Kumar, and tested in real browsers. Read the <a href="/about/">About page</a>, the <a href="/privacy-policy/">Privacy Policy</a> and the <a href="/cookie-policy/">Cookie Policy</a> for the full details.</p>
+  </div>
+</section>
+
+<section class="reveal" aria-labelledby="everyday">
+  <h2 id="everyday">Everyday jobs people use Luumiya Studio for</h2>
+  <ul>
+    <li><strong>Online sellers</strong> create consistent white-background product photos and shrink them to marketplace limits.</li>
+    <li><strong>Bloggers and website owners</strong> convert heavy camera photos to light WebP images that help pages load faster.</li>
+    <li><strong>Students and job applicants</strong> resize passport photos and signatures to the exact pixels and KB limits of exam and recruitment portals.</li>
+    <li><strong>YouTubers and podcasters</strong> clean voice recordings, make thumbnails at 1280 &times; 720 and keep files small for uploads.</li>
+    <li><strong>Teachers and small businesses</strong> prepare tidy images and audio for slides, flyers, courses and social posts without paying for software.</li>
+  </ul>
+</section>
+
 <section class="reveal" aria-labelledby="faq">
   <h2 id="faq">Frequently asked questions</h2>
   <div class="faq-list">
@@ -643,11 +777,38 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
       <summary>Can I use the exported files for YouTube, online stores, or client work?</summary>
       <p>Yes. You retain full ownership of your original media and all exported PNG, JPG, WebP, and WAV files. Always review automated results before publishing—see our <a href="/disclaimer/">Disclaimer</a>.</p>
     </details>
+      <details class="faq-item">
+      <summary>Do I need to create an account or install anything?</summary>
+      <p>No. Luumiya Studio works in a modern web browser on Windows, macOS, Linux, Android and iOS. Open a tool, add your file, adjust the settings and download the result. There is no registration, no email verification, no software to install and no watermark on the files you export.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How does Luumiya Studio make money if the tools are free?</summary>
+      <p>The site is supported by display advertising through Google AdSense. Ads help cover the domain, hosting and ongoing development. You choose whether personalized advertising cookies are allowed through the consent banner, and you can change your decision at any time from the footer. We never sell your files, because your files never reach our servers.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What are the morning and evening reminder notifications?</summary>
+      <p>They are an optional feature. If you switch reminders on and allow notifications in your browser, Luumiya Studio can show one tip notification in the morning and one in the evening when you open or return to the site while you are online. They never contain ads, need no email address and can be turned off in the footer settings or in your browser at any time. Details are in the <a href="/cookie-policy/">Cookie Policy</a>.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Which browsers and devices are supported?</summary>
+      <p>Current versions of Chrome, Edge, Firefox and Safari work for most features. Large photos and long audio files need more memory, so older phones may be slower. If a tool does not start, update your browser, close heavy tabs and try again, or tell us your device and browser through the <a href="/contact/">Contact page</a>.</p>
+    </details>
   </div>
 </section>
 
 <div class="ad-slot" aria-hidden="true"></div>
 
+<section class="reveal related-links">
+  <h2>Keep exploring Luumiya Studio</h2>
+  <ul class="rel-grid">
+    <li><a href="/guides/compress-resize-convert-images/">Image Compression Guide</a><span>Quality, size and format advice for web and forms.</span></li>
+    <li><a href="/guides/remove-image-background-privately/">Background Removal Guide</a><span>Lighting and edge tips for clean cutouts.</span></li>
+    <li><a href="/guides/clean-podcast-voice-recordings/">Voice Cleaning Guide</a><span>Fix hum, hiss and room noise step by step.</span></li>
+    <li><a href="/about/">About Luumiya Studio</a><span>Who builds the tools and why they run locally.</span></li>
+    <li><a href="/cookie-policy/">Cookie Policy</a><span>Cookies, ads and reminder settings explained.</span></li>
+    <li><a href="/contact/">Contact</a><span>Questions, bug reports and feedback.</span></li>
+  </ul>
+</section>
 </div></main>
 <footer class="site">
   <div class="wrap">
@@ -687,6 +848,8 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms/">Terms of Service</a></li>
           <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+          <li><a href="#cookie-settings" data-cookie-settings>Cookie &amp; Reminder Settings</a></li>
         </ul>
       </div>
     </div>
@@ -698,6 +861,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
         <a href="/privacy-policy/">Privacy</a>
         <a href="/terms/">Terms</a>
         <a href="/disclaimer/">Disclaimer</a>
+        <a href="/cookie-policy/">Cookies</a>
         <a href="/contact/">Contact</a>
       </div>
     </div>

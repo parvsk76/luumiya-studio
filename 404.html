@@ -442,7 +442,16 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   .bar{gap:8px}
   .brand-text{font-size:1rem}
 }
+
+/* Related links + consent footer helpers */
+.related-links .rel-grid{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.related-links .rel-grid li{border:1px solid var(--border,#2b3560);border-radius:14px;padding:14px 16px;background:var(--surface,rgba(16,21,39,.88));display:flex;flex-direction:column;gap:4px}
+.related-links .rel-grid a{font-weight:700;text-decoration:none}
+.related-links .rel-grid span{font-size:.88rem;color:var(--muted,#cbd5e1);line-height:1.45}
+.lc-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline}
 </style>
+<meta name="theme-color" content="#050711">
+<script src="/assets/consent.js" defer></script>
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -501,6 +510,25 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
     <a class="btn ghost" href="/guides/">Creator Guides</a>
   </div>
 </section>
+<section class="card" style="margin-top:16px">
+  <h2>Popular pages</h2>
+  <ul>
+    <li><a href="/background-remover/">AI Background Remover</a>: transparent PNG cutouts and studio backdrops.</li>
+    <li><a href="/image-studio/">Image Compressor, Resizer &amp; Converter</a>: smaller WebP, JPG and PNG files.</li>
+    <li><a href="/voice-cleaner/">AI Voice Cleaner</a>: cut, clean and export voice recordings.</li>
+    <li><a href="/guides/">Creator Guides</a>, <a href="/about/">About</a>, <a href="/contact/">Contact</a> and <a href="/privacy-policy/">Privacy Policy</a>.</li>
+  </ul>
+</section>
+
+<section class="card" style="margin-top:16px">
+  <h2>Popular pages</h2>
+  <ul>
+    <li><a href="/background-remover/">AI Background Remover</a>: transparent PNG cutouts and studio backdrops.</li>
+    <li><a href="/image-studio/">Image Compressor, Resizer &amp; Converter</a>: smaller WebP, JPG and PNG files.</li>
+    <li><a href="/voice-cleaner/">AI Voice Cleaner</a>: cut, clean and export voice recordings.</li>
+    <li><a href="/guides/">Creator Guides</a>, <a href="/about/">About</a>, <a href="/contact/">Contact</a> and <a href="/privacy-policy/">Privacy Policy</a>.</li>
+  </ul>
+</section>
 
 </div></main>
 <footer class="site">
@@ -541,6 +569,8 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms/">Terms of Service</a></li>
           <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+          <li><a href="#cookie-settings" data-cookie-settings>Cookie &amp; Reminder Settings</a></li>
         </ul>
       </div>
     </div>
@@ -552,6 +582,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
         <a href="/privacy-policy/">Privacy</a>
         <a href="/terms/">Terms</a>
         <a href="/disclaimer/">Disclaimer</a>
+        <a href="/cookie-policy/">Cookies</a>
         <a href="/contact/">Contact</a>
       </div>
     </div>

@@ -112,6 +112,54 @@
         "@type": "Answer",
         "text": "You can select any browser-supported image format (JPG, JPEG, PNG, WebP, GIF, BMP, AVIF, SVG, etc.) and download converted images as WebP, JPG, or PNG."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Does lowering the quality slider reduce my image resolution?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Quality and pixel size are independent. The slider changes how much detail the encoder keeps in WebP or JPG, while the width and height fields (or a preset) change the number of pixels. You can keep the original 4000 × 3000 pixels and still shrink the file, or resize to 1280 × 720 and keep quality high. For the smallest file that still looks sharp, reduce pixels first and then fine-tune quality."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my PNG file barely get smaller when I move the slider?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PNG is a lossless format, so it stores every pixel exactly and ignores the lossy quality setting. To shrink a PNG, reduce its pixel dimensions or convert it to WebP or JPG. If you need transparency, choose WebP, which supports transparent areas and is usually far smaller than PNG. Use JPG only for images without transparency because transparent areas are filled with a solid colour."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the compressed image still contain my photo’s GPS location and camera details?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Images are redrawn on a canvas and encoded again, which in most browsers produces a new file without the original EXIF block, including GPS coordinates. This is a convenient privacy benefit but not a guarantee for every browser, so if you are sharing sensitive pictures, check the downloaded file with a metadata viewer before publishing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the size limits and how many images can I process at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The width and height boxes accept values from 16 to 8000 pixels. The number of images you can process depends on your device memory rather than on a Luumiya Studio quota. On a modern laptop, batches of dozens of photos are fine; on older phones, work in groups of 10 to 20 and close other tabs. Downloads for multiple files are packed into one ZIP folder."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which format is best for page speed and Google’s Core Web Vitals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WebP is usually the best choice for websites because it gives smaller files than JPG or PNG at similar visual quality and is supported by all current major browsers. Pair it with correct pixel sizes (do not upload a 4000 px image for an 800 px slot), meaningful file names, alt text and width and height attributes in your page code. Keep a JPG copy for email, older software and portals that reject WebP."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use compressed images on my commercial website or store?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Luumiya Studio claims no ownership of your files or exports. You can use outputs wherever you are allowed to use the original picture. If you did not take the photo yourself, make sure you hold the licence or permission to edit and publish it. The tool compresses images; it does not change who owns them."
+      }
     }
   ]
 }
@@ -308,7 +356,22 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   .bar{gap:8px}
   .brand-text{font-size:1rem}
 }
+
+/* Related links + consent footer helpers */
+.related-links .rel-grid{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.related-links .rel-grid li{border:1px solid var(--border,#2b3560);border-radius:14px;padding:14px 16px;background:var(--surface,rgba(16,21,39,.88));display:flex;flex-direction:column;gap:4px}
+.related-links .rel-grid a{font-weight:700;text-decoration:none}
+.related-links .rel-grid span{font-size:.88rem;color:var(--muted,#cbd5e1);line-height:1.45}
+.lc-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline}
 </style>
+<meta name="theme-color" content="#050711">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luumiya Studio – free private browser tools for images and audio">
+<link rel="alternate" hreflang="en" href="https://studio.luumiya.com/image-studio/">
+<link rel="alternate" hreflang="x-default" href="https://studio.luumiya.com/image-studio/">
+<script src="/assets/consent.js" defer></script>
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -573,6 +636,57 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   <p class="hint" style="margin-top:16px">Want step-by-step optimization tips? Read the <a href="/guides/compress-resize-convert-images">Image Compression &amp; Resizing Guide</a> or explore all tutorials in <a href="/guides/">Creator Guides</a>.</p>
 </section>
 
+<!--lc-content-->
+<section class="card" id="deep-dive" aria-labelledby="deep-dive-heading">
+  <h2 id="deep-dive-heading">How Browser-Based Image Compression, Resizing &amp; Conversion Works</h2>
+  <p>When you add a photo to Image Studio, your browser decodes it into pixels, redraws those pixels onto an HTML Canvas at the size you chose, and then encodes the canvas again as WebP, JPG or PNG. Because every step runs on your own device, nothing is sent to a server, there is no queue, and you can compress as many photos as your phone or laptop can handle. This page explains what each setting really does so you can reach the smallest file that still looks good.</p>
+
+  <h3>Compression, resizing and conversion are three separate levers</h3>
+  <ul>
+    <li><strong>Quality (80% to 20%)</strong> controls how much visual detail the encoder may discard in WebP and JPG. Lower numbers give smaller files and more visible softness or blocky patches in flat colours and skies.</li>
+    <li><strong>Pixel size</strong> changes how many pixels the picture contains. A 4000 &times; 3000 camera photo holds twelve million pixels; a 1280 &times; 720 version holds under one million, so the file shrinks dramatically even at high quality.</li>
+    <li><strong>Format</strong> decides how the pixels are stored. WebP and JPG are lossy and suit photographs. PNG is lossless and keeps sharp edges and transparency, but photographs saved as PNG are usually much larger.</li>
+  </ul>
+  <p>The most efficient order is simple: <strong>resize first, choose the format second, and lower quality last</strong>. If a portal wants a 100 KB file, try 1000 pixels wide at 70% in JPG before dropping quality to 25%, which usually looks worse than a slightly smaller picture.</p>
+
+  <h3>Typical size targets for common jobs</h3>
+  <div class="table-wrap">
+    <table class="guide-table">
+      <thead><tr><th>Use</th><th>Suggested pixels</th><th>Quality</th><th>Format</th></tr></thead>
+      <tbody>
+        <tr><td>Blog or article image</td><td>800 to 1280 px wide</td><td>55% to 75%</td><td>WebP</td></tr>
+        <tr><td>Full-width website banner</td><td>1920 px wide</td><td>60% to 75%</td><td>WebP</td></tr>
+        <tr><td>Online store product photo</td><td>1000 to 1500 px square</td><td>60% to 75%</td><td>WebP or JPG</td></tr>
+        <tr><td>YouTube thumbnail</td><td>1280 &times; 720</td><td>65% to 80%</td><td>JPG or WebP</td></tr>
+        <tr><td>Instagram or social square</td><td>1080 &times; 1080</td><td>65% to 80%</td><td>JPG</td></tr>
+        <tr><td>Form, exam or job portal photo</td><td>Follow the portal, often 600 &times; 600 or smaller</td><td>35% to 55%</td><td>JPG</td></tr>
+        <tr><td>Logo, icon or screenshot</td><td>Native size</td><td>Not applicable</td><td>PNG</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>These are starting points rather than rules. Always open the result at 100% zoom, check faces, text and fine textures, and nudge the slider up or down by 5% to 10%.</p>
+
+  <h3>A reliable five-step workflow</h3>
+  <ol>
+    <li>Keep an untouched copy of the original photo. Lossy compression cannot be reversed.</li>
+    <li>Pick the destination first (website, form, chat, print) so you know the pixel size and KB limit.</li>
+    <li>Choose a preset or enter custom width and height with <strong>Lock Aspect Ratio</strong> switched on.</li>
+    <li>Set the format, then move the quality slider until the preview and size comparison look right.</li>
+    <li>Download the single file, or let the tool pack a batch into one ZIP folder, and rename files with descriptive words such as <code>red-cotton-kurta-front.webp</code>.</li>
+  </ol>
+
+  <h3>Common mistakes to avoid</h3>
+  <ul>
+    <li><strong>Enlarging small images.</strong> Making a 400 px picture 1200 px wide only blurs it.</li>
+    <li><strong>Saving photos as PNG.</strong> The quality slider has little effect on PNG, so files stay large. Use WebP or JPG for photographs.</li>
+    <li><strong>Compressing the same JPG repeatedly.</strong> Each lossy pass adds artefacts. Always start from the original.</li>
+    <li><strong>Ignoring aspect ratio.</strong> Typing both a width and a height without the lock can stretch faces and products.</li>
+  </ul>
+
+  <h3>Privacy, metadata and device performance</h3>
+  <p>Image Studio never uploads your pictures, so ID photos, product shots and family pictures stay on your device. Because the image is redrawn through a canvas, the exported file is generally a fresh image without the original camera metadata such as GPS location, though you should verify this with a metadata viewer if it matters for your use. Very large batches use your device memory; if a phone becomes slow, process 10 to 20 images at a time and close other heavy tabs. For transparent cutouts, first create the PNG in the <a href="/background-remover/">AI Background Remover</a>, then shrink it here as WebP. For a longer walkthrough, read the <a href="/guides/compress-resize-convert-images/">Image Compression Guide</a>.</p>
+</section>
+
 <section class="card" id="faq" aria-labelledby="faq-heading">
   <h2 id="faq-heading">Frequently Asked Questions (FAQ)</h2>
   <div class="faq-list">
@@ -592,7 +706,42 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
       <summary>How do I resize an image to exact pixels like 1280&times;720?</summary>
       <p>Choose <strong>YouTube Thumbnail (1280 &times; 720 px)</strong> from <strong>Pixel Size Preset</strong>, or select <strong>Custom Pixels</strong> and enter your exact <strong>Width (px)</strong> and <strong>Height (px)</strong>.</p>
     </details>
+      <details class="faq-item">
+      <summary>Does lowering the quality slider reduce my image resolution?</summary>
+      <p>No. Quality and pixel size are independent. The slider changes how much detail the encoder keeps in WebP or JPG, while the width and height fields (or a preset) change the number of pixels. You can keep the original 4000 &times; 3000 pixels and still shrink the file, or resize to 1280 &times; 720 and keep quality high. For the smallest file that still looks sharp, reduce pixels first and then fine-tune quality.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Why does my PNG file barely get smaller when I move the slider?</summary>
+      <p>PNG is a lossless format, so it stores every pixel exactly and ignores the lossy quality setting. To shrink a PNG, reduce its pixel dimensions or convert it to WebP or JPG. If you need transparency, choose WebP, which supports transparent areas and is usually far smaller than PNG. Use JPG only for images without transparency because transparent areas are filled with a solid colour.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Will the compressed image still contain my photo&rsquo;s GPS location and camera details?</summary>
+      <p>Images are redrawn on a canvas and encoded again, which in most browsers produces a new file without the original EXIF block, including GPS coordinates. This is a convenient privacy benefit but not a guarantee for every browser, so if you are sharing sensitive pictures, check the downloaded file with a metadata viewer before publishing.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What are the size limits and how many images can I process at once?</summary>
+      <p>The width and height boxes accept values from 16 to 8000 pixels. The number of images you can process depends on your device memory rather than on a Luumiya Studio quota. On a modern laptop, batches of dozens of photos are fine; on older phones, work in groups of 10 to 20 and close other tabs. Downloads for multiple files are packed into one ZIP folder.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Which format is best for page speed and Google&rsquo;s Core Web Vitals?</summary>
+      <p>WebP is usually the best choice for websites because it gives smaller files than JPG or PNG at similar visual quality and is supported by all current major browsers. Pair it with correct pixel sizes (do not upload a 4000 px image for an 800 px slot), meaningful file names, alt text and width and height attributes in your page code. Keep a JPG copy for email, older software and portals that reject WebP.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can I use compressed images on my commercial website or store?</summary>
+      <p>Luumiya Studio claims no ownership of your files or exports. You can use outputs wherever you are allowed to use the original picture. If you did not take the photo yourself, make sure you hold the licence or permission to edit and publish it. The tool compresses images; it does not change who owns them.</p>
+    </details>
   </div>
+</section>
+<section class="reveal related-links">
+  <h2>Keep exploring Luumiya Studio</h2>
+  <ul class="rel-grid">
+    <li><a href="/background-remover/">AI Background Remover</a><span>Make transparent PNG cutouts or solid studio backdrops.</span></li>
+    <li><a href="/guides/compress-resize-convert-images/">Image Compression Guide</a><span>Quality, size and format advice for web and forms.</span></li>
+    <li><a href="/voice-cleaner/">AI Voice Cleaner</a><span>Cut, clean and enhance speech, then export audio.</span></li>
+    <li><a href="/guides/">All Creator Guides</a><span>Browse every tutorial in one place.</span></li>
+    <li><a href="/privacy-policy/">Privacy Policy</a><span>How your files and data are handled.</span></li>
+    <li><a href="/about/">About Luumiya Studio</a><span>Who builds the tools and why they run locally.</span></li>
+  </ul>
 </section>
 </div></main>
 
@@ -632,6 +781,8 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms/">Terms of Service</a></li>
           <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+          <li><a href="#cookie-settings" data-cookie-settings>Cookie &amp; Reminder Settings</a></li>
         </ul>
       </div>
     </div>
@@ -643,6 +794,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
         <a href="/privacy-policy/">Privacy</a>
         <a href="/terms/">Terms</a>
         <a href="/disclaimer/">Disclaimer</a>
+        <a href="/cookie-policy/">Cookies</a>
         <a href="/contact/">Contact</a>
       </div>
     </div>

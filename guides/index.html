@@ -92,15 +92,47 @@
           "name": "Are the workflows in Luumiya Studio guides free and local to my browser?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Both the guides and the browser-local AI tools on Luumiya Studio are free to use, with media processing running locally inside your browser rather than uploading files to remote servers."
+            "text": "Yes. Both our guides and our browser-local AI tools are free to use, and media files are processed locally inside your browser rather than uploaded to remote servers."
           }
         },
         {
           "@type": "Question",
-          "name": "Which guide should I read first for a noisy voice recording?",
+          "name": "Which guide should I read first if my recording has heavy background noise?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "If your recording has noticeable fan hum, room echo, or background hiss, start with the Voice Cleaning Guide to clean the audio first and export a crisp WAV."
+            "text": "Start with the Voice Cleaning Guide to reduce fan hum, rumble, and hiss first and export a crisp WAV. For pictures, see the Image Compression Guide."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I suggest a new tutorial topic or report an issue?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Reach out anytime via our Contact page or email vaniparveenhindi@gmail.com."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often are the guides updated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Guides are reviewed whenever a related tool changes, when readers report an issue, and when browser behaviour or platform requirements change enough to affect the advice. Each guide shows the date of its latest update at the top. Small wording fixes may happen without changing the date, while significant additions are recorded with a new date."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I request a new guide or suggest a correction?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Send your idea or correction through the Contact page and include the guide title and the section you mean. Topics that help many visitors, such as a specific portal’s image rules or a common audio problem, are most likely to be written first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the guides general advice or professional guidance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are practical, educational tutorials for creative and productivity tasks. They are not legal, medical, financial or certified professional advice. Settings suggested in the guides are starting points that depend on your source files and destination, so always review results before publishing. See the Disclaimer for details."
           }
         }
       ]
@@ -471,7 +503,24 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   .bar{gap:8px}
   .brand-text{font-size:1rem}
 }
+
+/* Related links + consent footer helpers */
+.related-links .rel-grid{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.related-links .rel-grid li{border:1px solid var(--border,#2b3560);border-radius:14px;padding:14px 16px;background:var(--surface,rgba(16,21,39,.88));display:flex;flex-direction:column;gap:4px}
+.related-links .rel-grid a{font-weight:700;text-decoration:none}
+.related-links .rel-grid span{font-size:.88rem;color:var(--muted,#cbd5e1);line-height:1.45}
+.lc-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline}
 </style>
+<meta name="theme-color" content="#050711">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luumiya Studio – free private browser tools for images and audio">
+<meta name="twitter:image" content="https://studio.luumiya.com/og-image.png">
+<meta name="twitter:image:alt" content="Luumiya Studio – free private browser tools for images and audio">
+<link rel="alternate" hreflang="en" href="https://studio.luumiya.com/guides/">
+<link rel="alternate" hreflang="x-default" href="https://studio.luumiya.com/guides/">
+<script src="/assets/consent.js" defer></script>
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -606,6 +655,23 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   </div>
 </section>
 
+<!--lc-content-->
+<section class="reveal">
+  <h2>Suggested Learning Paths</h2>
+  <p>If you are not sure where to begin, pick the path that matches your goal. Each step links to a tool and a guide so you can read, practise and move on.</p>
+  <div class="grid">
+    <article class="card"><h3>Sell products online</h3><ol><li>Read the <a href="/guides/remove-image-background-privately/">Background Removal Guide</a> for lighting and edges.</li><li>Create cutouts in the <a href="/background-remover/">Background Remover</a>.</li><li>Shrink them with the <a href="/image-studio/">Image Compressor</a>.</li></ol></article>
+    <article class="card"><h3>Speed up a website or blog</h3><ol><li>Study the <a href="/guides/compress-resize-convert-images/">Image Compression Guide</a>.</li><li>Convert images to WebP at the right width in <a href="/image-studio/">Image Studio</a>.</li><li>Add descriptive file names and alt text.</li></ol></article>
+    <article class="card"><h3>Publish a podcast or video</h3><ol><li>Follow the <a href="/guides/clean-podcast-voice-recordings/">Voice Cleaning Guide</a>.</li><li>Clean and export audio in the <a href="/voice-cleaner/">Voice Cleaner</a>.</li><li>Prepare a thumbnail at 1280 &times; 720 in <a href="/image-studio/">Image Studio</a>.</li></ol></article>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>How We Write and Update Our Guides</h2>
+  <p>Every guide on Luumiya Studio is written by the publisher after trying the workflow in real browsers on desktop and mobile. We aim to explain not only which button to press but also why a setting matters, so that you can adapt the advice to your own photos and recordings. We avoid exaggerated claims, say clearly when a result depends on your source material, and link to the matching tool so that you can test each tip immediately.</p>
+  <p>Guides show an &ldquo;Updated&rdquo; date and are reviewed when a tool changes or a reader reports a problem. If you spot an error, an outdated step or a topic you would like us to cover, please use the <a href="/contact/">Contact page</a>. Our <a href="/about/">About page</a> explains who is behind the site and how it is funded.</p>
+</section>
+
 <section class="reveal">
   <h2>Frequently Asked Questions About Creator Guides</h2>
   <div class="faq-list">
@@ -621,9 +687,32 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
       <summary>Can I suggest a new tutorial topic or report an issue?</summary>
       <p>Yes. Reach out anytime via our <a href="/contact/">Contact page</a> or email <a href="mailto:vaniparveenhindi@gmail.com">vaniparveenhindi@gmail.com</a>.</p>
     </details>
+      <details class="faq-item">
+      <summary>How often are the guides updated?</summary>
+      <p>Guides are reviewed whenever a related tool changes, when readers report an issue, and when browser behaviour or platform requirements change enough to affect the advice. Each guide shows the date of its latest update at the top. Small wording fixes may happen without changing the date, while significant additions are recorded with a new date.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can I request a new guide or suggest a correction?</summary>
+      <p>Yes. Send your idea or correction through the <a href="/contact/">Contact page</a> and include the guide title and the section you mean. Topics that help many visitors, such as a specific portal&rsquo;s image rules or a common audio problem, are most likely to be written first.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Are the guides general advice or professional guidance?</summary>
+      <p>They are practical, educational tutorials for creative and productivity tasks. They are not legal, medical, financial or certified professional advice. Settings suggested in the guides are starting points that depend on your source files and destination, so always review results before publishing. See the <a href="/disclaimer/">Disclaimer</a> for details.</p>
+    </details>
   </div>
 </section>
 
+<section class="reveal related-links">
+  <h2>Keep exploring Luumiya Studio</h2>
+  <ul class="rel-grid">
+    <li><a href="/background-remover/">AI Background Remover</a><span>Make transparent PNG cutouts or solid studio backdrops.</span></li>
+    <li><a href="/image-studio/">Image Compressor &amp; Resizer</a><span>Shrink KB, set exact pixels and convert WebP, JPG, PNG.</span></li>
+    <li><a href="/voice-cleaner/">AI Voice Cleaner</a><span>Cut, clean and enhance speech, then export audio.</span></li>
+    <li><a href="/about/">About Luumiya Studio</a><span>Who builds the tools and why they run locally.</span></li>
+    <li><a href="/privacy-policy/">Privacy Policy</a><span>How your files and data are handled.</span></li>
+    <li><a href="/contact/">Contact</a><span>Questions, bug reports and feedback.</span></li>
+  </ul>
+</section>
 </div></main>
 <footer class="site">
   <div class="wrap">
@@ -663,6 +752,8 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms/">Terms of Service</a></li>
           <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+          <li><a href="#cookie-settings" data-cookie-settings>Cookie &amp; Reminder Settings</a></li>
         </ul>
       </div>
     </div>
@@ -674,6 +765,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
         <a href="/privacy-policy/">Privacy</a>
         <a href="/terms/">Terms</a>
         <a href="/disclaimer/">Disclaimer</a>
+        <a href="/cookie-policy/">Cookies</a>
         <a href="/contact/">Contact</a>
       </div>
     </div>

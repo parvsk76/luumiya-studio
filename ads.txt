@@ -1,0 +1,4 @@
+# ads.txt for studio.luumiya.com
+# After your Google AdSense account is approved, replace the line below with your real
+# publisher ID (shown in AdSense > Account > Settings) and remove the leading "#".
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

@@ -96,6 +96,22 @@
             "@type": "Answer",
             "text": "No. Third-party advertisements served on the site (such as via Google AdSense) are selected dynamically and do not imply endorsement or verification by Luumiya Studio or publisher Parveen Kumar."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the ads on this site endorsed by Luumiya Studio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Ads are selected by Google AdSense and its partners. Their presence does not mean we endorse, recommend or are affiliated with the advertiser. If you see an ad that seems misleading or inappropriate, tell us through the Contact page and we will report it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will my compressed image or edited audio definitely be accepted by a portal or platform?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We cannot promise that. Portals and platforms change requirements for size, format and quality. Use the tools and guides as starting points, read the destination’s current rules, and keep the original files so that you can adjust settings and try again if a submission is rejected."
+          }
         }
       ]
     }
@@ -428,7 +444,24 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   .bar{gap:8px}
   .brand-text{font-size:1rem}
 }
+
+/* Related links + consent footer helpers */
+.related-links .rel-grid{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.related-links .rel-grid li{border:1px solid var(--border,#2b3560);border-radius:14px;padding:14px 16px;background:var(--surface,rgba(16,21,39,.88));display:flex;flex-direction:column;gap:4px}
+.related-links .rel-grid a{font-weight:700;text-decoration:none}
+.related-links .rel-grid span{font-size:.88rem;color:var(--muted,#cbd5e1);line-height:1.45}
+.lc-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline}
 </style>
+<meta name="theme-color" content="#050711">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luumiya Studio – free private browser tools for images and audio">
+<meta name="twitter:image" content="https://studio.luumiya.com/og-image.png">
+<meta name="twitter:image:alt" content="Luumiya Studio – free private browser tools for images and audio">
+<link rel="alternate" hreflang="en" href="https://studio.luumiya.com/disclaimer/">
+<link rel="alternate" hreflang="x-default" href="https://studio.luumiya.com/disclaimer/">
+<script src="/assets/consent.js" defer></script>
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -528,8 +561,19 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   <p>For more information on data handling and usage rules, please review our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/terms/">Terms of Service</a>, or reach out via our <a href="/contact/">Contact page</a>.</p>
 </section>
 
+<!--lc-content-->
 <section class="reveal">
-  <h2>6. Frequently Asked Questions About This Disclaimer</h2>
+  <h2>6. Advertising Disclosure</h2>
+  <p>Luumiya Studio is a free website funded by advertising. Ads are provided by <strong>Google AdSense</strong> and are chosen by Google and its partners, not by the publisher. Ads are shown in separate ad units that are not part of any guide or tool result. We do not endorse advertised products, and we never ask visitors to click on ads. Personalized advertising depends on your consent, which you can change at any time using the <em>Cookie &amp; Reminder Settings</em> link in the footer. For details read the <a href="/cookie-policy/">Cookie Policy</a> and <a href="/privacy-policy/">Privacy Policy</a>.</p>
+</section>
+
+<section class="reveal">
+  <h2>7. Notifications, Guides and Third-Party Outcomes</h2>
+  <p>Optional reminder notifications contain general tips only and are not advice. Guides describe workflows that worked in our testing; results depend on your device, browser, source files and settings. We cannot guarantee that a processed image or audio file will be accepted by a specific marketplace, exam portal, platform or employer, so please check their current rules before you submit.</p>
+</section>
+
+<section class="reveal">
+  <h2>8. Frequently Asked Questions About This Disclaimer</h2>
   <div class="faq-list">
     <details class="faq-item" open>
       <summary>Are AI-generated cutouts and compressed images guaranteed to be 100% error-free?</summary>
@@ -543,9 +587,28 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
       <summary>Does Luumiya Studio endorse products shown in third-party ads?</summary>
       <p>No. Third-party advertisements served on the site (such as through Google AdSense) are delivered by external ad networks and do not represent an endorsement by Luumiya Studio or publisher Parveen Kumar.</p>
     </details>
+      <details class="faq-item">
+      <summary>Are the ads on this site endorsed by Luumiya Studio?</summary>
+      <p>No. Ads are selected by Google AdSense and its partners. Their presence does not mean we endorse, recommend or are affiliated with the advertiser. If you see an ad that seems misleading or inappropriate, tell us through the <a href="/contact/">Contact page</a> and we will report it.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Will my compressed image or edited audio definitely be accepted by a portal or platform?</summary>
+      <p>We cannot promise that. Portals and platforms change requirements for size, format and quality. Use the tools and guides as starting points, read the destination&rsquo;s current rules, and keep the original files so that you can adjust settings and try again if a submission is rejected.</p>
+    </details>
   </div>
 </section>
 
+<section class="reveal related-links">
+  <h2>Keep exploring Luumiya Studio</h2>
+  <ul class="rel-grid">
+    <li><a href="/privacy-policy/">Privacy Policy</a><span>How your files and data are handled.</span></li>
+    <li><a href="/terms/">Terms of Service</a><span>Rules for using the free tools.</span></li>
+    <li><a href="/cookie-policy/">Cookie Policy</a><span>Cookies, ads and reminder settings explained.</span></li>
+    <li><a href="/contact/">Contact</a><span>Questions, bug reports and feedback.</span></li>
+    <li><a href="/guides/">All Creator Guides</a><span>Browse every tutorial in one place.</span></li>
+    <li><a href="/about/">About Luumiya Studio</a><span>Who builds the tools and why they run locally.</span></li>
+  </ul>
+</section>
 </div></main>
 <footer class="site">
   <div class="wrap">
@@ -585,6 +648,8 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms/">Terms of Service</a></li>
           <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+          <li><a href="#cookie-settings" data-cookie-settings>Cookie &amp; Reminder Settings</a></li>
         </ul>
       </div>
     </div>
@@ -596,6 +661,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
         <a href="/privacy-policy/">Privacy</a>
         <a href="/terms/">Terms</a>
         <a href="/disclaimer/">Disclaimer</a>
+        <a href="/cookie-policy/">Cookies</a>
         <a href="/contact/">Contact</a>
       </div>
     </div>

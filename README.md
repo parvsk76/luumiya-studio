@@ -20,3 +20,10 @@ Note: GitHub Pages ignores `_redirects` and `_headers`. Use Cloudflare Pages for
 - Submit `https://studio.luumiya.com/sitemap.xml` in Google Search Console.
 - Expand the tool pages to 700+ words of original editorial content.
 - Tools: Background Remover (`/background-remover/`), Image Compressor, Resizer & Converter (`/image-studio/`), Voice Cleaner (`/voice-cleaner/`). Guides live in `/guides/`. Old `/audio-to-text` and SRT guide URLs redirect via `_redirects`.
+
+## Consent, ads and reminders (added Dec 2026)
+- `assets/consent.js` shows the cookie banner, sets Google Consent Mode v2 defaults (all denied until the visitor chooses) and runs the optional morning/evening reminders. It is loaded on every page.
+- To go live with ads: set `adsenseClient` at the top of `assets/consent.js` to your `ca-pub-...` ID and put the matching `pub-...` line into `ads.txt`.
+- Visitors in the EEA, UK and Switzerland: Google requires a Google-certified Consent Management Platform (TCF) for personalized ads. The built-in banner is not a certified CMP. Enable Google's free Funding Choices CMP in your AdSense account if you serve these regions.
+- `sw.js` only displays reminder notifications. Reminders fire when a visitor opens the site or returns to a tab while online (max 1 morning + 1 evening per day). True background push when the browser is closed needs a push server, which this static site does not have.
+- Policy pages: `/privacy-policy/`, `/terms/`, `/disclaimer/`, `/cookie-policy/`, `/about/`, `/contact/`.

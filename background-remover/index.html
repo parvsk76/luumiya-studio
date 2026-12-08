@@ -26,7 +26,94 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"Background Remover","item":"https://studio.luumiya.com/background-remover/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luumiya AI Background Remover","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my photos uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The model runs in your browser, and your image stays on your device during processing."}}, {"@type": "Question", "name": "Which file formats can I use?", "acceptedAnswer": {"@type": "Answer", "text": "You can upload PNG, JPG and WEBP files up to 25 MB. The result always downloads as PNG."}}, {"@type":"Question", "name": "Why does the first run take longer?", "acceptedAnswer": {"@type": "Answer", "text": "The background-removal model downloads once and your browser caches it. Later runs start faster."}}, {"@type": "Question", "name": "Will every background be removed perfectly?", "acceptedAnswer": {"@type": "Answer", "text": "No. Fine hair, glass, smoke and busy patterns can leave soft or rough edges, so review the result before you publish it."}}]}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are my photos uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The model runs in your browser, and your image stays on your device during processing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which file formats can I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can upload PNG, JPG and WEBP files up to 25 MB. The result always downloads as PNG."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the first run take longer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The background-removal model downloads once and your browser caches it. Later runs start faster."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will every background be removed perfectly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Fine hair, glass, smoke and busy patterns can leave soft or rough edges, so review the result before you publish it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I make a logo or signature transparent with this tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes for simple cases. Upload a clear image of the logo or signature on a plain light background, choose Clean Edges, and download the PNG with a transparent background. Very thin pen strokes or gradients can lose detail, so inspect the result against a dark and a light preview colour before using it on a document or website. For vector-quality logos, an original SVG file from your designer is still the best source."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the best background colour for product photos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pure white is the safest choice for marketplaces and most online stores, because it matches common listing rules and looks consistent across a catalogue. A very light grey or soft colour can look more premium on your own website. Whatever you pick, use the same colour for every product photo so that your store looks uniform, and keep a transparent PNG copy for later redesigns."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are the edges around hair or fur rough, and how can I improve them?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fine hair and fur blend into the background, so the model has to guess a soft edge. Switch the Edge & Speed setting to Clean Edges, use a photo with better contrast between the subject and the background, avoid heavy shadows, and upload a sharp picture where the subject fills most of the frame. If a few strands still look cut off, place the cutout on a background colour similar to the original surroundings so small imperfections are less visible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the background remover work on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, on modern mobile browsers. The first run downloads the model, so use Wi-Fi if possible and keep the tab open until the progress bar finishes. Fast mode is quicker on phones, while Clean Edges is better for final results. If a large camera photo is slow, crop it first or use a smaller copy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I own the cutout and can I use it commercially?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Luumiya Studio does not claim any rights over your photos or the PNG files you download. You can use a cutout wherever you are allowed to use the original photograph. If the picture contains someone else’s artwork, trademark or a person who has not agreed to be featured, you need their permission. The tool removes a background; it does not clear rights."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my photo uploaded anywhere while the background is removed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your image is processed in your browser. The only network requests are for the model and runtime files that the page downloads once and your browser caches, and for standard page assets. Read the Privacy Policy and Cookie Policy for the full list of what is stored and why."
+      }
+    }
+  ]
+}
+</script>
 <style>/* Luumiya Studio – Ultimate Animated & SEO Studio Theme */
 :root{
   --bg:#050711;
@@ -402,7 +489,26 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   .bar{gap:8px}
   .brand-text{font-size:1rem}
 }
+
+/* Related links + consent footer helpers */
+.related-links .rel-grid{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.related-links .rel-grid li{border:1px solid var(--border,#2b3560);border-radius:14px;padding:14px 16px;background:var(--surface,rgba(16,21,39,.88));display:flex;flex-direction:column;gap:4px}
+.related-links .rel-grid a{font-weight:700;text-decoration:none}
+.related-links .rel-grid span{font-size:.88rem;color:var(--muted,#cbd5e1);line-height:1.45}
+.lc-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline}
 </style>
+<meta name="theme-color" content="#050711">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luumiya Studio – free private browser tools for images and audio">
+<meta name="twitter:title" content="Free AI Background Remover — Private Browser-Local Photo Cutouts | Luumiya Studio">
+<meta name="twitter:description" content="Remove photo backgrounds directly in your browser with zero uploads. Export transparent PNGs or solid studio backdrops for free.">
+<meta name="twitter:image" content="https://studio.luumiya.com/og-image.png">
+<meta name="twitter:image:alt" content="Luumiya Studio – free private browser tools for images and audio">
+<link rel="alternate" hreflang="en" href="https://studio.luumiya.com/background-remover/">
+<link rel="alternate" hreflang="x-default" href="https://studio.luumiya.com/background-remover/">
+<script src="/assets/consent.js" defer></script>
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -519,6 +625,41 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
 <li>Check the result at full zoom before using it for anything important, since edges are where small errors show up.</li>
 <li>Avoid relying on automatic output alone for legal, medical or identification images. Review them yourself first.</li>
 </ul></section>
+<!--lc-content-->
+<section class="card" id="how-it-works" aria-labelledby="how-it-works-heading">
+  <h2 id="how-it-works-heading">How AI Background Removal Works in Your Browser</h2>
+  <p>The background remover uses a neural segmentation model that looks at every pixel and estimates how likely it is to belong to the main subject. The result is a mask with soft edges, which is applied as an alpha channel so the background becomes transparent. The model runs inside your browser through WebAssembly, so your photo is analysed on your own device. The first run downloads the model files once and your browser caches them, which is why the very first cutout takes longer than later ones.</p>
+
+  <h3>Choosing between Fast and Clean Edges</h3>
+  <p>The <strong>Edge &amp; Speed</strong> menu lets you trade time for detail. <strong>Fast</strong> works at a lower internal resolution (512 px) with a lightweight quantized model, which suits quick previews, simple objects and phones. <strong>Clean Edges</strong> works at a higher resolution (1024 px) with the full model and gives smoother outlines around hair, fur, glasses and fine product details, at the cost of a longer wait. If a result looks rough, switch to Clean Edges and run it again.</p>
+
+  <h3>Photo checklist before you upload</h3>
+  <div class="table-wrap">
+    <table class="guide-table">
+      <thead><tr><th>Factor</th><th>Best practice</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Contrast</td><td>Subject clearly different in colour from the background</td><td>The model separates edges more cleanly when tones differ.</td></tr>
+        <tr><td>Lighting</td><td>Soft, even light without harsh shadows</td><td>Hard shadows can be mistaken for part of the subject.</td></tr>
+        <tr><td>Sharpness</td><td>Focus on the subject, steady hands or a tripod</td><td>Motion blur makes edges ambiguous.</td></tr>
+        <tr><td>Framing</td><td>Whole subject visible with a little space around it</td><td>Cropped limbs and edges are harder to outline.</td></tr>
+        <tr><td>Resolution</td><td>Crop tightly; very large files are slow on phones</td><td>Faster processing with the same visible result.</td></tr>
+        <tr><td>Difficult materials</td><td>Avoid glass, smoke, lace and fine mesh when possible</td><td>Semi-transparent areas are the hardest cases for any tool.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Which background should you export?</h3>
+  <ul>
+    <li><strong>Transparent PNG</strong> for logos, stickers, presentation slides and design tools where you will place the subject on something else.</li>
+    <li><strong>White</strong> for marketplace listings. Many marketplaces, including Amazon, ask for a pure white background on main product images, so check your platform&rsquo;s current image rules.</li>
+    <li><strong>Slate, Soft yellow or Sky blue</strong> for profile pictures, team pages, flyers and social posts where a flat colour looks cleaner than a messy room.</li>
+  </ul>
+  <p>If you then need a lighter file for your website or store, take the PNG into the <a href="/image-studio/">Image Compressor &amp; Resizer</a> and export it as WebP, which keeps transparency at a much smaller size.</p>
+
+  <h3>Known limitations</h3>
+  <p>Automatic cutouts are very good on people, pets and solid objects, and less reliable on wispy hair against busy backgrounds, glass bottles, smoke, shadows you want to keep and subjects that closely match the background colour. The &ldquo;Remove logo/text smudges&rdquo; option helps with small leftover marks but is not a retouching suite. Always check the result at full zoom and fix serious flaws in an image editor. Read our <a href="/disclaimer/">Disclaimer</a> before using results for identification, legal or other high-stakes images. For a step-by-step workflow with lighting advice, see the <a href="/guides/remove-image-background-privately/">Background Removal Guide</a>.</p>
+</section>
+
 <section class="reveal" aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2>
 <div class="faq-list">
   <details class="faq-item" open>
@@ -537,7 +678,31 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
     <summary>Will every background be removed perfectly?</summary>
     <p>No. Fine hair, glass, smoke and busy patterns can leave soft or rough edges, so review the result before you publish it.</p>
   </details>
-</div></section>
+    <details class="faq-item">
+      <summary>Can I make a logo or signature transparent with this tool?</summary>
+      <p>Yes for simple cases. Upload a clear image of the logo or signature on a plain light background, choose Clean Edges, and download the PNG with a transparent background. Very thin pen strokes or gradients can lose detail, so inspect the result against a dark and a light preview colour before using it on a document or website. For vector-quality logos, an original SVG file from your designer is still the best source.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What is the best background colour for product photos?</summary>
+      <p>Pure white is the safest choice for marketplaces and most online stores, because it matches common listing rules and looks consistent across a catalogue. A very light grey or soft colour can look more premium on your own website. Whatever you pick, use the same colour for every product photo so that your store looks uniform, and keep a transparent PNG copy for later redesigns.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Why are the edges around hair or fur rough, and how can I improve them?</summary>
+      <p>Fine hair and fur blend into the background, so the model has to guess a soft edge. Switch the Edge &amp; Speed setting to Clean Edges, use a photo with better contrast between the subject and the background, avoid heavy shadows, and upload a sharp picture where the subject fills most of the frame. If a few strands still look cut off, place the cutout on a background colour similar to the original surroundings so small imperfections are less visible.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does the background remover work on my phone?</summary>
+      <p>Yes, on modern mobile browsers. The first run downloads the model, so use Wi-Fi if possible and keep the tab open until the progress bar finishes. Fast mode is quicker on phones, while Clean Edges is better for final results. If a large camera photo is slow, crop it first or use a smaller copy.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Do I own the cutout and can I use it commercially?</summary>
+      <p>Luumiya Studio does not claim any rights over your photos or the PNG files you download. You can use a cutout wherever you are allowed to use the original photograph. If the picture contains someone else&rsquo;s artwork, trademark or a person who has not agreed to be featured, you need their permission. The tool removes a background; it does not clear rights.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is my photo uploaded anywhere while the background is removed?</summary>
+      <p>No. Your image is processed in your browser. The only network requests are for the model and runtime files that the page downloads once and your browser caches, and for standard page assets. Read the <a href="/privacy-policy/">Privacy Policy</a> and <a href="/cookie-policy/">Cookie Policy</a> for the full list of what is stored and why.</p>
+    </details>
+  </div></section>
 <div class="ad-slot" aria-hidden="true"></div>
 
 <section class="reveal">
@@ -558,6 +723,17 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   </div>
 </section>
 
+<section class="reveal related-links">
+  <h2>Keep exploring Luumiya Studio</h2>
+  <ul class="rel-grid">
+    <li><a href="/image-studio/">Image Compressor &amp; Resizer</a><span>Shrink KB, set exact pixels and convert WebP, JPG, PNG.</span></li>
+    <li><a href="/guides/remove-image-background-privately/">Background Removal Guide</a><span>Lighting and edge tips for clean cutouts.</span></li>
+    <li><a href="/voice-cleaner/">AI Voice Cleaner</a><span>Cut, clean and enhance speech, then export audio.</span></li>
+    <li><a href="/guides/">All Creator Guides</a><span>Browse every tutorial in one place.</span></li>
+    <li><a href="/cookie-policy/">Cookie Policy</a><span>Cookies, ads and reminder settings explained.</span></li>
+    <li><a href="/contact/">Contact</a><span>Questions, bug reports and feedback.</span></li>
+  </ul>
+</section>
 </div></main>
 <footer class="site">
   <div class="wrap">
@@ -597,6 +773,8 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms/">Terms of Service</a></li>
           <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+          <li><a href="#cookie-settings" data-cookie-settings>Cookie &amp; Reminder Settings</a></li>
         </ul>
       </div>
     </div>
@@ -608,6 +786,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
         <a href="/privacy-policy/">Privacy</a>
         <a href="/terms/">Terms</a>
         <a href="/disclaimer/">Disclaimer</a>
+        <a href="/cookie-policy/">Cookies</a>
         <a href="/contact/">Contact</a>
       </div>
     </div>

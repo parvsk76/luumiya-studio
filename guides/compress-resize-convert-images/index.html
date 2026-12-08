@@ -31,26 +31,114 @@
 {
   "@context": "https://schema.org",
   "@graph": [
-    {"@type": "BreadcrumbList","itemListElement": [
-      {"@type": "ListItem","position": 1,"name": "Home","item": "https://studio.luumiya.com/"},
-      {"@type": "ListItem","position": 2,"name": "Guides","item": "https://studio.luumiya.com/guides/"},
-      {"@type": "ListItem","position": 3,"name": "Compress, Resize and Convert Images","item": "https://studio.luumiya.com/guides/compress-resize-convert-images/"}
-    ]},
-    {"@type": "Article","@id": "https://studio.luumiya.com/guides/compress-resize-convert-images/#article",
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://studio.luumiya.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://studio.luumiya.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Compress, Resize and Convert Images",
+          "item": "https://studio.luumiya.com/guides/compress-resize-convert-images/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://studio.luumiya.com/guides/compress-resize-convert-images/#article",
       "headline": "How to Compress, Resize and Convert Images for the Web (WebP, JPG, PNG)",
       "description": "Reduce image size in KB, resize to exact pixels and convert WebP, JPG and PNG free in your browser with Luumiya Image Studio. No uploads.",
-      "inLanguage": "en","datePublished": "2026-12-08","dateModified": "2026-12-08",
+      "inLanguage": "en",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
       "image": "https://studio.luumiya.com/og-image.png",
       "mainEntityOfPage": "https://studio.luumiya.com/guides/compress-resize-convert-images/",
-      "author": {"@type": "Person","name": "Parveen Kumar"},
-      "publisher": {"@type": "Organization","name": "Luumiya Studio","url": "https://studio.luumiya.com/","logo": {"@type":"ImageObject","url":"https://studio.luumiya.com/icon-512x512.png"}}
+      "author": {
+        "@type": "Person",
+        "name": "Parveen Kumar"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Luumiya Studio",
+        "url": "https://studio.luumiya.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://studio.luumiya.com/icon-512x512.png"
+        }
+      }
     },
-    {"@type": "FAQPage","mainEntity": [
-      {"@type": "Question","name": "Which quality percentage should I choose when compressing images?","acceptedAnswer": {"@type": "Answer","text": "Use 70% to 80% for detailed photos, banners and thumbnails, 45% to 65% for blog and e-commerce images, and 20% to 40% when a form or portal demands a very small file in KB. Always zoom in on the preview before downloading."}},
-      {"@type": "Question","name": "Is WebP better than JPG?","acceptedAnswer": {"@type": "Answer","text": "WebP usually produces smaller files than JPG at similar visual quality and is supported by all modern browsers. JPG is still the safest choice for older software, email attachments and portals that only accept .jpg files."}},
-      {"@type": "Question","name": "Will resizing an image make it blurry?","acceptedAnswer": {"@type": "Answer","text": "Making an image smaller keeps it sharp. Enlarging a small image beyond its original pixels cannot add detail and will look soft, so start from the largest original you have."}},
-      {"@type": "Question","name": "Are my images uploaded when I use Luumiya Image Studio?","acceptedAnswer": {"@type": "Answer","text": "No. Compression, resizing and conversion run locally in your browser using the Canvas API, so your photos never leave your device."}}
-    ]}
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which quality percentage should I choose when compressing images?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use 70% to 80% for detailed photos, banners and thumbnails, 45% to 65% for blog and e-commerce images, and 20% to 40% when a form or portal demands a very small file in KB. Always zoom in on the preview before downloading."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is WebP better than JPG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WebP usually produces smaller files than JPG at similar visual quality and is supported by all modern browsers. JPG is still the safest choice for older software, email attachments and portals that only accept .jpg files."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will resizing an image make it blurry?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Making an image smaller keeps it sharp. Enlarging a small image beyond its original pixels cannot add detail and will look soft, so start from the largest original you have."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my images uploaded when I use Luumiya Image Studio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Compression, resizing and conversion run locally in your browser using the Canvas API, so your photos never leave your device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How small should a website image be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no single number, but a good target is under 100 to 200 KB for most blog and product images and a little more for a full-width hero banner. The right size depends on pixel dimensions, detail and format. Start by matching the pixel width to the layout, export as WebP at 55% to 75%, and check that text and edges still look clean."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe to compress photos of documents or IDs for online forms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compressing in the browser is safer than using an upload-based website because the file stays on your device. Choose JPG, keep text legible by avoiding very low quality, and check that numbers and signatures are readable at 100% zoom before you submit. Only share ID documents with services you trust, and delete downloaded copies when you no longer need them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert JPG to PNG to make the image better quality?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Converting a JPG to PNG does not restore detail that the JPG already discarded. It only stores the same pixels in a lossless container, which usually makes the file bigger. Use PNG when you need transparency or sharp graphics, and always start from the highest quality original available."
+          }
+        }
+      ]
+    }
   ]
 }
 </script>
@@ -419,7 +507,22 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   .bar{gap:8px}
   .brand-text{font-size:1rem}
 }
+
+/* Related links + consent footer helpers */
+.related-links .rel-grid{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.related-links .rel-grid li{border:1px solid var(--border,#2b3560);border-radius:14px;padding:14px 16px;background:var(--surface,rgba(16,21,39,.88));display:flex;flex-direction:column;gap:4px}
+.related-links .rel-grid a{font-weight:700;text-decoration:none}
+.related-links .rel-grid span{font-size:.88rem;color:var(--muted,#cbd5e1);line-height:1.45}
+.lc-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline}
 </style>
+<meta name="theme-color" content="#050711">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luumiya Studio – free private browser tools for images and audio">
+<link rel="alternate" hreflang="en" href="https://studio.luumiya.com/guides/compress-resize-convert-images/">
+<link rel="alternate" hreflang="x-default" href="https://studio.luumiya.com/guides/compress-resize-convert-images/">
+<script src="/assets/consent.js" defer></script>
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -548,7 +651,32 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
       <li><strong>Edges look rough on a logo:</strong> Export as PNG, or use a higher quality WebP.</li>
     </ul>
 
-    <h2>Frequently Asked Questions About Image Compression</h2>
+    <!--lc-content-->
+<h2>Image SEO Checklist for Blogs and Online Stores</h2>
+    <p>Smaller files are only one part of image optimisation. These habits help search engines understand your pictures and help visitors load them quickly:</p>
+    <ul>
+      <li><strong>Use descriptive file names.</strong> <code>handmade-cotton-kurta-blue.webp</code> tells people and crawlers more than <code>IMG_4821.jpg</code>. Separate words with hyphens.</li>
+      <li><strong>Write helpful alt text.</strong> Describe what the image shows in a short sentence for screen-reader users, and include a keyword only if it fits naturally.</li>
+      <li><strong>Match the displayed size.</strong> If your layout shows an image 800 pixels wide, upload about 800 to 1600 pixels wide (1x and 2x screens), not 4000.</li>
+      <li><strong>Set width and height attributes.</strong> They let the browser reserve space and prevent the page from jumping while images load.</li>
+      <li><strong>Lazy-load images below the fold</strong> but not the main image at the top of the page.</li>
+      <li><strong>Keep the main image light.</strong> The largest image above the fold is often the element that decides your Largest Contentful Paint score.</li>
+    </ul>
+
+    <h2>Quick Reference: Which Setting for Which Job?</h2>
+    <ul>
+      <li><strong>Government or job form with a KB limit:</strong> JPG, reduce pixels first, then quality between 35% and 55% until the file fits.</li>
+      <li><strong>WhatsApp or email sharing:</strong> JPG or WebP at 50% to 70% with a width of 1280 pixels or less.</li>
+      <li><strong>Website or blog:</strong> WebP at 55% to 75% and a width that matches the layout.</li>
+      <li><strong>Transparent logo or sticker:</strong> PNG, or WebP when you want a smaller file that keeps transparency.</li>
+      <li><strong>Thumbnail for video:</strong> the 1280 &times; 720 preset in JPG or WebP at 65% to 80%.</li>
+    </ul>
+
+    <h2>Process a Whole Photo Folder Without Losing Time</h2>
+    <p>For a camera roll or product catalogue, load all pictures at once, choose one preset and one quality, and let the queue run. Review the first two or three results at full zoom. If they look good, download everything as a ZIP. If one image has a very detailed texture, process it again separately at a higher quality rather than raising the setting for the entire batch.</p>
+    <p>Continue with the <a href="/guides/remove-image-background-privately/">Background Removal Guide</a> if you need transparent cutouts first, or return to the <a href="/image-studio/">Image Compressor &amp; Resizer</a> to start working.</p>
+
+<h2>Frequently Asked Questions About Image Compression</h2>
     <div class="faq-list">
       <details class="faq-item" open>
         <summary>Which quality percentage should I choose when compressing images?</summary>
@@ -566,7 +694,19 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
         <summary>Are my images uploaded when I use Luumiya Image Studio?</summary>
         <p>No. Compression, resizing and conversion run locally in your browser using the Canvas API, so your photos never leave your device.</p>
       </details>
-    </div>
+        <details class="faq-item">
+      <summary>How small should a website image be?</summary>
+      <p>There is no single number, but a good target is under 100 to 200 KB for most blog and product images and a little more for a full-width hero banner. The right size depends on pixel dimensions, detail and format. Start by matching the pixel width to the layout, export as WebP at 55% to 75%, and check that text and edges still look clean.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is it safe to compress photos of documents or IDs for online forms?</summary>
+      <p>Compressing in the browser is safer than using an upload-based website because the file stays on your device. Choose JPG, keep text legible by avoiding very low quality, and check that numbers and signatures are readable at 100% zoom before you submit. Only share ID documents with services you trust, and delete downloaded copies when you no longer need them.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can I convert JPG to PNG to make the image better quality?</summary>
+      <p>No. Converting a JPG to PNG does not restore detail that the JPG already discarded. It only stores the same pixels in a lossless container, which usually makes the file bigger. Use PNG when you need transparency or sharp graphics, and always start from the highest quality original available.</p>
+    </details>
+  </div>
   </article>
 
   <aside class="article-sidebar">
@@ -587,6 +727,17 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
   </aside>
 </div>
 
+<section class="reveal related-links">
+  <h2>Keep exploring Luumiya Studio</h2>
+  <ul class="rel-grid">
+    <li><a href="/image-studio/">Image Compressor &amp; Resizer</a><span>Shrink KB, set exact pixels and convert WebP, JPG, PNG.</span></li>
+    <li><a href="/guides/remove-image-background-privately/">Background Removal Guide</a><span>Lighting and edge tips for clean cutouts.</span></li>
+    <li><a href="/background-remover/">AI Background Remover</a><span>Make transparent PNG cutouts or solid studio backdrops.</span></li>
+    <li><a href="/guides/clean-podcast-voice-recordings/">Voice Cleaning Guide</a><span>Fix hum, hiss and room noise step by step.</span></li>
+    <li><a href="/privacy-policy/">Privacy Policy</a><span>How your files and data are handled.</span></li>
+    <li><a href="/about/">About Luumiya Studio</a><span>Who builds the tools and why they run locally.</span></li>
+  </ul>
+</section>
 </div></main>
 <footer class="site">
   <div class="wrap">
@@ -626,6 +777,8 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms/">Terms of Service</a></li>
           <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+          <li><a href="#cookie-settings" data-cookie-settings>Cookie &amp; Reminder Settings</a></li>
         </ul>
       </div>
     </div>
@@ -637,6 +790,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
         <a href="/privacy-policy/">Privacy</a>
         <a href="/terms/">Terms</a>
         <a href="/disclaimer/">Disclaimer</a>
+        <a href="/cookie-policy/">Cookies</a>
         <a href="/contact/">Contact</a>
       </div>
     </div>
