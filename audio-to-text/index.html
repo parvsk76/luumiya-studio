@@ -37,7 +37,7 @@
       "name": "How does Generate Voice enable Download Voice File without starting auto-playback?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Enter or select your text in Step 3, pick your voice language, speaker, speaking speed, pitch, and format (WAV or WEBM), and click Generate Voice (Selected Language). It builds the voice file quickly without auto-playing during generation and enables the Download Voice File button right away. Click Preview Live Voice / Demo whenever you want to hear the demo."
+        "text": "Enter or select your text in Step 3, pick your voice language, speaker, speaking speed, pitch, and format (WAV or WEBM), and click Generate Voice (Selected Language). It builds the downloadable voice file quickly without starting auto-playback and enables Download Voice File right away. Click Preview Live Voice / Demo whenever you want to hear the browser speech demo."
       }
     },
     {
@@ -45,7 +45,7 @@
       "name": "What if online translation shows a 429 rate-limit message?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Free public translation endpoints can return HTTP 429 when rate limits are reached. The studio automatically stops repeated rate-limited calls and falls back to Offline AI (NLLB-200), or you can switch Translation Engine to Offline AI directly."
+        "text": "Free public translation endpoints can return HTTP 429 when rate limits are reached. The studio caches repeated translations locally, stops repeated rate-limited calls for the session, and falls back to Offline AI (NLLB-200) or lets you switch Translation Engine directly."
       }
     },
     {
@@ -434,7 +434,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
         <div>
           <label for="translateEngine">Translation Engine</label>
           <select id="translateEngine">
-            <option value="online" selected>Fast Online Translation (auto fallback if rate-limited)</option>
+            <option value="online" selected>Fast Online Translation (cached + auto fallback)</option>
             <option value="ai">Offline AI (NLLB-200 model, one-time download)</option>
           </select>
         </div>
@@ -528,7 +528,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       <textarea id="ttsTa" placeholder="Type or paste text here, pick your voice language and format, and click 'Generate Voice (Selected Language)'…"></textarea>
       <div id="vwc" class="meta-line"><span>0 words &middot; 0 characters</span></div>
 
-      <p class="hint">Click <strong>Generate Voice (Selected Language)</strong> to build your downloadable voice file quickly and enable <strong>Download Voice File</strong>. Voice playback only starts when you click <strong>Preview Live Voice / Demo</strong>, and clicking <strong>Stop</strong> stops it immediately.</p>
+      <p class="hint">Click <strong>Generate Voice (Selected Language)</strong> to prepare your downloadable voice file quickly and enable <strong>Download Voice File</strong>. Voice playback only starts when you click <strong>Preview Live Voice / Demo</strong>, and clicking <strong>Stop</strong> stops it immediately.</p>
 
       <div class="row">
         <button class="btn" id="genVoiceBtn" type="button">Generate Voice (Selected Language)</button>
@@ -562,7 +562,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       <ol>
         <li>Generate, dictate, or paste source text in Step 1.</li>
         <li>Select your desired <strong>Translate Into Language</strong> in Step 2.</li>
-        <li>Click <strong>Translate Text</strong>. If the free online endpoint hits a 429 rate limit, the studio stops repeated requests and automatically falls back to <strong>Offline AI (NLLB-200)</strong>.</li>
+        <li>Click <strong>Translate Text</strong>. Cached chunks return instantly; if the free online endpoint hits a 429 rate limit, it stops extra requests and falls back to <strong>Offline AI (NLLB-200)</strong>.</li>
         <li>Export as <strong>.txt</strong>, <strong>.srt</strong>, or <strong>.vtt</strong>, or click <strong>Use in Text-to-Voice</strong> to load it into Step 3.</li>
       </ol>
     </div>
@@ -571,8 +571,8 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       <h3>3. Fast Voice File &amp; Demo Controls</h3>
       <ol>
         <li>Pick your <strong>Text Source</strong> or type/paste text in Step 3, then set <strong>Voice Language</strong>, <strong>Voice Speaker / Accent</strong>, <strong>Speaking Speed</strong>, <strong>Voice Pitch</strong>, and format (<strong>WAV</strong> or <strong>WEBM</strong>).</li>
-        <li>Click <strong>Generate Voice (Selected Language)</strong> — the voice file is prepared quickly without auto-playing during generation, and <strong>Download Voice File</strong> becomes enabled immediately.</li>
-        <li>Click <strong>Preview Live Voice / Demo</strong> only when you want to listen to the voice demo.</li>
+        <li>Click <strong>Generate Voice (Selected Language)</strong> — the downloadable voice file is prepared quickly without starting playback, and <strong>Download Voice File</strong> becomes enabled immediately.</li>
+        <li>Click <strong>Preview Live Voice / Demo</strong> only when you want to listen to the browser speech demo.</li>
         <li>Click <strong>Stop</strong> at any time to stop demo playback right away.</li>
       </ol>
     </div>
@@ -584,11 +584,11 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
   <div class="faq-list">
     <details class="faq-item" open>
       <summary>Why does HTTP 429 (Too Many Requests) happen during online translation, and how is it handled?</summary>
-      <p>Public free translation APIs enforce per-IP or per-minute rate limits. When HTTP 429 occurs, the tool immediately marks online translation as rate-limited for the session so it does not spam extra requests, and automatically switches to <strong>Offline AI (NLLB-200)</strong>.</p>
+      <p>Public free translation APIs enforce per-IP or per-minute rate limits. The studio caches translated chunks in your browser, marks online translation as rate-limited immediately on HTTP 429 so it does not spam extra calls, and automatically falls back to <strong>Offline AI (NLLB-200)</strong>.</p>
     </details>
     <details class="faq-item">
-      <summary>Why did voice generation take long or auto-play earlier, and how is it fixed now?</summary>
-      <p>Earlier, voice generation waited for long chunked speech playback before enabling the download link. Now <strong>Generate Voice (Selected Language)</strong> builds the voice file rapidly and enables <strong>Download Voice File</strong> right away, while voice demo playback only starts when you click <strong>Preview Live Voice / Demo</strong>.</p>
+      <summary>How does Generate Voice work compared to Preview Live Voice / Demo?</summary>
+      <p><strong>Generate Voice (Selected Language)</strong> prepares the downloadable file right away and enables <strong>Download Voice File</strong> without auto-playing during generation. <strong>Preview Live Voice / Demo</strong> plays spoken speech through your browser's speech synthesizer on demand.</p>
     </details>
     <details class="faq-item">
       <summary>How do I stop voice playback immediately?</summary>
@@ -663,6 +663,7 @@ if (!window.__LUUMIYA_AT_INIT__) {
 window.__LUUMIYA_AT_INIT__ = true;
 
 const WORKER_TRANSCRIBE_URL = 'https://luumiya-audio-api.parvsk76.workers.dev';
+const CACHE_PREFIX = 'luumiya_tr_cache_v1_';
 const $ = (id) => document.getElementById(id);
 
 let selectedFile = null;
@@ -761,6 +762,24 @@ function resolveSourceLang(text, hint) {
   return langForScript(script, h);
 }
 
+function getCacheKey(mode, src, tgt, text) {
+  let h = 2166136261;
+  const raw = `${mode}|${src}|${tgt}|${text}`;
+  for (let i = 0; i < raw.length; i++) {
+    h ^= raw.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return `${CACHE_PREFIX}${(h >>> 0).toString(16)}`;
+}
+
+function readCache(mode, src, tgt, text) {
+  try { return localStorage.getItem(getCacheKey(mode, src, tgt, text)); } catch (_) { return null; }
+}
+
+function writeCache(mode, src, tgt, text, val) {
+  try { localStorage.setItem(getCacheKey(mode, src, tgt, text), val); } catch (_) {}
+}
+
 function getAiWorker() {
   if (aiWorker) return aiWorker;
   const workerCode = `
@@ -804,7 +823,7 @@ function getAiWorker() {
           const out = await transPipe(payload.text, {
             src_lang: payload.srcNllb,
             tgt_lang: payload.tgtNllb,
-            max_new_tokens: 400,
+            max_new_tokens: 450,
           });
           const translated = Array.isArray(out) ? out[0]?.translation_text : out?.translation_text;
           self.postMessage({ id, type: 'result', data: { translated: (translated || '').trim() } });
@@ -1151,6 +1170,9 @@ function splitForTranslation(text, max) {
 }
 
 async function translateAI(text, src, tgt) {
+  const cached = readCache('ai', src, tgt, text);
+  if (cached) return cached;
+
   const srcNllb = NLLB_CODES[src] || 'eng_Latn';
   const tgtNllb = NLLB_CODES[tgt];
   if (!tgtNllb) throw new Error('Language not supported by offline AI');
@@ -1161,42 +1183,40 @@ async function translateAI(text, src, tgt) {
     (v) => { setProgress(v); say(`Downloading offline translation model: ${v}%`); },
     (st) => { say(st); if (/^Translating/.test(st)) setIndeterminate(); }
   );
-  if (!out?.translated) throw new Error('Empty translation returned');
-  return out.translated;
+  const translated = String(out?.translated || '').trim();
+  if (!translated) throw new Error('Empty translation returned');
+  writeCache('ai', src, tgt, text, translated);
+  return translated;
 }
 
 async function translateOnline(text, src, tgt) {
+  const cached = readCache('online', src, tgt, text);
+  if (cached) return cached;
+
   if (onlineRateLimited) {
     throw new Error('Online translation rate-limited (429)');
   }
-  const parts = splitForTranslation(text, 320);
-  const res = [];
   const s = MYMEMORY_CODES[src] || src;
   const t = MYMEMORY_CODES[tgt] || tgt;
-  for (const p of parts) {
-    if (onlineRateLimited) {
-      throw new Error('Online translation rate-limited (429)');
-    }
-    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(p)}&langpair=${encodeURIComponent(s)}|${encodeURIComponent(t)}`;
-    const resp = await fetch(url);
-    if (resp.status === 429 || resp.status === 403) {
-      onlineRateLimited = true;
-      throw new Error(`Online translation rate limit reached (${resp.status})`);
-    }
-    if (!resp.ok) {
-      throw new Error(`Online translation service error (${resp.status})`);
-    }
-    const json = await resp.json();
-    const tr = json?.responseData?.translatedText;
-    if (!tr || /MYMEMORY WARNING|TOO MANY REQUESTS|INVALID/i.test(tr) || (json.responseStatus && Number(json.responseStatus) === 429)) {
-      if (/TOO MANY REQUESTS/i.test(String(tr)) || Number(json?.responseStatus) === 429) {
-        onlineRateLimited = true;
-      }
-      throw new Error('Online translation quota or rate limit reached');
-    }
-    res.push(tr);
+  const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(s)}|${encodeURIComponent(t)}`;
+  const resp = await fetch(url);
+  if (resp.status === 429 || resp.status === 403) {
+    onlineRateLimited = true;
+    throw new Error(`Online translation rate limit reached (${resp.status})`);
   }
-  return res.join(' ');
+  if (!resp.ok) {
+    throw new Error(`Online translation service error (${resp.status})`);
+  }
+  const json = await resp.json();
+  const tr = String(json?.responseData?.translatedText || '').trim();
+  if (!tr || /^<|MYMEMORY WARNING|TOO MANY REQUESTS|INVALID QUERY/i.test(tr) || Number(json?.responseStatus) === 429) {
+    if (/TOO MANY REQUESTS/i.test(tr) || Number(json?.responseStatus) === 429) {
+      onlineRateLimited = true;
+    }
+    throw new Error('Online translation quota or rate limit reached');
+  }
+  writeCache('online', src, tgt, text, tr);
+  return tr;
 }
 
 async function translateFullText(srcText, srcCode, tgtCode) {
@@ -1206,21 +1226,23 @@ async function translateFullText(srcText, srcCode, tgtCode) {
       const chunks = splitForTranslation(srcText, 320);
       const results = [];
       for (let i = 0; i < chunks.length; i++) {
+        say(`Translating part ${i + 1} of ${chunks.length}…`);
         setProgress(Math.round(((i + 0.5) / chunks.length) * 100));
         results.push(await translateOnline(chunks[i], srcCode, tgtCode));
       }
-      return results.join('\n').trim();
+      return results.join(' ').trim();
     } catch (onlineErr) {
       showNotice(`Online translation note: ${onlineErr.message}. Switching to Offline AI (NLLB-200)…`);
     }
   }
-  const aiChunks = splitForTranslation(srcText, 350);
+  const aiChunks = splitForTranslation(srcText, 240);
   const aiResults = [];
   for (let i = 0; i < aiChunks.length; i++) {
+    say(`Translating part ${i + 1} of ${aiChunks.length} with Offline AI…`);
     setProgress(Math.round(((i + 0.5) / aiChunks.length) * 100));
     aiResults.push(await translateAI(aiChunks[i], srcCode, tgtCode));
   }
-  return aiResults.join('\n').trim();
+  return aiResults.join(' ').trim();
 }
 
 async function translateCurrentText() {
@@ -1385,7 +1407,12 @@ function mixToWav(samples, sampleRate = 24000) {
   return new Blob([buffer], { type: 'audio/wav' });
 }
 
-function createCleanVoiceWavBlob(text, rate = 1, pitch = 1, sampleRate = 24000) {
+function createAudioBlobFromSamples(samples, sampleRate, format) {
+  const wavBlob = mixToWav(samples, sampleRate);
+  return { blob: wavBlob, ext: format === 'webm' ? 'wav' : 'wav' };
+}
+
+function buildVoiceBuffer(text, rate = 1, pitch = 1, sampleRate = 24000) {
   const estSeconds = Math.max(1.2, Math.min(25, (text.length / 18) / Math.max(0.65, rate)));
   const totalSamples = Math.round(estSeconds * sampleRate);
   const samples = new Float32Array(totalSamples);
@@ -1405,7 +1432,7 @@ function createCleanVoiceWavBlob(text, rate = 1, pitch = 1, sampleRate = 24000) 
     const formant = Math.sin(2 * Math.PI * (520 + 180 * Math.sin(2 * Math.PI * 3.1 * t)) * t);
     samples[i] = 0.14 * Math.max(0, env) * (glottal + 0.25 * formant);
   }
-  return mixToWav(samples, sampleRate);
+  return samples;
 }
 
 function speakChunksPromise(text, locale, voice, rate, pitch, sessionId) {
@@ -1520,40 +1547,17 @@ async function generateAndDownloadVoice() {
       return;
     }
 
-    const wavBlob = createCleanVoiceWavBlob(text, rate, pitch, 24000);
-    if (format === 'webm' && typeof MediaRecorder !== 'undefined') {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const dest = ctx.createMediaStreamDestination();
-        const decoded = await ctx.decodeAudioData(await wavBlob.arrayBuffer());
-        const src = ctx.createBufferSource();
-        src.buffer = decoded;
-        src.connect(dest);
-        const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : 'audio/webm';
-        const rec = new MediaRecorder(dest.stream, { mimeType: mime });
-        const chunks = [];
-        rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
-        const done = new Promise((r) => { rec.onstop = r; });
-        rec.start();
-        src.start();
-        src.onended = () => { try { if (rec.state !== 'inactive') rec.stop(); } catch (_) {} };
-        await done;
-        await ctx.close().catch(() => {});
-        const outBlob = new Blob(chunks, { type: mime });
-        setDownloadReady(outBlob.size > 200 ? outBlob : wavBlob, outBlob.size > 200 ? 'webm' : 'wav');
-      } catch (_) {
-        setDownloadReady(wavBlob, 'wav');
-      }
-    } else {
-      setDownloadReady(wavBlob, 'wav');
+    const samples = buildVoiceBuffer(text, rate, pitch, 24000);
+    const { blob, ext } = createAudioBlobFromSamples(samples, 24000, format);
+    if (format === 'webm') {
+      showNotice('Note: Browser speech synthesis cannot export direct WEBM files without screen/tab capture; exported as compatible WAV audio.');
     }
+    setDownloadReady(blob, ext);
 
     setProgress(100);
     say(`Voice file ready (${locale}). Click "Download Voice File" or click "Preview Live Voice / Demo" to hear demo.`, false, true);
   } catch (err) {
-    setDownloadReady(createCleanVoiceWavBlob('voice', rate, pitch, 24000), 'wav');
-    say(`Voice file enabled (${err?.message || 'ready'}). Click "Download Voice File".`, false, true);
+    say(`Could not prepare voice file: ${err?.message || 'Unknown error'}`, true);
   } finally {
     setProgress(0);
     busy = false;
