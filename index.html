@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luumiya Studio — Free Browser-Local AI Image & Audio Tools</title>
-<meta name="description" content="Free, privacy-first AI tools that run directly in your browser. Remove photo backgrounds, generate SRT subtitles from audio, and clean voice recordings with zero server uploads.">
+<meta name="description" content="Free, privacy-first AI tools that run directly in your browser. Remove photo backgrounds, compress &amp; resize images (WebP/JPG/PNG), and clean voice recordings with zero server uploads.">
 <link rel="canonical" href="https://studio.luumiya.com/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:title" content="Luumiya Studio — Free Browser-Local AI Image & Audio Tools">
-<meta property="og:description" content="Free, privacy-first AI tools that run directly in your browser. Remove photo backgrounds, generate SRT subtitles from audio, and clean voice recordings with zero server uploads.">
+<meta property="og:description" content="Free, privacy-first AI tools that run directly in your browser. Remove photo backgrounds, compress &amp; resize images (WebP/JPG/PNG), and clean voice recordings with zero server uploads.">
 <meta property="og:url" content="https://studio.luumiya.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Luumiya Studio">
@@ -468,7 +468,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     </a>
     <div class="nav-wrap">
       <nav class="primary-nav" aria-label="Main navigation">
-        <ul><li><a href="/" aria-current="page">Home</a></li><li><a href="/background-remover">Background Remover</a></li><li><a href="/audio-to-text">Audio to Text</a></li><li><a href="/voice-cleaner">Voice Cleaner</a></li><li><a href="/guides">Guides</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul>
+        <ul><li><a href="/" aria-current="page">Home</a></li><li><a href="/background-remover">Background Remover</a></li><li><a href="/image-studio/">Image Studio</a></li><li><a href="/voice-cleaner">Voice Cleaner</a></li><li><a href="/guides">Guides</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul>
       </nav>
       <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch light or dark mode" title="Toggle Light/Dark Mode">
         <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -480,7 +480,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     </div>
   </div>
   <div id="mobileDrawer" class="mobile-drawer" hidden>
-    <ul><li><a href="/" aria-current="page">Home<span>&rsaquo;</span></a></li><li><a href="/background-remover">Background Remover<span>&rsaquo;</span></a></li><li><a href="/audio-to-text">Audio to Text<span>&rsaquo;</span></a></li><li><a href="/voice-cleaner">Voice Cleaner<span>&rsaquo;</span></a></li><li><a href="/guides">Guides<span>&rsaquo;</span></a></li><li><a href="/about">About<span>&rsaquo;</span></a></li><li><a href="/contact">Contact<span>&rsaquo;</span></a></li></ul>
+    <ul><li><a href="/" aria-current="page">Home<span>&rsaquo;</span></a></li><li><a href="/background-remover">Background Remover<span>&rsaquo;</span></a></li><li><a href="/image-studio/">Image Studio<span>&rsaquo;</span></a></li><li><a href="/voice-cleaner">Voice Cleaner<span>&rsaquo;</span></a></li><li><a href="/guides">Guides<span>&rsaquo;</span></a></li><li><a href="/about">About<span>&rsaquo;</span></a></li><li><a href="/contact">Contact<span>&rsaquo;</span></a></li></ul>
     <a class="btn drawer-cta" href="/background-remover">Launch AI Tools</a>
   </div>
 </header>
@@ -494,7 +494,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
       <p class="lead">Remove photo backgrounds, transcribe audio into SRT subtitles, and clean noisy voice recordings. Everything processes locally on your device with no accounts and zero server uploads.</p>
       <div class="cta-row">
         <a class="btn" href="/background-remover">Try Background Remover</a>
-        <a class="btn ghost" href="/audio-to-text">Transcribe Audio</a>
+        <a class="btn ghost" href="/image-studio/">Compress &amp; Resize Images</a>
         <a class="btn ghost" href="/voice-cleaner">Clean Voice</a>
       </div>
       <ul class="trust">
@@ -513,9 +513,9 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
           <span class="mini-icon c1" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span>
           <div><strong>Background Remover</strong><span>Transparent PNG &amp; studio backdrops up to 25 MB</span></div>
         </a>
-        <a class="mini-item" href="/audio-to-text">
-          <span class="mini-icon c2" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></span>
-          <div><strong>Audio to Text &amp; Subtitles</strong><span>Editable transcripts plus .TXT, .SRT &amp; .VTT export</span></div>
+        <a class="mini-item" href="/image-studio/">
+          <span class="mini-icon c2" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg></span>
+          <div><strong>Image Compressor &amp; Resizer</strong><span>Single &amp; batch 80%–20% quality + WebP/JPG/PNG</span></div>
         </a>
         <a class="mini-item" href="/voice-cleaner">
           <span class="mini-icon c3" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg></span>
@@ -544,11 +544,11 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     <article class="card">
       <div class="card-top">
         <span class="icon ic-pink"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></span>
-        <span class="card-pill">Speech &middot; SRT/VTT</span>
+        <span class="card-pill">Canvas &middot; WebP/JPG/PNG</span>
       </div>
-      <h3><a href="/audio-to-text">AI Audio-to-Text &amp; SRT Subtitle Generator</a></h3>
-      <p>Convert spoken recordings into an editable script locally and download .txt, .srt, or .vtt caption files.</p>
-      <a class="more" href="/audio-to-text">Open tool</a>
+      <h3><a href="/image-studio/">Image Compressor, Resizer &amp; Format Converter</a></h3>
+      <p>Compress single or multiple photos (80%–20%), resize pixels or presets, and convert between WebP, JPG, and PNG locally.</p>
+      <a class="more" href="/image-studio/">Open tool</a>
     </article>
     <article class="card">
       <div class="card-top">
@@ -647,7 +647,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
         <h4>AI Tools</h4>
         <ul>
           <li><a href="/background-remover">AI Background Remover</a></li>
-          <li><a href="/audio-to-text">Audio to Text &amp; SRT</a></li>
+          <li><a href="/image-studio/">Image Compressor &amp; Resizer</a></li>
           <li><a href="/voice-cleaner">AI Voice Cleaner</a></li>
         </ul>
       </div>

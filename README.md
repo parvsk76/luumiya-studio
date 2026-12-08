@@ -18,4 +18,4 @@ Note: GitHub Pages ignores `_redirects` and `_headers`. Use Cloudflare Pages for
 ## Before launch
 - Add `public/og-image.png` (1200x630) and `apple-touch-icon.png` and `icon-*.png`. These are not included yet.
 - Expand the tool pages to 700+ words of original editorial content.
-- Build the Audio to Text and Voice Cleaner tools.
+- Includes Background Remover, Image Compressor & Resizer (`/image-studio/`), and Voice Cleaner tools.

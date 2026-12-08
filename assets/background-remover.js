@@ -412,7 +412,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     </a>
     <div class="nav-wrap">
       <nav class="primary-nav" aria-label="Main navigation">
-        <ul><li><a href="/">Home</a></li><li><a href="/background-remover" aria-current="page">Background Remover</a></li><li><a href="/audio-to-text">Audio to Text</a></li><li><a href="/voice-cleaner">Voice Cleaner</a></li><li><a href="/guides">Guides</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul>
+        <ul><li><a href="/">Home</a></li><li><a href="/background-remover" aria-current="page">Background Remover</a></li><li><a href="/image-studio/">Image Studio</a></li><li><a href="/voice-cleaner">Voice Cleaner</a></li><li><a href="/guides">Guides</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul>
       </nav>
       <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch light or dark mode" title="Toggle Light/Dark Mode">
         <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -424,7 +424,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     </div>
   </div>
   <div id="mobileDrawer" class="mobile-drawer" hidden>
-    <ul><li><a href="/">Home<span>&rsaquo;</span></a></li><li><a href="/background-remover" aria-current="page">Background Remover<span>&rsaquo;</span></a></li><li><a href="/audio-to-text">Audio to Text<span>&rsaquo;</span></a></li><li><a href="/voice-cleaner">Voice Cleaner<span>&rsaquo;</span></a></li><li><a href="/guides">Guides<span>&rsaquo;</span></a></li><li><a href="/about">About<span>&rsaquo;</span></a></li><li><a href="/contact">Contact<span>&rsaquo;</span></a></li></ul>
+    <ul><li><a href="/">Home<span>&rsaquo;</span></a></li><li><a href="/background-remover" aria-current="page">Background Remover<span>&rsaquo;</span></a></li><li><a href="/image-studio/">Image Studio<span>&rsaquo;</span></a></li><li><a href="/voice-cleaner">Voice Cleaner<span>&rsaquo;</span></a></li><li><a href="/guides">Guides<span>&rsaquo;</span></a></li><li><a href="/about">About<span>&rsaquo;</span></a></li><li><a href="/contact">Contact<span>&rsaquo;</span></a></li></ul>
     <a class="btn drawer-cta" href="/background-remover">Launch AI Tools</a>
   </div>
 </header>
@@ -532,7 +532,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     </article>
     <article class="card">
       <h3>Read the full step-by-step guide</h3>
-      <p>Want lighting and product photography tips? Read <a href="/guides/remove-image-background-privately">How to Remove Image Backgrounds Privately</a> or explore <a href="/audio-to-text">Audio to Text</a>.</p>
+      <p>Want lighting and product photography tips? Read <a href="/guides/remove-image-background-privately">How to Remove Image Backgrounds Privately</a> or compress and resize your cutouts in <a href="/image-studio/">Image Studio</a>.</p>
     </article>
   </div>
 </section>
@@ -555,7 +555,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
         <h4>AI Tools</h4>
         <ul>
           <li><a href="/background-remover">AI Background Remover</a></li>
-          <li><a href="/audio-to-text">Audio to Text &amp; SRT</a></li>
+          <li><a href="/image-studio/">Image Compressor &amp; Resizer</a></li>
           <li><a href="/voice-cleaner">AI Voice Cleaner</a></li>
         </ul>
       </div>

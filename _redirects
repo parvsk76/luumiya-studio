@@ -1,2 +1,4 @@
 # Loop-free redirects for Luumiya Studio
 /index.html / 301
+/audio-to-text /image-studio/ 301
+/audio-to-text/ /image-studio/ 301
