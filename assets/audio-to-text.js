@@ -12,6 +12,8 @@ let aiWorker = null;
 let workerReqId = 0;
 const pendingWorkerJobs = new Map();
 
+const TRANSLATION_CACHE_PREFIX = 'luumiya_tr_v1_';
+
 const LANG_LABELS = {
   auto: 'Auto Detect (Same as Voice)',
   hi: 'Hindi (हिन्दी)',
@@ -275,6 +277,12 @@ function updateBadges() {
     const ttsOptText = $('ttsLang').options[$('ttsLang').selectedIndex]?.text || $('ttsLang').value;
     $('ttsLangBadge').textContent = `Voice Language: ${ttsOptText}`;
   }
+  if ($('rateVal') && $('rateRange')) {
+    $('rateVal').textContent = `${Number($('rateRange').value).toFixed(2)}x`;
+  }
+  if ($('pitchVal') && $('pitchRange')) {
+    $('pitchVal').textContent = Number($('pitchRange').value).toFixed(2);
+  }
 }
 
 function syncButtons() {
@@ -316,10 +324,10 @@ function onAnyTextChange() {
 
 function handleFileSelect(file) {
   if (!file) return;
-  const validExt = /\.(mp3|wav|m4a|ogg|webm)$/i.test(file.name);
-  const validMime = /^audio\//i.test(file.type || '');
+  const validExt = /\.(mp3|wav|m4a|ogg|webm|mpeg|mpg)$/i.test(file.name);
+  const validMime = /^(audio|video)\//i.test(file.type || '');
   if (!validExt && !validMime) {
-    return say('Please choose an MP3, WAV, M4A, OGG or WEBM audio file.', true);
+    return say('Please choose an MP3, WAV, M4A, OGG, WEBM or MPEG audio file.', true);
   }
   if (file.size > 50 * 1024 * 1024) {
     return say('This file is larger than 50 MB. Please choose a file under 50 MB.', true);
@@ -352,7 +360,7 @@ function clearAudioSelection() {
   say('Audio cleared.');
 }
 
-function mixToMono16k(buf) {
+function mixToMono(buf) {
   const ch = buf.numberOfChannels;
   if (ch === 1) return buf.getChannelData(0);
   const len = buf.length;
@@ -362,6 +370,33 @@ function mixToMono16k(buf) {
     for (let i = 0; i < len; i++) mono[i] += d[i] / ch;
   }
   return mono;
+}
+
+async function decodeToMono16k(file) {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  const rawCtx = new AudioCtx();
+  let decoded;
+  try {
+    decoded = await rawCtx.decodeAudioData(await file.arrayBuffer());
+  } finally {
+    await rawCtx.close().catch(() => {});
+  }
+
+  const targetSr = 16000;
+  const duration = decoded.duration;
+  const frameCount = Math.max(1, Math.ceil(duration * targetSr));
+  const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  if (OfflineCtx) {
+    const off = new OfflineCtx(1, frameCount, targetSr);
+    const srcNode = off.createBufferSource();
+    srcNode.buffer = decoded;
+    srcNode.connect(off.destination);
+    srcNode.start();
+    const rendered = await off.startRendering();
+    return { pcm: new Float32Array(rendered.getChannelData(0)), duration };
+  }
+
+  return { pcm: new Float32Array(mixToMono(decoded)), duration };
 }
 
 function hasSevereWordLoop(text) {
@@ -397,14 +432,9 @@ async function generateTextFromAudio() {
   syncButtons();
   if ($('prog')) $('prog').value = 5;
 
-  let ctx = null;
   try {
-    say('Decoding audio file…');
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    ctx = new AudioCtx({ sampleRate: 16000 });
-    const buf = await ctx.decodeAudioData(await selectedFile.arrayBuffer());
-    const pcm = new Float32Array(mixToMono16k(buf));
-    const duration = buf.duration;
+    say('Decoding & resampling audio to 16 kHz…');
+    const { pcm, duration } = await decodeToMono16k(selectedFile);
 
     let peak = 0;
     for (let i = 0; i < pcm.length; i++) {
@@ -480,7 +510,6 @@ async function generateTextFromAudio() {
     console.error(err);
     say(`Could not generate text: ${err?.message || 'Unknown error'}`, true);
   } finally {
-    if (ctx) await ctx.close().catch(() => {});
     busy = false;
     syncButtons();
   }
@@ -502,8 +531,71 @@ function guessShortLang(text) {
   return 'en';
 }
 
+function getCacheKey(srcCode, tgtCode, text) {
+  let h = 2166136261;
+  const s = `${srcCode}|${tgtCode}|${text}`;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return `${TRANSLATION_CACHE_PREFIX}${(h >>> 0).toString(16)}`;
+}
+
+function readCachedTranslation(srcCode, tgtCode, text) {
+  try {
+    return localStorage.getItem(getCacheKey(srcCode, tgtCode, text));
+  } catch (_) {
+    return null;
+  }
+}
+
+function writeCachedTranslation(srcCode, tgtCode, text, out) {
+  try {
+    localStorage.setItem(getCacheKey(srcCode, tgtCode, text), out);
+  } catch (_) {}
+}
+
+function splitIntoSafeChunks(text, maxLen = 420) {
+  const sentences = text.match(/[^.!?।\n]+[.!?।\n]*|[^.!?।\n]+$/g) || [text];
+  const chunks = [];
+  let cur = '';
+
+  for (const rawPart of sentences) {
+    const part = rawPart.trim();
+    if (!part) continue;
+    if (part.length > maxLen) {
+      if (cur) { chunks.push(cur); cur = ''; }
+      const words = part.split(/\s+/);
+      let sub = '';
+      for (const w of words) {
+        const next = sub ? `${sub} ${w}` : w;
+        if (next.length > maxLen && sub) {
+          chunks.push(sub);
+          sub = w;
+        } else {
+          sub = next;
+        }
+      }
+      if (sub) chunks.push(sub);
+      continue;
+    }
+    const candidate = cur ? `${cur} ${part}` : part;
+    if (candidate.length > maxLen) {
+      chunks.push(cur);
+      cur = part;
+    } else {
+      cur = candidate;
+    }
+  }
+  if (cur) chunks.push(cur);
+  return chunks.length ? chunks : [text];
+}
+
 async function translatePiece(text, srcCode, tgtCode) {
   if (srcCode === tgtCode) return text;
+  const cached = readCachedTranslation(srcCode, tgtCode, text);
+  if (cached) return cached;
+
   const srcNllb = NLLB_CODES[srcCode] || 'eng_Latn';
   const tgtNllb = NLLB_CODES[tgtCode];
 
@@ -517,20 +609,28 @@ async function translatePiece(text, srcCode, tgtCode) {
         (st) => say(st)
       );
       if (out?.translated && out.translated.trim()) {
-        return out.translated.trim();
+        const res = out.translated.trim();
+        writeCachedTranslation(srcCode, tgtCode, text, res);
+        return res;
       }
     } catch (e) {
-      console.warn('Worker translation fallback to API:', e);
+      console.warn('Worker translation fallback:', e);
     }
   }
 
   const pairSrc = srcCode === 'auto' ? guessShortLang(text) : srcCode;
   const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(pairSrc)}|${encodeURIComponent(tgtCode)}`;
   const resp = await fetch(url);
+  if (resp.status === 429) {
+    throw new Error('Online translation rate limit reached. Try again shortly or use offline translation.');
+  }
   if (!resp.ok) throw new Error('Translation service failed');
   const json = await resp.json();
-  const translated = json?.responseData?.translatedText;
-  if (!translated) throw new Error('Empty translation returned');
+  const translated = (json?.responseData?.translatedText || '').trim();
+  if (!translated || /^MYMEMORY WARNING/i.test(translated)) {
+    throw new Error('Online translation quota temporarily reached.');
+  }
+  writeCachedTranslation(srcCode, tgtCode, text, translated);
   return translated;
 }
 
@@ -548,11 +648,12 @@ async function translateCurrentText() {
 
   say(`Translating into ${LANG_LABELS[tgtCode] || tgtCode}…`);
   try {
-    const chunks = srcText.match(/.{1,420}(?:\s+|$)/g) || [srcText];
+    const chunks = splitIntoSafeChunks(srcText, 420);
     const results = [];
     for (let i = 0; i < chunks.length; i++) {
       const part = chunks[i].trim();
       if (!part) continue;
+      say(`Translating part ${i + 1} of ${chunks.length} into ${LANG_LABELS[tgtCode] || tgtCode}…`);
       if ($('prog')) $('prog').value = Math.round(((i + 0.5) / chunks.length) * 100);
       results.push(await translatePiece(part, srcCode, tgtCode));
     }
@@ -688,7 +789,7 @@ async function webmBlobToWavBlob(webmBlob) {
   const ctx = new AudioCtx();
   try {
     const decoded = await ctx.decodeAudioData(await webmBlob.arrayBuffer());
-    const mono = mixToMono16k(decoded);
+    const mono = mixToMono(decoded);
     return floatTo16BitWav(mono, decoded.sampleRate);
   } finally {
     await ctx.close().catch(() => {});
@@ -937,31 +1038,26 @@ $('dlTransTxt')?.addEventListener('click', () => downloadTextFile(`transcript-${
 $('dlTransSrt')?.addEventListener('click', () => downloadTextFile(`subtitles-${$('targetLang')?.value || 'translated'}.srt`, toSRT($('translatedTa')?.value || '', false), 'application/x-subrip;charset=utf-8'));
 $('dlTransVtt')?.addEventListener('click', () => downloadTextFile(`subtitles-${$('targetLang')?.value || 'translated'}.vtt`, toVTT($('translatedTa')?.value || '', false), 'text/vtt;charset=utf-8'));
 
-$('rateRange')?.addEventListener('input', () => {
-  if ($('rateVal')) $('rateVal').textContent = `${Number($('rateRange').value).toFixed(2)}x`;
-});
-$('pitchRange')?.addEventListener('input', () => {
-  if ($('pitchVal')) $('pitchVal').textContent = Number($('pitchRange').value).toFixed(2);
-});
-
-$('previewSpeechBtn')?.addEventListener('click', previewVoiceLive);
-$('genVoiceBtn')?.addEventListener('click', generateAndDownloadVoice);
+$('rateRange')?.addEventListener('input', updateBadges);
+$('pitchRange')?.addEventListener('input', updateBadges);
+$('previewVoiceBtn')?.addEventListener('click', previewVoiceLive);
+$('generateVoiceBtn')?.addEventListener('click', generateAndDownloadVoice);
 $('stopSpeechBtn')?.addEventListener('click', stopSpeech);
-
-window.addEventListener('pagehide', () => {
-  stopSpeech();
-  if (aiWorker) {
-    aiWorker.terminate();
-    aiWorker = null;
-  }
-  if (playerUrl) URL.revokeObjectURL(playerUrl);
-  if (ttsDownloadUrl) URL.revokeObjectURL(ttsDownloadUrl);
-});
 
 if ('speechSynthesis' in window) {
   loadVoices();
   window.speechSynthesis.onvoiceschanged = loadVoices;
 }
+
+window.addEventListener('pagehide', () => {
+  stopSpeech();
+  if (playerUrl) URL.revokeObjectURL(playerUrl);
+  if (ttsDownloadUrl) URL.revokeObjectURL(ttsDownloadUrl);
+  if (aiWorker) {
+    aiWorker.terminate();
+    aiWorker = null;
+  }
+});
 
 updateBadges();
 onAnyTextChange();
