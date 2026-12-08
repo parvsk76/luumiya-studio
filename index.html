@@ -464,7 +464,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 .footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;padding:46px 0 34px}
 .footer-brand-desc{color:var(--muted);font-size:.9rem;margin:12px 0 14px;max-width:36ch}
 .footer-meta{font-size:.84rem;color:var(--subtle);margin:0}
-.footer-col h4{margin:0 0 12px;font-size:.84rem;text-transform:uppercase;letter-spacing:.07em;color:var(--text)}
+.footer-col-title{margin:0 0 12px;font-size:.84rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text)}
 .footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .footer-col a{color:var(--muted) !important;text-decoration:none;font-size:.9rem}
 .footer-col a:hover{color:#38bdf8 !important}
@@ -650,7 +650,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
       </div>
       <h3><a href="/background-remover/">AI Background Remover &amp; Photo Studio</a></h3>
       <p>Isolate subjects cleanly from PNG, JPG, and WEBP images and export transparent cutouts or solid studio colours.</p>
-      <a class="more" href="/background-remover/">Open tool</a>
+      <a class="more" href="/background-remover/" aria-label="Open AI Background Remover & Photo Studio">Open tool</a>
     </article>
     <article class="card">
       <div class="card-top">
@@ -659,7 +659,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
       </div>
       <h3><a href="/image-studio/">Image Compressor, Resizer &amp; Format Converter</a></h3>
       <p>Compress single or multiple photos (80%–20%), resize pixels or presets, and convert between WebP, JPG, and PNG locally.</p>
-      <a class="more" href="/image-studio/">Open tool</a>
+      <a class="more" href="/image-studio/" aria-label="Open Image Compressor, Resizer & Format Converter">Open tool</a>
     </article>
     <article class="card">
       <div class="card-top">
@@ -668,7 +668,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
       </div>
       <h3><a href="/voice-cleaner/">AI Voice Cleaner &amp; Podcast Enhancer</a></h3>
       <p>Attenuate background hum and hiss, boost vocal presence, compare before/after playback, and export WAV.</p>
-      <a class="more" href="/voice-cleaner/">Open tool</a>
+      <a class="more" href="/voice-cleaner/" aria-label="Open AI Voice Cleaner & Podcast Enhancer">Open tool</a>
     </article>
   </div>
 </section>
@@ -824,7 +824,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
         <p class="footer-meta">Publisher: Parveen Kumar &middot; Hansi, Haryana, India</p>
       </div>
       <div class="footer-col">
-        <h4>AI Tools</h4>
+        <p class="footer-col-title">AI Tools</p>
         <ul>
           <li><a href="/background-remover/">AI Background Remover</a></li>
           <li><a href="/image-studio/">Image Compressor &amp; Resizer</a></li>
@@ -832,7 +832,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Guides &amp; Studio</h4>
+        <p class="footer-col-title">Guides &amp; Studio</p>
         <ul>
           <li><a href="/guides/">Creator Guides Hub</a></li>
           <li><a href="/guides/remove-image-background-privately/">Background Removal Guide</a></li>
@@ -842,7 +842,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Legal &amp; Support</h4>
+        <p class="footer-col-title">Legal &amp; Support</p>
         <ul>
           <li><a href="/contact/">Contact Us</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
@@ -912,3 +912,6 @@ document.documentElement.classList.add('js');
 </script>
 </body>
 </html>
+```[cite: 4]
+
+Deploy karne ke baad PageSpeed Insights par ek baar phir `[https://studio.luumiya.com](https://studio.luumiya.com)` run karke check karein ki Accessibility `100` ho gaya ya nahi.
