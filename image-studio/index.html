@@ -36,7 +36,12 @@
   "operatingSystem": "Any (Web Browser)",
   "description": "Free browser-based image compressor, pixel resizer and WebP/JPG/PNG converter with batch processing. Files are processed locally and never uploaded.",
   "image": "https://studio.luumiya.com/og-image.png",
-  "featureList": ["Single and batch image compression (80% to 20% quality)", "Resize by pixels or presets", "Convert between WebP, JPG and PNG", "No upload, runs locally in the browser"],
+  "featureList": [
+    "Single and batch image compression (80% to 20% quality)",
+    "Resize by pixels or presets",
+    "Convert between WebP, JPG and PNG",
+    "No upload, runs locally in the browser"
+  ],
   "url": "https://studio.luumiya.com/image-studio/",
   "author": {
     "@type": "Person",
@@ -51,7 +56,24 @@
 </script>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"Image Compressor, Resizer & Converter","item":"https://studio.luumiya.com/image-studio/"}]}
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studio.luumiya.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Image Compressor, Resizer & Converter",
+      "item": "https://studio.luumiya.com/image-studio/"
+    }
+  ]
+}
 </script>
 
 <script type="application/ld+json">
@@ -299,6 +321,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
     </div>
     <div class="topbar-links">
       <a href="#user-guide">Detailed Guide</a>
+      <a href="#use-cases">Use Cases</a>
       <a href="#faq">FAQ</a>
       <a href="/privacy-policy/">Privacy</a>
       <a href="/contact/">Support</a>
@@ -475,24 +498,24 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
 
 <section class="card" id="user-guide" aria-labelledby="guide-heading">
   <h2 id="guide-heading">Detailed User Guide: Compress, Resize &amp; Convert Fast</h2>
-  <p class="lead">Simple steps to reduce single or batch photo size in KB, set exact pixel dimensions, and convert formats in your browser without API limits.</p>
+  <p class="lead">Simple steps to reduce single or batch photo size in KB, set exact pixel dimensions, and convert formats in your browser without API limits or server uploads.</p>
 
   <div class="guide-grid">
     <div class="guide-box">
       <h3>1. Upload Single or Batch Images</h3>
       <ol>
         <li>Click <strong>Choose Files</strong> or drag and drop one or multiple images into Step 1.</li>
-        <li>Each file appears in the queue with its original size in KB/MB and pixel dimensions.</li>
-        <li>All processing runs locally in your browser—fast, private, and free of API limits.</li>
+        <li>Each file appears in the queue with its original size in KB/MB and natural pixel dimensions.</li>
+        <li>All processing runs locally in your browser—fast, private, and free of API quotas.</li>
       </ol>
     </div>
 
     <div class="guide-box">
       <h3>2. Choose 80%–20% &amp; Pixels</h3>
       <ol>
-        <li>Set the <strong>Compression / Quality</strong> slider between <strong>80%</strong> (higher detail) and <strong>20%</strong> (smaller KB size).</li>
-        <li>Choose a preset (like <strong>YouTube Thumbnail</strong> or <strong>Passport</strong>) or enter custom <strong>Width</strong> and <strong>Height</strong> in pixels.</li>
-        <li>Keep <strong>Lock Aspect Ratio</strong> checked to maintain natural proportions without distortion.</li>
+        <li>Set the <strong>Compression / Quality</strong> slider between <strong>80%</strong> (higher visual detail) and <strong>20%</strong> (smaller KB file size).</li>
+        <li>Choose a preset (such as <strong>YouTube Thumbnail</strong>, <strong>Full HD Banner</strong>, or <strong>Passport</strong>) or enter custom <strong>Width</strong> and <strong>Height</strong> in pixels.</li>
+        <li>Keep <strong>Lock Aspect Ratio</strong> checked to maintain natural proportions without stretching.</li>
       </ol>
     </div>
 
@@ -500,11 +523,44 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
       <h3>3. Track Progress &amp; Download</h3>
       <ol>
         <li>Choose <strong>WebP</strong>, <strong>JPG</strong>, or <strong>PNG</strong> in <strong>Download Format</strong>.</li>
-        <li>Watch the overall and per-item progress bars as Canvas renders every image.</li>
-        <li>Download any single file or click <strong>Download All Processed</strong>.</li>
+        <li>Watch the overall and per-item progress bars as Canvas renders each image.</li>
+        <li>Download individual images or click <strong>Download All Processed</strong> to save your batch.</li>
       </ol>
     </div>
   </div>
+</section>
+
+<section class="card" id="use-cases" aria-labelledby="use-cases-heading">
+  <h2 id="use-cases-heading">Practical Use Cases &amp; Format Selection</h2>
+  <p class="lead">Choosing the right compression range, pixel dimension, and output format helps pages load faster and keeps uploads within portal limits.</p>
+
+  <div class="guide-grid">
+    <div class="guide-box">
+      <h3>Website Owners &amp; Bloggers</h3>
+      <p>Oversized camera images slow down Core Web Vitals and mobile page speed. Converting article visuals to <strong>WebP</strong> around <strong>55%–75%</strong> quality and sizing width to <strong>800 px</strong> or <strong>1280 px</strong> keeps pages lightweight without noticeable blur.</p>
+    </div>
+
+    <div class="guide-box">
+      <h3>E-Commerce &amp; Product Catalogs</h3>
+      <p>Online marketplaces benefit from uniform dimensions and predictable file sizes. Batch-resize product photos to a consistent square or banner size, test quality around <strong>60%–75%</strong>, and inspect edges before publishing.</p>
+    </div>
+
+    <div class="guide-box">
+      <h3>YouTubers &amp; Social Creators</h3>
+      <p>Use the <strong>YouTube Thumbnail (1280 &times; 720 px)</strong> or <strong>Social Square (1080 &times; 1080 px)</strong> presets so text and subjects frame cleanly across mobile and desktop feeds while keeping file size compact.</p>
+    </div>
+
+    <div class="guide-box">
+      <h3>WebP vs. JPG vs. PNG</h3>
+      <ul>
+        <li><strong>WebP (.webp):</strong> Usually achieves smaller KB sizes than JPG/PNG at comparable visual clarity for modern web use.</li>
+        <li><strong>JPEG (.jpg):</strong> Broadly compatible across forms, email attachments, and legacy viewers (transparent areas render on a white background).</li>
+        <li><strong>PNG (.png):</strong> Best when preserving crisp UI/graphic lines or alpha transparency from tools like <a href="/background-remover/">Background Remover</a>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="hint" style="margin-top:16px">Want step-by-step optimization tips? Read the <a href="/guides/compress-resize-convert-images">Image Compression &amp; Resizing Guide</a> or explore all tutorials in <a href="/guides/">Creator Guides</a>.</p>
 </section>
 
 <section class="card" id="faq" aria-labelledby="faq-heading">
@@ -516,7 +572,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
     </details>
     <details class="faq-item">
       <summary>How should I set the 80% to 20% slider for best quality vs. small KB size?</summary>
-      <p>Use <strong>70%–80%</strong> for detailed photos, banners, and thumbnails; use <strong>45%–65%</strong> for web/e-commerce images; use <strong>20%–40%</strong> when you need compact KB file sizes for forms or fast loading.</p>
+      <p>Use <strong>70%–80%</strong> for detailed photos, banners, and thumbnails; use <strong>45%–65%</strong> for web and catalog images; use <strong>20%–40%</strong> when you need compact KB file sizes for strict upload limits or fast loading.</p>
     </details>
     <details class="faq-item">
       <summary>Can I process multiple images together in batch mode?</summary>
@@ -555,6 +611,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
         <h4>Guides &amp; Studio</h4>
         <ul>
           <li><a href="/guides/">Creator Guides Hub</a></li>
+          <li><a href="/guides/compress-resize-convert-images">Image Compression Guide</a></li>
           <li><a href="/about/">About Luumiya Studio</a></li>
         </ul>
       </div>
