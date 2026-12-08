@@ -102,7 +102,7 @@
       "name": "Can I compress and convert multiple images at once?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Select or drop multiple images at once, track progress per file and overall, and download individual files or download all processed images sequentially."
+        "text": "Yes. Select or drop multiple images at once, track progress per file and overall, and download individual files or download all processed images in a single folder ZIP."
       }
     },
     {
@@ -395,7 +395,7 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
     <div class="step-chip">
       <span class="step-num">Step 3</span>
       <span class="step-title">Track Progress &amp; Download</span>
-      <span class="step-desc">Watch live per-file &amp; overall progress, check KB savings, and download files.</span>
+      <span class="step-desc">Single image downloads directly; multiple images pack into one folder ZIP.</span>
     </div>
   </div>
 
@@ -523,8 +523,8 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
       <h3>3. Track Progress &amp; Download</h3>
       <ol>
         <li>Choose <strong>WebP</strong>, <strong>JPG</strong>, or <strong>PNG</strong> in <strong>Download Format</strong>.</li>
-        <li>Watch the overall and per-item progress bars as Canvas renders each image.</li>
-        <li>Download individual images or click <strong>Download All Processed</strong> to save your batch.</li>
+        <li>Single image downloads directly; multiple images pack into a single folder ZIP (<code>luumiya-images.zip</code>).</li>
+        <li>Download individual images anytime or click the batch download button when ready.</li>
       </ol>
     </div>
   </div>
@@ -585,8 +585,8 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
       <p>Use <strong>70%–80%</strong> for detailed photos, banners, and thumbnails; use <strong>45%–65%</strong> for web and catalog images; use <strong>20%–40%</strong> when you need compact KB file sizes for strict upload limits or fast loading.</p>
     </details>
     <details class="faq-item">
-      <summary>Can I process multiple images together in batch mode?</summary>
-      <p>Yes. Select multiple files at once or drag them onto the dropzone. Each file shows its own progress bar, KB savings, and download button, plus a <strong>Download All Processed</strong> button.</p>
+      <summary>Can I process multiple images together and download them in one folder?</summary>
+      <p>Yes. When you process 1 image, it downloads directly as a single image file. When you process 2 or more images, clicking the batch download button packs all images into a single folder ZIP (<code>luumiya-images.zip</code>).</p>
     </details>
     <details class="faq-item">
       <summary>How do I resize an image to exact pixels like 1280&times;720?</summary>
@@ -669,6 +669,124 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
     'image/png': 'png',
   };
 
+  const CRC_TABLE = (() => {
+    const tbl = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) {
+        c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      }
+      tbl[i] = c >>> 0;
+    }
+    return tbl;
+  })();
+
+  function crc32(bytes) {
+    let crc = 0xffffffff;
+    for (let i = 0; i < bytes.length; i++) {
+      crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+    }
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+
+  async function deflateRawBytes(bytes) {
+    if (typeof CompressionStream === 'function') {
+      try {
+        const cs = new CompressionStream('deflate-raw');
+        const writer = cs.writable.getWriter();
+        writer.write(bytes);
+        writer.close();
+        const compressedBuf = await new Response(cs.readable).arrayBuffer();
+        const compressed = new Uint8Array(compressedBuf);
+        if (compressed.length > 0 && compressed.length < bytes.length) {
+          return { data: compressed, method: 8 };
+        }
+      } catch (_) {}
+    }
+    return { data: bytes, method: 0 };
+  }
+
+  async function buildFolderZipBlob(entries, folderName = 'luumiya-images') {
+    const enc = new TextEncoder();
+    const cleanFolder = String(folderName || 'luumiya-images').replace(/^\/+|\/+$/g, '');
+    const usedNames = new Map();
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+
+    for (const entry of entries) {
+      const rawBytes = new Uint8Array(await entry.blob.arrayBuffer());
+      const checksum = crc32(rawBytes);
+      const { data: compBytes, method } = await deflateRawBytes(rawBytes);
+
+      const base = (entry.name || 'image.webp').replace(/[\\/:*?"<>|]+/g, '_');
+      const count = usedNames.get(base) || 0;
+      usedNames.set(base, count + 1);
+      const dotIdx = base.lastIndexOf('.');
+      const finalName = count === 0
+        ? base
+        : (dotIdx > 0 ? `${base.slice(0, dotIdx)}_${count + 1}${base.slice(dotIdx)}` : `${base}_${count + 1}`);
+
+      const zipPath = `${cleanFolder}/${finalName}`;
+      const nameBytes = enc.encode(zipPath);
+
+      const localHeader = new Uint8Array(30 + nameBytes.length);
+      const lv = new DataView(localHeader.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, method, true);
+      lv.setUint16(10, 0, true);
+      lv.setUint16(12, 0x0021, true);
+      lv.setUint32(14, checksum, true);
+      lv.setUint32(18, compBytes.length, true);
+      lv.setUint32(22, rawBytes.length, true);
+      lv.setUint16(26, nameBytes.length, true);
+      lv.setUint16(28, 0, true);
+      localHeader.set(nameBytes, 30);
+
+      localParts.push(localHeader, compBytes);
+
+      const centralHeader = new Uint8Array(46 + nameBytes.length);
+      const cv = new DataView(centralHeader.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, method, true);
+      cv.setUint16(12, 0, true);
+      cv.setUint16(14, 0x0021, true);
+      cv.setUint32(16, checksum, true);
+      cv.setUint32(20, compBytes.length, true);
+      cv.setUint32(24, rawBytes.length, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      centralHeader.set(nameBytes, 46);
+
+      centralParts.push(centralHeader);
+      offset += localHeader.length + compBytes.length;
+    }
+
+    const centralSize = centralParts.reduce((sum, p) => sum + p.length, 0);
+    const eocd = new Uint8Array(22);
+    const ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, entries.length, true);
+    ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, centralSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+
+    return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+  }
+
   let items = [];
   let nextId = 1;
   let processing = false;
@@ -730,9 +848,14 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
 
   function syncControls() {
     const hasItems = items.length > 0;
-    const hasDone = items.some((it) => Boolean(it.outBlob && it.outUrl));
+    const doneCount = items.filter((it) => Boolean(it.outBlob && it.outUrl)).length;
     if ($('processAllBtn')) $('processAllBtn').disabled = !hasItems || processing;
-    if ($('downloadAllBtn')) $('downloadAllBtn').disabled = !hasDone || processing;
+    if ($('downloadAllBtn')) {
+      $('downloadAllBtn').disabled = doneCount === 0 || processing;
+      $('downloadAllBtn').textContent = doneCount > 1
+        ? `Download Folder ZIP (${doneCount})`
+        : 'Download All Processed';
+    }
     if ($('resetOptsBtn')) $('resetOptsBtn').disabled = !hasItems || processing;
     if ($('clearAllBtn')) $('clearAllBtn').disabled = !hasItems || processing;
   }
@@ -1085,20 +1208,37 @@ pre,.sample-code{max-width:100%;overflow-x:auto}
     }
   }
 
-  function downloadAllProcessed() {
+  function triggerBlobDownload(blobOrUrl, filename) {
+    const url = typeof blobOrUrl === 'string' ? blobOrUrl : URL.createObjectURL(blobOrUrl);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    if (typeof blobOrUrl !== 'string') {
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+  }
+
+  async function downloadAllProcessed() {
     const ready = items.filter((it) => it.outUrl && it.outBlob);
     if (!ready.length) return;
-    setStatus(`Starting download of ${ready.length} processed ${ready.length === 1 ? 'file' : 'files'}…`, false, true);
-    ready.forEach((it, idx) => {
-      setTimeout(() => {
-        const a = document.createElement('a');
-        a.href = it.outUrl;
-        a.download = it.outName || 'luumiya-image.webp';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-      }, idx * 220);
-    });
+
+    if (ready.length === 1) {
+      const single = ready[0];
+      setStatus(`Downloading single image: ${single.outName}…`, false, true);
+      triggerBlobDownload(single.outUrl, single.outName || 'luumiya-image.webp');
+      return;
+    }
+
+    setStatus(`Packing ${ready.length} images into folder ZIP (luumiya-images.zip)…`, false, true);
+    const zipBlob = await buildFolderZipBlob(
+      ready.map((it) => ({ name: it.outName || 'luumiya-image.webp', blob: it.outBlob })),
+      'luumiya-images'
+    );
+    triggerBlobDownload(zipBlob, 'luumiya-images.zip');
+    setStatus(`Downloaded ${ready.length} images inside folder "luumiya-images" (luumiya-images.zip).`, false, true);
   }
 
   function maybeAutoRun() {
