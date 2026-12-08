@@ -23,7 +23,7 @@
 <link rel="manifest" href="/site.webmanifest">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Luumiya Studio","url":"https://studio.luumiya.com/","logo":"https://studio.luumiya.com/icon-512x512.png","founder":{"@type":"Person","name":"Parveen Kumar"},"address":{"@type":"PostalAddress","addressLocality":"Hansi","addressRegion":"Haryana","addressCountry":"IN"},"email":"vaniparveenhindi@gmail.com"},{"@type":"WebSite","name":"Luumiya Studio","url":"https://studio.luumiya.com/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Luumiya Studio completely free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every tool on Luumiya Studio is free to use without signups, watermarks, or daily paywalls."}},{"@type":"Question","name":"Are my photos or audio files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. All AI models run locally inside your web browser using WebAssembly and WebAudio, so your files never leave your device."}},{"@type":"Question","name":"Why does the first run take a few seconds to load?","acceptedAnswer":{"@type":"Answer","text":"On your first visit, the browser downloads and caches the AI model weights locally. Subsequent runs start almost immediately."}},{"@type":"Question","name":"Where can I learn step-by-step workflows for each tool?","acceptedAnswer":{"@type":"Answer","text":"Visit our dedicated Guides section for detailed tutorials on product background removal, SRT subtitle creation, and voice noise cleanup."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Luumiya Studio completely free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every tool on Luumiya Studio is free to use without signups, watermarks, or daily paywalls."}},{"@type":"Question","name":"Are my photos or audio files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. All AI models run locally inside your web browser using WebAssembly and WebAudio, so your files never leave your device."}},{"@type":"Question","name":"Why does the first run take a few seconds to load?","acceptedAnswer":{"@type":"Answer","text":"On your first visit, the browser downloads and caches the AI model weights locally. Subsequent runs start almost immediately."}},{"@type":"Question","name":"Where can I learn step-by-step workflows for each tool?","acceptedAnswer":{"@type":"Answer","text":"Visit our dedicated Guides section for detailed tutorials on product background removal, image compression and resizing, and voice noise cleanup."}}]}</script>
 <style>/* Luumiya Studio – Ultimate Animated & SEO Studio Theme */
 :root{
   --bg:#050711;
@@ -439,6 +439,25 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* Mobile overflow fixes */
+html,body{max-width:100%;overflow-x:clip}
+.article-shell>*,.grid>*,.studio-stack>*{min-width:0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre,.sample-code{max-width:100%;overflow-x:auto}
+@media (max-width:880px){
+  header.site a.btn.header-cta{display:none !important}
+  header.site .bar{padding-left:16px;padding-right:16px;flex-wrap:nowrap}
+  header.site .nav-wrap{flex-shrink:0}
+  header.site .brand{min-width:0}
+  .topbar-inner{padding-left:16px;padding-right:16px}
+}
+@media (max-width:640px){
+  .topbar-pill{white-space:normal}
+  .topbar-links{display:none}
+  .bar{gap:8px}
+  .brand-text{font-size:1rem}
+}
 </style>
 </head>
 <body>
@@ -451,9 +470,9 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
       <span class="topbar-pill">Zero File Uploads &middot; Free Forever</span>
     </div>
     <div class="topbar-links">
-      <a href="/guides">Guides</a>
-      <a href="/privacy-policy">Privacy First</a>
-      <a href="/contact">Support</a>
+      <a href="/guides/">Guides</a>
+      <a href="/privacy-policy/">Privacy First</a>
+      <a href="/contact/">Support</a>
     </div>
   </div>
 </div>
@@ -468,20 +487,20 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     </a>
     <div class="nav-wrap">
       <nav class="primary-nav" aria-label="Main navigation">
-        <ul><li><a href="/" aria-current="page">Home</a></li><li><a href="/background-remover">Background Remover</a></li><li><a href="/image-studio/">Image Studio</a></li><li><a href="/voice-cleaner">Voice Cleaner</a></li><li><a href="/guides">Guides</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul>
+        <ul><li><a href="/" aria-current="page">Home</a></li><li><a href="/background-remover/">Background Remover</a></li><li><a href="/image-studio/">Image Studio</a></li><li><a href="/voice-cleaner/">Voice Cleaner</a></li><li><a href="/guides/">Guides</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul>
       </nav>
       <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch light or dark mode" title="Toggle Light/Dark Mode">
         <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
-      <a class="btn header-cta" href="/background-remover">Launch Studio</a>
+      <a class="btn header-cta" href="/background-remover/">Launch Studio</a>
       <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle menu">
         <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
       </button>
     </div>
   </div>
   <div id="mobileDrawer" class="mobile-drawer" hidden>
-    <ul><li><a href="/" aria-current="page">Home<span>&rsaquo;</span></a></li><li><a href="/background-remover">Background Remover<span>&rsaquo;</span></a></li><li><a href="/image-studio/">Image Studio<span>&rsaquo;</span></a></li><li><a href="/voice-cleaner">Voice Cleaner<span>&rsaquo;</span></a></li><li><a href="/guides">Guides<span>&rsaquo;</span></a></li><li><a href="/about">About<span>&rsaquo;</span></a></li><li><a href="/contact">Contact<span>&rsaquo;</span></a></li></ul>
-    <a class="btn drawer-cta" href="/background-remover">Launch AI Tools</a>
+    <ul><li><a href="/" aria-current="page">Home<span>&rsaquo;</span></a></li><li><a href="/background-remover/">Background Remover<span>&rsaquo;</span></a></li><li><a href="/image-studio/">Image Studio<span>&rsaquo;</span></a></li><li><a href="/voice-cleaner/">Voice Cleaner<span>&rsaquo;</span></a></li><li><a href="/guides/">Guides<span>&rsaquo;</span></a></li><li><a href="/about/">About<span>&rsaquo;</span></a></li><li><a href="/contact/">Contact<span>&rsaquo;</span></a></li></ul>
+    <a class="btn drawer-cta" href="/background-remover/">Launch AI Tools</a>
   </div>
 </header>
 <main id="main-content"><div class="wrap">
@@ -491,11 +510,11 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     <div class="hero-copy">
       <span class="eyebrow">Free &middot; Browser-Local AI &middot; Zero Server Uploads</span>
       <h1 id="hero-title">Free AI tools that run <span class="gradient">privately</span> in your browser</h1>
-      <p class="lead">Remove photo backgrounds, transcribe audio into SRT subtitles, and clean noisy voice recordings. Everything processes locally on your device with no accounts and zero server uploads.</p>
+      <p class="lead">Remove photo backgrounds, compress and resize images to WebP, JPG or PNG, and clean noisy voice recordings. Everything processes locally on your device with no accounts and zero server uploads.</p>
       <div class="cta-row">
-        <a class="btn" href="/background-remover">Try Background Remover</a>
+        <a class="btn" href="/background-remover/">Try Background Remover</a>
         <a class="btn ghost" href="/image-studio/">Compress &amp; Resize Images</a>
-        <a class="btn ghost" href="/voice-cleaner">Clean Voice</a>
+        <a class="btn ghost" href="/voice-cleaner/">Clean Voice</a>
       </div>
       <ul class="trust">
         <li>No account required</li>
@@ -509,12 +528,15 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
         <span class="hero-panel-tag">Live On-Device</span>
       </div>
       <div class="mini-list">
-        <a class="mini-item" href="/background-remover">
+        <a class="mini-item" href="/background-remover/">
           <span class="mini-icon c1" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span>
           <div><strong>Background Remover</strong><span>Transparent PNG &amp; studio backdrops up to 25 MB</span></div>
         </a>
-        <a class="mini-item" href="/image-studio/"><span class="mini-icon c2" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg></span><div><strong>Image Compressor &amp; Resizer</strong><span>Single &amp; batch 80%–20% quality + WebP/JPG/PNG</span></div></a>
-        <a class="mini-item" href="/voice-cleaner">
+        <a class="mini-item" href="/image-studio/">
+          <span class="mini-icon c2" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg></span>
+          <div><strong>Image Compressor &amp; Resizer</strong><span>Single &amp; batch 80%–20% quality + WebP/JPG/PNG</span></div>
+        </a>
+        <a class="mini-item" href="/voice-cleaner/">
           <span class="mini-icon c3" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg></span>
           <div><strong>Voice Cleaner &amp; Enhancer</strong><span>Noise gate, high-pass filter, clarity EQ &amp; WAV export</span></div>
         </a>
@@ -534,23 +556,27 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
         <span class="icon ic-cyan"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span>
         <span class="card-pill">Images &middot; PNG</span>
       </div>
-      <h3><a href="/background-remover">AI Background Remover &amp; Photo Studio</a></h3>
+      <h3><a href="/background-remover/">AI Background Remover &amp; Photo Studio</a></h3>
       <p>Isolate subjects cleanly from PNG, JPG, and WEBP images and export transparent cutouts or solid studio colours.</p>
-      <a class="more" href="/background-remover">Open tool</a>
+      <a class="more" href="/background-remover/">Open tool</a>
     </article>
     <article class="card">
       <div class="card-top">
         <span class="icon ic-pink"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></span>
-        <span class="card-pill">Canvas &middot; WebP/JPG/PNG</span></div><h3><a href="/image-studio/">Image Compressor, Resizer &amp; Format Converter</a></h3><p>Compress single or multiple photos (80%–20%), resize pixels or presets, and convert between WebP, JPG, and PNG locally.</p><a class="more" href="/image-studio/">Open tool</a>
+        <span class="card-pill">Canvas &middot; WebP/JPG/PNG</span>
+      </div>
+      <h3><a href="/image-studio/">Image Compressor, Resizer &amp; Format Converter</a></h3>
+      <p>Compress single or multiple photos (80%–20%), resize pixels or presets, and convert between WebP, JPG, and PNG locally.</p>
+      <a class="more" href="/image-studio/">Open tool</a>
     </article>
     <article class="card">
       <div class="card-top">
         <span class="icon ic-emerald"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg></span>
         <span class="card-pill">Audio &middot; WAV</span>
       </div>
-      <h3><a href="/voice-cleaner">AI Voice Cleaner &amp; Podcast Enhancer</a></h3>
+      <h3><a href="/voice-cleaner/">AI Voice Cleaner &amp; Podcast Enhancer</a></h3>
       <p>Attenuate background hum and hiss, boost vocal presence, compare before/after playback, and export WAV.</p>
-      <a class="more" href="/voice-cleaner">Open tool</a>
+      <a class="more" href="/voice-cleaner/">Open tool</a>
     </article>
   </div>
 </section>
@@ -558,14 +584,14 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 <section class="reveal" aria-labelledby="privacy">
   <h2 id="privacy">Why browser-local AI protects your privacy</h2>
   <div class="info-box">
-    <p>Unlike cloud editors that upload your personal photos and recordings to remote servers, Luumiya Studio downloads lightweight AI models directly into your browser cache. Every cutout, transcript, and audio cleanup runs locally on your own hardware—learn more in our <a href="/about">Studio Architecture overview</a> or <a href="/privacy-policy">Privacy Policy</a>.</p>
+    <p>Unlike cloud editors that upload your personal photos and recordings to remote servers, Luumiya Studio downloads lightweight AI models directly into your browser cache. Every cutout, image compression, and audio cleanup runs locally on your own hardware—learn more in our <a href="/about/">Studio Architecture overview</a> or <a href="/privacy-policy/">Privacy Policy</a>.</p>
   </div>
 </section>
 
 <section class="reveal" aria-labelledby="guides-preview">
   <div class="sec-head">
     <h2 id="guides-preview">Step-by-step <span class="gradient">Creator Guides</span></h2>
-    <a class="more" href="/guides">View all guides</a>
+    <a class="more" href="/guides/">View all guides</a>
   </div>
   <div class="grid">
     <article class="card">
@@ -573,27 +599,27 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
         <span class="icon ic-cyan"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
         <span class="card-pill">5 min read</span>
       </div>
-      <h3><a href="/guides/remove-image-background-privately">How to Remove Image Backgrounds Privately Without Cloud Uploads</a></h3>
+      <h3><a href="/guides/remove-image-background-privately/">How to Remove Image Backgrounds Privately Without Cloud Uploads</a></h3>
       <p>Lighting, contrast, and edge-refinement tips for clean transparent PNGs and e-commerce product photos.</p>
-      <a class="more" href="/guides/remove-image-background-privately">Read guide</a>
+      <a class="more" href="/guides/remove-image-background-privately/">Read guide</a>
     </article>
     <article class="card">
       <div class="card-top">
-        <span class="icon ic-pink"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-        <span class="card-pill">5 min read</span>
+        <span class="icon ic-pink"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg></span>
+        <span class="card-pill">7 min read</span>
       </div>
-      <h3><a href="/guides/compress-resize-convert-images">How to Generate Accurate SRT &amp; VTT Subtitles from Audio Offline</a></h3>
-      <p>Prepare clean speech tracks, transcribe locally in your browser, and format captions for YouTube and lectures.</p>
-      <a class="more" href="/guides/compress-resize-convert-images">Read guide</a>
+      <h3><a href="/guides/compress-resize-convert-images/">How to Compress, Resize &amp; Convert Images for the Web (WebP, JPG, PNG)</a></h3>
+      <p>Cut image size in KB, set exact pixel dimensions, and pick WebP, JPG or PNG for faster websites and easy form uploads.</p>
+      <a class="more" href="/guides/compress-resize-convert-images/">Read guide</a>
     </article>
     <article class="card">
       <div class="card-top">
         <span class="icon ic-emerald"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
         <span class="card-pill">5 min read</span>
       </div>
-      <h3><a href="/guides/clean-podcast-voice-recordings">How to Clean Background Noise &amp; Hiss from Voice Recordings</a></h3>
+      <h3><a href="/guides/clean-podcast-voice-recordings/">How to Clean Background Noise &amp; Hiss from Voice Recordings</a></h3>
       <p>Understand high-pass filtering, 3 kHz vocal clarity EQ, and noise gating to make home recordings sound crisp.</p>
-      <a class="more" href="/guides/clean-podcast-voice-recordings">Read guide</a>
+      <a class="more" href="/guides/clean-podcast-voice-recordings/">Read guide</a>
     </article>
   </div>
 </section>
@@ -615,7 +641,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     </details>
     <details class="faq-item">
       <summary>Can I use the exported files for YouTube, online stores, or client work?</summary>
-      <p>Yes. You retain full ownership of your original media and all exported PNG, TXT, SRT, VTT, and WAV files. Always review automated results before publishing—see our <a href="/disclaimer">Disclaimer</a>.</p>
+      <p>Yes. You retain full ownership of your original media and all exported PNG, JPG, WebP, and WAV files. Always review automated results before publishing—see our <a href="/disclaimer/">Disclaimer</a>.</p>
     </details>
   </div>
 </section>
@@ -633,46 +659,46 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
           </span>
           <span class="brand-text">Luumiya Studio</span>
         </a>
-        <p class="footer-brand-desc">Privacy-first browser AI tools for background removal, audio transcription, and voice enhancement. Everything runs locally on your device with zero server uploads.</p>
+        <p class="footer-brand-desc">Privacy-first browser tools for AI background removal, image compression &amp; resizing, and voice enhancement. Everything runs locally on your device with zero server uploads.</p>
         <p class="footer-meta">Publisher: Parveen Kumar &middot; Hansi, Haryana, India</p>
       </div>
       <div class="footer-col">
         <h4>AI Tools</h4>
         <ul>
-          <li><a href="/background-remover">AI Background Remover</a></li>
+          <li><a href="/background-remover/">AI Background Remover</a></li>
           <li><a href="/image-studio/">Image Compressor &amp; Resizer</a></li>
-          <li><a href="/voice-cleaner">AI Voice Cleaner</a></li>
+          <li><a href="/voice-cleaner/">AI Voice Cleaner</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Guides &amp; Studio</h4>
         <ul>
-          <li><a href="/guides">Creator Guides Hub</a></li>
-          <li><a href="/guides/remove-image-background-privately">Background Removal Guide</a></li>
-          <li><a href="/guides/compress-resize-convert-images">Image Studio Guide</a></li>
-          <li><a href="/guides/clean-podcast-voice-recordings">Voice Cleaning Guide</a></li>
-          <li><a href="/about">About Luumiya Studio</a></li>
+          <li><a href="/guides/">Creator Guides Hub</a></li>
+          <li><a href="/guides/remove-image-background-privately/">Background Removal Guide</a></li>
+          <li><a href="/guides/compress-resize-convert-images/">Image Compression Guide</a></li>
+          <li><a href="/guides/clean-podcast-voice-recordings/">Voice Cleaning Guide</a></li>
+          <li><a href="/about/">About Luumiya Studio</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Legal &amp; Support</h4>
         <ul>
-          <li><a href="/contact">Contact Us</a></li>
-          <li><a href="/privacy-policy">Privacy Policy</a></li>
-          <li><a href="/terms">Terms of Service</a></li>
-          <li><a href="/disclaimer">Disclaimer</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Service</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Luumiya Studio. All rights reserved.</span>
       <div class="footer-bottom-links">
-        <a href="/guides">Guides</a>
-        <a href="/about">About</a>
-        <a href="/privacy-policy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="/disclaimer">Disclaimer</a>
-        <a href="/contact">Contact</a>
+        <a href="/guides/">Guides</a>
+        <a href="/about/">About</a>
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/disclaimer/">Disclaimer</a>
+        <a href="/contact/">Contact</a>
       </div>
     </div>
   </div>

@@ -7,11 +7,11 @@
 <meta name="description" content="Step-by-step guide to removing photo backgrounds directly in your browser without uploading private images to external servers.">
 <meta name="keywords" content="remove image background privately, browser background remover, offline background removal, transparent PNG cutout, client side image segmentation">
 <meta name="author" content="Parveen Kumar">
-<link rel="canonical" href="https://studio.luumiya.com/guides/remove-image-background-privately">
+<link rel="canonical" href="https://studio.luumiya.com/guides/remove-image-background-privately/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:title" content="How to Remove Image Backgrounds Privately Without Cloud Uploads — Luumiya Studio">
 <meta property="og:description" content="Step-by-step guide to removing photo backgrounds directly in your browser without uploading private images to external servers.">
-<meta property="og:url" content="https://studio.luumiya.com/guides/remove-image-background-privately">
+<meta property="og:url" content="https://studio.luumiya.com/guides/remove-image-background-privately/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Luumiya Studio">
 <meta property="og:image" content="https://studio.luumiya.com/og-image.png">
@@ -43,25 +43,25 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Guides",
-          "item": "https://studio.luumiya.com/guides"
+          "item": "https://studio.luumiya.com/guides/"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Remove Image Backgrounds Privately",
-          "item": "https://studio.luumiya.com/guides/remove-image-background-privately"
+          "item": "https://studio.luumiya.com/guides/remove-image-background-privately/"
         }
       ]
     },
     {
       "@type": "Article",
-      "@id": "https://studio.luumiya.com/guides/remove-image-background-privately#article",
+      "@id": "https://studio.luumiya.com/guides/remove-image-background-privately/#article",
       "headline": "How to Remove Image Backgrounds Privately Without Cloud Uploads",
       "description": "Step-by-step guide to removing photo backgrounds directly in your browser without uploading private images to external servers.",
       "inLanguage": "en",
       "datePublished": "2026-12-07",
       "dateModified": "2026-12-07",
-      "mainEntityOfPage": "https://studio.luumiya.com/guides/remove-image-background-privately",
+      "mainEntityOfPage": "https://studio.luumiya.com/guides/remove-image-background-privately/",
       "author": {
         "@type": "Person",
         "name": "Parveen Kumar"
@@ -97,7 +97,7 @@
           "name": "Can I combine this workflow with other studio tools?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. If you are producing video content, you can also generate captions using Image Studio and polish your narration with the Voice Cleaner."
+            "text": "Yes. If you are producing video content, you can also compress and resize the finished cutout with Image Studio and polish your narration with the Voice Cleaner."
           }
         },
         {
@@ -448,6 +448,25 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* Mobile overflow fixes */
+html,body{max-width:100%;overflow-x:clip}
+.article-shell>*,.grid>*,.studio-stack>*{min-width:0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre,.sample-code{max-width:100%;overflow-x:auto}
+@media (max-width:880px){
+  header.site a.btn.header-cta{display:none !important}
+  header.site .bar{padding-left:16px;padding-right:16px;flex-wrap:nowrap}
+  header.site .nav-wrap{flex-shrink:0}
+  header.site .brand{min-width:0}
+  .topbar-inner{padding-left:16px;padding-right:16px}
+}
+@media (max-width:640px){
+  .topbar-pill{white-space:normal}
+  .topbar-links{display:none}
+  .bar{gap:8px}
+  .brand-text{font-size:1rem}
+}
 </style>
 </head>
 <body>
@@ -460,9 +479,9 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
       <span class="topbar-pill">Zero File Uploads &middot; Free Forever</span>
     </div>
     <div class="topbar-links">
-      <a href="/guides">Guides</a>
-      <a href="/privacy-policy">Privacy First</a>
-      <a href="/contact">Support</a>
+      <a href="/guides/">Guides</a>
+      <a href="/privacy-policy/">Privacy First</a>
+      <a href="/contact/">Support</a>
     </div>
   </div>
 </div>
@@ -477,24 +496,24 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     </a>
     <div class="nav-wrap">
       <nav class="primary-nav" aria-label="Main navigation">
-        <ul><li><a href="/">Home</a></li><li><a href="/background-remover">Background Remover</a></li><li><a href="/image-studio/">Image Studio</a></li><li><a href="/voice-cleaner">Voice Cleaner</a></li><li><a href="/guides" aria-current="page">Guides</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul>
+        <ul><li><a href="/">Home</a></li><li><a href="/background-remover/">Background Remover</a></li><li><a href="/image-studio/">Image Studio</a></li><li><a href="/voice-cleaner/">Voice Cleaner</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul>
       </nav>
       <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch light or dark mode" title="Toggle Light/Dark Mode">
         <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
-      <a class="btn header-cta" href="/background-remover">Launch Studio</a>
+      <a class="btn header-cta" href="/background-remover/">Launch Studio</a>
       <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle menu">
         <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
       </button>
     </div>
   </div>
   <div id="mobileDrawer" class="mobile-drawer" hidden>
-    <ul><li><a href="/">Home<span>&rsaquo;</span></a></li><li><a href="/background-remover">Background Remover<span>&rsaquo;</span></a></li><li><a href="/image-studio/">Image Studio<span>&rsaquo;</span></a></li><li><a href="/voice-cleaner">Voice Cleaner<span>&rsaquo;</span></a></li><li><a href="/guides" aria-current="page">Guides<span>&rsaquo;</span></a></li><li><a href="/about">About<span>&rsaquo;</span></a></li><li><a href="/contact">Contact<span>&rsaquo;</span></a></li></ul>
-    <a class="btn drawer-cta" href="/background-remover">Launch AI Tools</a>
+    <ul><li><a href="/">Home<span>&rsaquo;</span></a></li><li><a href="/background-remover/">Background Remover<span>&rsaquo;</span></a></li><li><a href="/image-studio/">Image Studio<span>&rsaquo;</span></a></li><li><a href="/voice-cleaner/">Voice Cleaner<span>&rsaquo;</span></a></li><li><a href="/guides/" aria-current="page">Guides<span>&rsaquo;</span></a></li><li><a href="/about/">About<span>&rsaquo;</span></a></li><li><a href="/contact/">Contact<span>&rsaquo;</span></a></li></ul>
+    <a class="btn drawer-cta" href="/background-remover/">Launch AI Tools</a>
   </div>
 </header>
 <main id="main-content"><div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/guides">Guides</a><span aria-hidden="true">/</span><span>Remove Image Backgrounds Privately</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/guides/">Guides</a><span aria-hidden="true">/</span><span>Remove Image Backgrounds Privately</span></nav>
 <span class="eyebrow">Image Editing Guide &middot; Browser-Local AI</span>
 <h1>How to Remove Image Backgrounds Privately Without Cloud Uploads</h1>
 <div class="article-meta">
@@ -509,7 +528,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 
     <h2>Why Privacy Matters When Editing Personal and Product Photos</h2>
     <p>Uploading raw photographs to third-party servers introduces real privacy and workflow concerns. Personal portraits, family photographs, ID-style headshots, and unreleased product prototypes often contain sensitive visual details or embedded EXIF metadata such as camera model, timestamp, and GPS coordinates. When a tool runs in the cloud, you have little visibility into how long those files remain cached on external storage or whether automated pipelines inspect them.</p>
-    <p>Browser-local AI solves this problem at the architectural level. Instead of sending your image across the internet, the <a href="/background-remover">Luumiya Studio AI Background Remover</a> downloads a compact neural segmentation model into your browser cache and runs the inference directly on your own computer or smartphone. Your image stays inside your device memory from start to finish, aligned with our <a href="/privacy-policy">Privacy Policy</a>.</p>
+    <p>Browser-local AI solves this problem at the architectural level. Instead of sending your image across the internet, the <a href="/background-remover/">Luumiya Studio AI Background Remover</a> downloads a compact neural segmentation model into your browser cache and runs the inference directly on your own computer or smartphone. Your image stays inside your device memory from start to finish, aligned with our <a href="/privacy-policy/">Privacy Policy</a>.</p>
 
     <h2>How Client-Side AI Background Segmentation Works</h2>
     <p>Modern background removal relies on semantic image segmentation—a computer vision technique that evaluates every pixel in an image and predicts whether it belongs to the foreground subject or the surrounding environment. When you select a PNG, JPG, or WEBP file in Luumiya Studio, three steps happen locally:</p>
@@ -547,7 +566,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     <h2>Step-by-Step Workflow for Clean Transparent Cutouts</h2>
     <p>Follow this practical workflow to get reliable results in less than a minute:</p>
     <ol>
-      <li>Open the <a href="/background-remover">AI Background Remover tool</a> in a modern browser such as Chrome, Edge, Brave, Firefox, or Safari.</li>
+      <li>Open the <a href="/background-remover/">AI Background Remover tool</a> in a modern browser such as Chrome, Edge, Brave, Firefox, or Safari.</li>
       <li>Drag and drop your image onto the upload zone or click to browse a file (PNG, JPG, or WEBP up to 25 MB).</li>
       <li>Wait for the local progress bar to finish generating the subject mask.</li>
       <li>Inspect fine details such as hair strands, glasses, and product edges on the transparent checkerboard preview.</li>
@@ -580,7 +599,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
       </details>
       <details class="faq-item">
         <summary>Can I combine this workflow with other studio tools?</summary>
-        <p>Yes. If you are producing video content, you can also generate captions using <a href="/image-studio/">Image Studio</a> and polish your narration with the <a href="/voice-cleaner">Voice Cleaner</a>.</p>
+        <p>Yes. If you are producing video content, you can also compress &amp; resize your PNG cutouts using <a href="/image-studio/">Image Studio</a> and polish your narration with the <a href="/voice-cleaner/">Voice Cleaner</a>.</p>
       </details>
       <details class="faq-item">
         <summary>Can I choose a solid background colour instead of transparency?</summary>
@@ -593,15 +612,15 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     <div class="side-box">
       <h3>Try the Tool Now</h3>
       <p style="font-size:.9rem;color:var(--muted)">Remove photo backgrounds locally in seconds with zero uploads.</p>
-      <a class="btn" style="width:100%" href="/background-remover">Launch Background Remover</a>
+      <a class="btn" style="width:100%" href="/background-remover/">Launch Background Remover</a>
     </div>
     <div class="side-box">
       <h3>Related Guides &amp; Pages</h3>
       <ul>
-        <li><a href="/guides/compress-resize-convert-images">Generate SRT Subtitles Offline &rarr;</a></li>
-        <li><a href="/guides/clean-podcast-voice-recordings">Clean Voice Recordings Guide &rarr;</a></li>
-        <li><a href="/guides">All Creator Guides &rarr;</a></li>
-        <li><a href="/about">About Studio Architecture &rarr;</a></li>
+        <li><a href="/guides/compress-resize-convert-images/">Compress, Resize &amp; Convert Images &rarr;</a></li>
+        <li><a href="/guides/clean-podcast-voice-recordings/">Clean Voice Recordings Guide &rarr;</a></li>
+        <li><a href="/guides/">All Creator Guides &rarr;</a></li>
+        <li><a href="/about/">About Studio Architecture &rarr;</a></li>
       </ul>
     </div>
   </aside>
@@ -618,46 +637,46 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
           </span>
           <span class="brand-text">Luumiya Studio</span>
         </a>
-        <p class="footer-brand-desc">Privacy-first browser AI tools for background removal, audio transcription, and voice enhancement. Everything runs locally on your device with zero server uploads.</p>
+        <p class="footer-brand-desc">Privacy-first browser tools for AI background removal, image compression &amp; resizing, and voice enhancement. Everything runs locally on your device with zero server uploads.</p>
         <p class="footer-meta">Publisher: Parveen Kumar &middot; Hansi, Haryana, India</p>
       </div>
       <div class="footer-col">
         <h4>AI Tools</h4>
         <ul>
-          <li><a href="/background-remover">AI Background Remover</a></li>
+          <li><a href="/background-remover/">AI Background Remover</a></li>
           <li><a href="/image-studio/">Image Compressor &amp; Resizer</a></li>
-          <li><a href="/voice-cleaner">AI Voice Cleaner</a></li>
+          <li><a href="/voice-cleaner/">AI Voice Cleaner</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Guides &amp; Studio</h4>
         <ul>
-          <li><a href="/guides">Creator Guides Hub</a></li>
-          <li><a href="/guides/remove-image-background-privately">Background Removal Guide</a></li>
-          <li><a href="/guides/compress-resize-convert-images">Image Studio Guide</a></li>
-          <li><a href="/guides/clean-podcast-voice-recordings">Voice Cleaning Guide</a></li>
-          <li><a href="/about">About Luumiya Studio</a></li>
+          <li><a href="/guides/">Creator Guides Hub</a></li>
+          <li><a href="/guides/remove-image-background-privately/">Background Removal Guide</a></li>
+          <li><a href="/guides/compress-resize-convert-images/">Image Compression Guide</a></li>
+          <li><a href="/guides/clean-podcast-voice-recordings/">Voice Cleaning Guide</a></li>
+          <li><a href="/about/">About Luumiya Studio</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Legal &amp; Support</h4>
         <ul>
-          <li><a href="/contact">Contact Us</a></li>
-          <li><a href="/privacy-policy">Privacy Policy</a></li>
-          <li><a href="/terms">Terms of Service</a></li>
-          <li><a href="/disclaimer">Disclaimer</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Service</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Luumiya Studio. All rights reserved.</span>
       <div class="footer-bottom-links">
-        <a href="/guides">Guides</a>
-        <a href="/about">About</a>
-        <a href="/privacy-policy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="/disclaimer">Disclaimer</a>
-        <a href="/contact">Contact</a>
+        <a href="/guides/">Guides</a>
+        <a href="/about/">About</a>
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/disclaimer/">Disclaimer</a>
+        <a href="/contact/">Contact</a>
       </div>
     </div>
   </div>

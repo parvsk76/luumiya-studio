@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About Luumiya Studio — Browser-Local AI Architecture, Privacy &amp; Mission</title>
-<meta name="description" content="Discover how Luumiya Studio builds free, zero-upload browser-local AI tools for image background removal, speech-to-text transcription, and podcast voice cleanup.">
-<meta name="keywords" content="About Luumiya Studio, browser-local AI, client-side machine learning, privacy-first AI tools, free background remover, local audio transcription, Parveen Kumar">
+<meta name="description" content="Discover how Luumiya Studio builds free, zero-upload browser-local AI tools for image background removal, image compression and resizing, and podcast voice cleanup.">
+<meta name="keywords" content="About Luumiya Studio, browser-local AI, client-side machine learning, privacy-first AI tools, free background remover, image compressor, image resizer, Parveen Kumar">
 <meta name="author" content="Parveen Kumar">
-<link rel="canonical" href="https://studio.luumiya.com/about">
+<link rel="canonical" href="https://studio.luumiya.com/about/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:title" content="About Luumiya Studio — Browser-Local AI Architecture, Privacy &amp; Mission">
-<meta property="og:description" content="Learn how Luumiya Studio delivers free, zero-upload AI tools for background removal, speech transcription, and voice cleanup directly inside your web browser.">
-<meta property="og:url" content="https://studio.luumiya.com/about">
+<meta property="og:description" content="Learn how Luumiya Studio delivers free, zero-upload AI tools for background removal, image compression, and voice cleanup directly inside your web browser.">
+<meta property="og:url" content="https://studio.luumiya.com/about/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Luumiya Studio">
 <meta property="og:image" content="https://studio.luumiya.com/og-image.png">
@@ -43,16 +43,16 @@
           "@type": "ListItem",
           "position": 2,
           "name": "About",
-          "item": "https://studio.luumiya.com/about"
+          "item": "https://studio.luumiya.com/about/"
         }
       ]
     },
     {
       "@type": "AboutPage",
-      "@id": "https://studio.luumiya.com/about#webpage",
-      "url": "https://studio.luumiya.com/about",
+      "@id": "https://studio.luumiya.com/about/#webpage",
+      "url": "https://studio.luumiya.com/about/",
       "name": "About Luumiya Studio — Browser-Local AI Architecture & Mission",
-      "description": "Learn how Luumiya Studio delivers free, zero-upload AI tools for background removal, speech transcription, and voice cleanup directly in your browser.",
+      "description": "Learn how Luumiya Studio delivers free, zero-upload AI tools for background removal, image compression, and voice cleanup directly in your browser.",
       "inLanguage": "en",
       "isPartOf": {
         "@type": "WebSite",
@@ -98,7 +98,7 @@
           "name": "Are my photos or audio recordings ever uploaded to Luumiya Studio servers?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Every image, audio track, and speech recording is processed 100% locally inside your web browser memory using WebAssembly and Web Audio APIs. Zero media files are transmitted to external servers."
+            "text": "No. Every image and audio recording is processed 100% locally inside your web browser memory using WebAssembly and Web Audio APIs. Zero media files are transmitted to external servers."
           }
         },
         {
@@ -469,6 +469,25 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* Mobile overflow fixes */
+html,body{max-width:100%;overflow-x:clip}
+.article-shell>*,.grid>*,.studio-stack>*{min-width:0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre,.sample-code{max-width:100%;overflow-x:auto}
+@media (max-width:880px){
+  header.site a.btn.header-cta{display:none !important}
+  header.site .bar{padding-left:16px;padding-right:16px;flex-wrap:nowrap}
+  header.site .nav-wrap{flex-shrink:0}
+  header.site .brand{min-width:0}
+  .topbar-inner{padding-left:16px;padding-right:16px}
+}
+@media (max-width:640px){
+  .topbar-pill{white-space:normal}
+  .topbar-links{display:none}
+  .bar{gap:8px}
+  .brand-text{font-size:1rem}
+}
 </style>
 </head>
 <body>
@@ -481,9 +500,9 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
       <span class="topbar-pill">Zero File Uploads &middot; Free Forever</span>
     </div>
     <div class="topbar-links">
-      <a href="/guides">Guides</a>
-      <a href="/privacy-policy">Privacy First</a>
-      <a href="/contact">Support</a>
+      <a href="/guides/">Guides</a>
+      <a href="/privacy-policy/">Privacy First</a>
+      <a href="/contact/">Support</a>
     </div>
   </div>
 </div>
@@ -498,31 +517,31 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     </a>
     <div class="nav-wrap">
       <nav class="primary-nav" aria-label="Main navigation">
-        <ul><li><a href="/">Home</a></li><li><a href="/background-remover">Background Remover</a></li><li><a href="/image-studio/">Image Studio</a></li><li><a href="/voice-cleaner">Voice Cleaner</a></li><li><a href="/guides">Guides</a></li><li><a href="/about" aria-current="page">About</a></li><li><a href="/contact">Contact</a></li></ul>
+        <ul><li><a href="/">Home</a></li><li><a href="/background-remover/">Background Remover</a></li><li><a href="/image-studio/">Image Studio</a></li><li><a href="/voice-cleaner/">Voice Cleaner</a></li><li><a href="/guides/">Guides</a></li><li><a href="/about/" aria-current="page">About</a></li><li><a href="/contact/">Contact</a></li></ul>
       </nav>
       <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch light or dark mode" title="Toggle Light/Dark Mode">
         <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
-      <a class="btn header-cta" href="/background-remover">Launch Studio</a>
+      <a class="btn header-cta" href="/background-remover/">Launch Studio</a>
       <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle menu">
         <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
       </button>
     </div>
   </div>
   <div id="mobileDrawer" class="mobile-drawer" hidden>
-    <ul><li><a href="/">Home<span>&rsaquo;</span></a></li><li><a href="/background-remover">Background Remover<span>&rsaquo;</span></a></li><li><a href="/image-studio/">Image Studio<span>&rsaquo;</span></a></li><li><a href="/voice-cleaner">Voice Cleaner<span>&rsaquo;</span></a></li><li><a href="/guides">Guides<span>&rsaquo;</span></a></li><li><a href="/about" aria-current="page">About<span>&rsaquo;</span></a></li><li><a href="/contact">Contact<span>&rsaquo;</span></a></li></ul>
-    <a class="btn drawer-cta" href="/background-remover">Launch AI Tools</a>
+    <ul><li><a href="/">Home<span>&rsaquo;</span></a></li><li><a href="/background-remover/">Background Remover<span>&rsaquo;</span></a></li><li><a href="/image-studio/">Image Studio<span>&rsaquo;</span></a></li><li><a href="/voice-cleaner/">Voice Cleaner<span>&rsaquo;</span></a></li><li><a href="/guides/">Guides<span>&rsaquo;</span></a></li><li><a href="/about/" aria-current="page">About<span>&rsaquo;</span></a></li><li><a href="/contact/">Contact<span>&rsaquo;</span></a></li></ul>
+    <a class="btn drawer-cta" href="/background-remover/">Launch AI Tools</a>
   </div>
 </header>
 <main id="main-content"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>About</span></nav>
 <span class="eyebrow">About the Studio &amp; Browser-Local AI Architecture</span>
 <h1>About <span class="gradient">Luumiya Studio</span></h1>
-<p class="lead">Luumiya Studio is an independent, privacy-first web utility suite founded and published by Parveen Kumar in Hansi, Haryana, India. Our mission is to democratize modern image segmentation, speech-to-text transcription, and digital audio enhancement—making professional AI tools fast, genuinely free, and 100% private by running every calculation directly inside your own web browser.</p>
+<p class="lead">Luumiya Studio is an independent, privacy-first web utility suite founded and published by Parveen Kumar in Hansi, Haryana, India. Our mission is to democratize modern image segmentation, fast image optimization, and digital audio enhancement—making professional AI tools fast, genuinely free, and 100% private by running every calculation directly inside your own web browser.</p>
 
 <section class="reveal">
   <h2>Our Mission: Eliminating the Privacy-vs-Convenience Trade-Off</h2>
-  <p>Digital creators, educators, students, podcasters, and small e-commerce sellers rely on quick media utilities every single day. Whether isolating a product subject on a clean white background, generating accurate SRT subtitles for a lecture, or removing ambient fan hum from a voiceover, these workflows have traditionally forced users into an uncomfortable compromise.</p>
+  <p>Digital creators, educators, students, podcasters, and small e-commerce sellers rely on quick media utilities every single day. Whether isolating a product subject on a clean white background, compressing a photo to fit a 100 KB upload limit, or removing ambient fan hum from a voiceover, these workflows have traditionally forced users into an uncomfortable compromise.</p>
   <p>Either you pay recurring monthly fees for heavy desktop software, or you upload personal photos, unreleased product designs, and private voice recordings to free cloud websites. Once a media file leaves your device and travels across the internet to a remote server, you lose visibility over where it is stored, how long temporary copies remain cached, or whether third-party pipelines analyze your content.</p>
   <p>Luumiya Studio was engineered from the ground up to eliminate that trade-off. By shifting machine learning inference and digital signal processing (DSP) away from centralized cloud servers and directly onto the visitor&rsquo;s own CPU and GPU via modern browser standards, we deliver instant utility with zero file uploads, zero mandatory sign-ups, and zero watermarks.</p>
 </section>
@@ -537,82 +556,16 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
       <p>When you open a tool for the first time, your browser downloads quantized, lightweight neural network weights and saves them inside your browser&rsquo;s local Cache Storage / IndexedDB. Every subsequent visit loads directly from your device disk in milliseconds.</p>
     </article>
     <article class="card">
-      <div class="card-top"><span class="icon ic-pink"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span class="card-pill">Stage 2 &middot; Inference</span></div>
-      <h3>On-Device Neural &amp; DSP Processing</h3>
-      <p>Your image pixels and audio waveforms are decoded strictly inside local sandboxed RAM. Subject segmentation masks, automatic speech recognition tokens, and multi-band audio filters execute entirely on your own hardware without any network transmission.</p>
-    </article>
-    <article class="card">
-      <div class="card-top"><span class="icon ic-emerald"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="card-pill">Stage 3 &middot; Export</span></div>
-      <h3>Direct Client-Side File Generation</h3>
-      <p>Finished high-resolution transparent PNGs, time-coded SRT/VTT subtitle files, and uncompressed 16-bit PCM WAV audio masters are synthesized locally via Blob URLs and saved straight to your downloads folder.</p>
-    </article>
-  </div>
-</section>
-
-<section class="reveal">
-  <h2>Browser-Local AI vs. Traditional Cloud AI Tools</h2>
-  <p>Understanding how client-side execution differs from server-side processing explains why Luumiya Studio can remain both private and unlimited:</p>
-  <div class="table-wrap">
-    <table class="compare-table">
-      <thead>
-        <tr>
-          <th>Feature / Dimension</th>
-          <th>Luumiya Studio (Browser-Local)</th>
-          <th>Traditional Cloud AI Websites</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Media File Privacy</td>
-          <td>100% local in device memory; files never leave your computer or phone.</td>
-          <td>Uploaded to remote third-party servers for processing.</td>
-        </tr>
-        <tr>
-          <td>Account &amp; Login Wall</td>
-          <td>No registration, email verification, or credit card required.</td>
-          <td>Often requires account creation after 1–2 trial exports.</td>
-        </tr>
-        <tr>
-          <td>Export Quality &amp; Watermarks</td>
-          <td>Full original resolution PNGs and lossless WAV files with zero watermarks.</td>
-          <td>Free tiers frequently downscale images or add branding watermarks.</td>
-        </tr>
-        <tr>
-          <td>Offline Resilience</td>
-          <td>Works even on unstable or metered connections once models are cached.</td>
-          <td>Requires high-speed upload bandwidth for every single file.</td>
-        </tr>
-        <tr>
-          <td>Daily Usage Limits</td>
-          <td>Unlimited processing backed by your own hardware capacity.</td>
-          <td>Strict daily credit caps or pay-per-minute transcription fees.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="reveal">
-  <h2>Core Studio Utilities &amp; Step-by-Step Creator Guides</h2>
-  <p>Luumiya Studio pairs practical browser utilities with detailed, human-written documentation in our <a href="/guides">Creator Guides hub</a> so beginners and professionals alike can achieve studio-grade results:</p>
-  <div class="grid" style="margin-top:16px">
-    <article class="card">
-      <div class="card-top"><span class="icon ic-cyan"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span><span class="card-pill">Image AI</span></div>
-      <h3><a href="/background-remover">AI Background Remover &amp; Photo Studio</a></h3>
-      <p>Automatically detects foreground subjects in PNG, JPG, and WEBP photos with crisp hair and edge matting. Preview transparency on a classic checkerboard or apply solid studio backdrops for e-commerce listings and profile portraits.</p>
-      <a class="more" href="/guides/remove-image-background-privately">Read Background Removal Guide</a>
-    </article>
-    <article class="card">
-      <div class="card-top"><span class="icon ic-pink"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></span><span class="card-pill">Speech AI</span></div>
+      <div class="card-top"><span class="icon ic-pink"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg></span><span class="card-pill">Image Optimization</span></div>
       <h3><a href="/image-studio/">Image Compressor, Resizer &amp; Format Converter</a></h3>
-      <p>Transcribes interviews, lectures, and video voiceovers directly in the browser. Edit timestamps or text inline and export ready-to-upload <code>.txt</code> transcripts, <code>.srt</code> captions, and <code>.vtt</code> web subtitles.</p>
-      <a class="more" href="/guides/compress-resize-convert-images">Read Image Studio Guide</a>
+      <p>Compress single or batch photos from 80% to 20% quality, resize to exact pixels or presets such as YouTube Thumbnail and Passport, and convert between <code>.webp</code>, <code>.jpg</code> and <code>.png</code> with per-file before/after sizes.</p>
+      <a class="more" href="/guides/compress-resize-convert-images/">Read Image Compression Guide</a>
     </article>
     <article class="card">
       <div class="card-top"><span class="icon ic-emerald"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span class="card-pill">Audio DSP</span></div>
-      <h3><a href="/voice-cleaner">AI Voice Cleaner &amp; Podcast Enhancer</a></h3>
+      <h3><a href="/voice-cleaner/">AI Voice Cleaner &amp; Podcast Enhancer</a></h3>
       <p>Chains a precision high-pass rumble filter, 3 kHz vocal clarity presence boost, broadcast dynamic compressor, and adaptive noise gate to rescue recordings captured in untreated rooms—exporting clean 16-bit WAV audio.</p>
-      <a class="more" href="/guides/clean-podcast-voice-recordings">Read Voice Cleaning Guide</a>
+      <a class="more" href="/guides/clean-podcast-voice-recordings/">Read Voice Cleaning Guide</a>
     </article>
   </div>
 </section>
@@ -622,16 +575,16 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
   <p>Our browser-local suite is built for everyday workflows where speed, cost-efficiency, and data confidentiality matter:</p>
   <ul>
     <li><strong>Independent E-Commerce &amp; Marketplace Sellers:</strong> Prepare clean product cutouts for online marketplaces like Meesho, Amazon, Flipkart, and Shopify without paying per-image background removal fees or exposing unreleased catalog items.</li>
-    <li><strong>YouTubers, Podcasters &amp; Short-Form Video Creators:</strong> Clean room echo and background fan noise from raw microphone recordings, then generate accurate SRT captions to boost viewer retention and accessibility.</li>
-    <li><strong>Students, Teachers &amp; Researchers:</strong> Transcribe recorded study notes, seminars, and educational lectures locally on laptops without uploading institutional or personal recordings to third-party cloud repositories.</li>
+    <li><strong>YouTubers, Podcasters &amp; Short-Form Video Creators:</strong> Clean room echo and background fan noise from raw microphone recordings, then compress thumbnails and cover art so uploads and pages load fast.</li>
+    <li><strong>Students, Teachers &amp; Job Applicants:</strong> Shrink photos, signatures and scanned documents to the KB and pixel limits of exam forms and portals without uploading personal ID images to third-party sites.</li>
     <li><strong>Freelancers &amp; Designers:</strong> Quickly isolate assets, clean client voiceovers, and verify visual compositions on the go from any modern desktop or mobile browser.</li>
   </ul>
 </section>
 
 <section class="reveal">
   <h2>Editorial Standards, Quality Assurance &amp; Sustainability</h2>
-  <p>Every tool and educational guide published on <strong>studio.luumiya.com</strong> undergoes hands-on testing across desktop and mobile browsers before release. Our tutorials are written to explain not just which button to click, but the underlying audio engineering and computer-vision concepts—such as sample rates, dynamic range compression, alpha matting, and subtitle formatting—so creators can build repeatable, reliable workflows.</p>
-  <p><strong>How We Keep Luumiya Studio Free:</strong> Because heavy neural network and signal processing workloads execute on each user&rsquo;s own device rather than expensive cloud GPU clusters, our server overhead stays lean. Non-intrusive display advertising—including <strong>Google AdSense</strong>—helps cover domain registration, global CDN bandwidth, and ongoing software maintenance while keeping every tool 100% free with zero paywalls. For full details on cookies, local storage, and user rights, please review our <a href="/privacy-policy">Privacy Policy</a>, <a href="/terms">Terms of Service</a>, and <a href="/disclaimer">Disclaimer</a>.</p>
+  <p>Every tool and educational guide published on <strong>studio.luumiya.com</strong> undergoes hands-on testing across desktop and mobile browsers before release. Our tutorials are written to explain not just which button to click, but the underlying audio engineering and computer-vision concepts—such as sample rates, dynamic range compression, alpha matting, and image format selection—so creators can build repeatable, reliable workflows.</p>
+  <p><strong>How We Keep Luumiya Studio Free:</strong> Because heavy neural network and signal processing workloads execute on each user&rsquo;s own device rather than expensive cloud GPU clusters, our server overhead stays lean. Non-intrusive display advertising—including <strong>Google AdSense</strong>—helps cover domain registration, global CDN bandwidth, and ongoing software maintenance while keeping every tool 100% free with zero paywalls. For full details on cookies, local storage, and user rights, please review our <a href="/privacy-policy/">Privacy Policy</a>, <a href="/terms/">Terms of Service</a>, and <a href="/disclaimer/">Disclaimer</a>.</p>
 </section>
 
 <section class="reveal">
@@ -643,7 +596,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     </details>
     <details class="faq-item">
       <summary>Are my photos or audio recordings ever uploaded to Luumiya Studio servers?</summary>
-      <p>No. Every image, audio track, and speech recording is processed 100% locally inside your web browser memory using WebAssembly and Web Audio APIs. Zero media files are transmitted to external servers.</p>
+      <p>No. Every image and audio recording is processed 100% locally inside your web browser memory using WebAssembly and Web Audio APIs. Zero media files are transmitted to external servers.</p>
     </details>
     <details class="faq-item">
       <summary>Why does the first session take a few seconds to initialize?</summary>
@@ -655,7 +608,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     </details>
     <details class="faq-item">
       <summary>How can I report a bug or suggest a feature?</summary>
-      <p>Visit our <a href="/contact">Contact page</a> or email <a href="mailto:vaniparveenhindi@gmail.com">vaniparveenhindi@gmail.com</a> with your browser version, operating system, and a brief description of the issue.</p>
+      <p>Visit our <a href="/contact/">Contact page</a> or email <a href="mailto:vaniparveenhindi@gmail.com">vaniparveenhindi@gmail.com</a> with your browser version, operating system, and a brief description of the issue.</p>
     </details>
   </div>
 </section>
@@ -666,7 +619,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     <p><strong>Platform Name:</strong> Luumiya Studio (<a href="https://studio.luumiya.com/">studio.luumiya.com</a>)<br>
     <strong>Founder &amp; Publisher:</strong> Parveen Kumar<br>
     <strong>Registered Location:</strong> Hansi, Haryana, India<br>
-    <strong>Direct Support &amp; Editorial Inquiries:</strong> <a href="mailto:vaniparveenhindi@gmail.com">vaniparveenhindi@gmail.com</a> (or submit a message via our <a href="/contact">Contact form</a>)</p>
+    <strong>Direct Support &amp; Editorial Inquiries:</strong> <a href="mailto:vaniparveenhindi@gmail.com">vaniparveenhindi@gmail.com</a> (or submit a message via our <a href="/contact/">Contact form</a>)</p>
   </div>
 </section>
 
@@ -681,46 +634,46 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
           </span>
           <span class="brand-text">Luumiya Studio</span>
         </a>
-        <p class="footer-brand-desc">Privacy-first browser AI tools for background removal, audio transcription, and voice enhancement. Everything runs locally on your device with zero server uploads.</p>
+        <p class="footer-brand-desc">Privacy-first browser tools for AI background removal, image compression &amp; resizing, and voice enhancement. Everything runs locally on your device with zero server uploads.</p>
         <p class="footer-meta">Publisher: Parveen Kumar &middot; Hansi, Haryana, India</p>
       </div>
       <div class="footer-col">
         <h4>AI Tools</h4>
         <ul>
-          <li><a href="/background-remover">AI Background Remover</a></li>
+          <li><a href="/background-remover/">AI Background Remover</a></li>
           <li><a href="/image-studio/">Image Compressor &amp; Resizer</a></li>
-          <li><a href="/voice-cleaner">AI Voice Cleaner</a></li>
+          <li><a href="/voice-cleaner/">AI Voice Cleaner</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Guides &amp; Studio</h4>
         <ul>
-          <li><a href="/guides">Creator Guides Hub</a></li>
-          <li><a href="/guides/remove-image-background-privately">Background Removal Guide</a></li>
-          <li><a href="/guides/compress-resize-convert-images">Image Studio Guide</a></li>
-          <li><a href="/guides/clean-podcast-voice-recordings">Voice Cleaning Guide</a></li>
-          <li><a href="/about">About Luumiya Studio</a></li>
+          <li><a href="/guides/">Creator Guides Hub</a></li>
+          <li><a href="/guides/remove-image-background-privately/">Background Removal Guide</a></li>
+          <li><a href="/guides/compress-resize-convert-images/">Image Compression Guide</a></li>
+          <li><a href="/guides/clean-podcast-voice-recordings/">Voice Cleaning Guide</a></li>
+          <li><a href="/about/">About Luumiya Studio</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Legal &amp; Support</h4>
         <ul>
-          <li><a href="/contact">Contact Us</a></li>
-          <li><a href="/privacy-policy">Privacy Policy</a></li>
-          <li><a href="/terms">Terms of Service</a></li>
-          <li><a href="/disclaimer">Disclaimer</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Service</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Luumiya Studio. All rights reserved.</span>
       <div class="footer-bottom-links">
-        <a href="/guides">Guides</a>
-        <a href="/about">About</a>
-        <a href="/privacy-policy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="/disclaimer">Disclaimer</a>
-        <a href="/contact">Contact</a>
+        <a href="/guides/">Guides</a>
+        <a href="/about/">About</a>
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/disclaimer/">Disclaimer</a>
+        <a href="/contact/">Contact</a>
       </div>
     </div>
   </div>

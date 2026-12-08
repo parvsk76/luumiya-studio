@@ -423,6 +423,25 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* Mobile overflow fixes */
+html,body{max-width:100%;overflow-x:clip}
+.article-shell>*,.grid>*,.studio-stack>*{min-width:0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre,.sample-code{max-width:100%;overflow-x:auto}
+@media (max-width:880px){
+  header.site a.btn.header-cta{display:none !important}
+  header.site .bar{padding-left:16px;padding-right:16px;flex-wrap:nowrap}
+  header.site .nav-wrap{flex-shrink:0}
+  header.site .brand{min-width:0}
+  .topbar-inner{padding-left:16px;padding-right:16px}
+}
+@media (max-width:640px){
+  .topbar-pill{white-space:normal}
+  .topbar-links{display:none}
+  .bar{gap:8px}
+  .brand-text{font-size:1rem}
+}
 </style>
 </head>
 <body>
@@ -435,9 +454,9 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
       <span class="topbar-pill">Zero File Uploads &middot; Free Forever</span>
     </div>
     <div class="topbar-links">
-      <a href="/guides">Guides</a>
-      <a href="/privacy-policy">Privacy First</a>
-      <a href="/contact">Support</a>
+      <a href="/guides/">Guides</a>
+      <a href="/privacy-policy/">Privacy First</a>
+      <a href="/contact/">Support</a>
     </div>
   </div>
 </div>
@@ -452,20 +471,20 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     </a>
     <div class="nav-wrap">
       <nav class="primary-nav" aria-label="Main navigation">
-        <ul><li><a href="/">Home</a></li><li><a href="/background-remover">Background Remover</a></li><li><a href="/image-studio/">Image Studio</a></li><li><a href="/voice-cleaner">Voice Cleaner</a></li><li><a href="/guides">Guides</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul>
+        <ul><li><a href="/">Home</a></li><li><a href="/background-remover/">Background Remover</a></li><li><a href="/image-studio/">Image Studio</a></li><li><a href="/voice-cleaner/">Voice Cleaner</a></li><li><a href="/guides/">Guides</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul>
       </nav>
       <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch light or dark mode" title="Toggle Light/Dark Mode">
         <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
-      <a class="btn header-cta" href="/background-remover">Launch Studio</a>
+      <a class="btn header-cta" href="/background-remover/">Launch Studio</a>
       <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle menu">
         <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
       </button>
     </div>
   </div>
   <div id="mobileDrawer" class="mobile-drawer" hidden>
-    <ul><li><a href="/">Home<span>&rsaquo;</span></a></li><li><a href="/background-remover">Background Remover<span>&rsaquo;</span></a></li><li><a href="/image-studio/">Image Studio<span>&rsaquo;</span></a></li><li><a href="/voice-cleaner">Voice Cleaner<span>&rsaquo;</span></a></li><li><a href="/guides">Guides<span>&rsaquo;</span></a></li><li><a href="/about">About<span>&rsaquo;</span></a></li><li><a href="/contact">Contact<span>&rsaquo;</span></a></li></ul>
-    <a class="btn drawer-cta" href="/background-remover">Launch AI Tools</a>
+    <ul><li><a href="/">Home<span>&rsaquo;</span></a></li><li><a href="/background-remover/">Background Remover<span>&rsaquo;</span></a></li><li><a href="/image-studio/">Image Studio<span>&rsaquo;</span></a></li><li><a href="/voice-cleaner/">Voice Cleaner<span>&rsaquo;</span></a></li><li><a href="/guides/">Guides<span>&rsaquo;</span></a></li><li><a href="/about/">About<span>&rsaquo;</span></a></li><li><a href="/contact/">Contact<span>&rsaquo;</span></a></li></ul>
+    <a class="btn drawer-cta" href="/background-remover/">Launch AI Tools</a>
   </div>
 </header>
 <main id="main-content"><div class="wrap">
@@ -476,10 +495,10 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
   <p class="lead">The page you are looking for may have moved or no longer exists. Return to the studio home, launch a browser-local AI tool, or browse our Creator Guides.</p>
   <div class="cta-row" style="margin-top:20px">
     <a class="btn" href="/">Return to Luumiya Studio</a>
-    <a class="btn ghost" href="/background-remover">Background Remover</a>
+    <a class="btn ghost" href="/background-remover/">Background Remover</a>
     <a class="btn ghost" href="/image-studio/">Image Studio</a>
-    <a class="btn ghost" href="/voice-cleaner">Voice Cleaner</a>
-    <a class="btn ghost" href="/guides">Creator Guides</a>
+    <a class="btn ghost" href="/voice-cleaner/">Voice Cleaner</a>
+    <a class="btn ghost" href="/guides/">Creator Guides</a>
   </div>
 </section>
 
@@ -494,46 +513,46 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
           </span>
           <span class="brand-text">Luumiya Studio</span>
         </a>
-        <p class="footer-brand-desc">Privacy-first browser AI tools for background removal, audio transcription, and voice enhancement. Everything runs locally on your device with zero server uploads.</p>
+        <p class="footer-brand-desc">Privacy-first browser tools for AI background removal, image compression &amp; resizing, and voice enhancement. Everything runs locally on your device with zero server uploads.</p>
         <p class="footer-meta">Publisher: Parveen Kumar &middot; Hansi, Haryana, India</p>
       </div>
       <div class="footer-col">
         <h4>AI Tools</h4>
         <ul>
-          <li><a href="/background-remover">AI Background Remover</a></li>
+          <li><a href="/background-remover/">AI Background Remover</a></li>
           <li><a href="/image-studio/">Image Compressor &amp; Resizer</a></li>
-          <li><a href="/voice-cleaner">AI Voice Cleaner</a></li>
+          <li><a href="/voice-cleaner/">AI Voice Cleaner</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Guides &amp; Studio</h4>
         <ul>
-          <li><a href="/guides">Creator Guides Hub</a></li>
-          <li><a href="/guides/remove-image-background-privately">Background Removal Guide</a></li>
-          <li><a href="/guides/compress-resize-convert-images">Image Studio Guide</a></li>
-          <li><a href="/guides/clean-podcast-voice-recordings">Voice Cleaning Guide</a></li>
-          <li><a href="/about">About Luumiya Studio</a></li>
+          <li><a href="/guides/">Creator Guides Hub</a></li>
+          <li><a href="/guides/remove-image-background-privately/">Background Removal Guide</a></li>
+          <li><a href="/guides/compress-resize-convert-images/">Image Compression Guide</a></li>
+          <li><a href="/guides/clean-podcast-voice-recordings/">Voice Cleaning Guide</a></li>
+          <li><a href="/about/">About Luumiya Studio</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Legal &amp; Support</h4>
         <ul>
-          <li><a href="/contact">Contact Us</a></li>
-          <li><a href="/privacy-policy">Privacy Policy</a></li>
-          <li><a href="/terms">Terms of Service</a></li>
-          <li><a href="/disclaimer">Disclaimer</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Service</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Luumiya Studio. All rights reserved.</span>
       <div class="footer-bottom-links">
-        <a href="/guides">Guides</a>
-        <a href="/about">About</a>
-        <a href="/privacy-policy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="/disclaimer">Disclaimer</a>
-        <a href="/contact">Contact</a>
+        <a href="/guides/">Guides</a>
+        <a href="/about/">About</a>
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/disclaimer/">Disclaimer</a>
+        <a href="/contact/">Contact</a>
       </div>
     </div>
   </div>

@@ -16,6 +16,7 @@ Static, browser-only AI tools for studio.luumiya.com. No server uploads. No back
 Note: GitHub Pages ignores `_redirects` and `_headers`. Use Cloudflare Pages for this site.
 
 ## Before launch
-- Add `public/og-image.png` (1200x630) and `apple-touch-icon.png` and `icon-*.png`. These are not included yet.
+- Add your AdSense `ads.txt` (publisher ID) at the site root once your AdSense account is approved.
+- Submit `https://studio.luumiya.com/sitemap.xml` in Google Search Console.
 - Expand the tool pages to 700+ words of original editorial content.
-- Build the Image Studio and Voice Cleaner tools.
+- Tools: Background Remover (`/background-remover/`), Image Compressor, Resizer & Converter (`/image-studio/`), Voice Cleaner (`/voice-cleaner/`). Guides live in `/guides/`. Old `/audio-to-text` and SRT guide URLs redirect via `_redirects`.

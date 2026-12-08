@@ -7,11 +7,11 @@
 <meta name="description" content="Cut any part of an audio track including mid-clip, undo or redo cuts anytime, zoom into the waveform, capture live voice, live-test Normalize, Pitch, Tempo, EQ and Voice Enhancer with Play or Space/Enter, and render WAV or WEBM locally.">
 <meta name="keywords" content="AI voice cleaner, audio track cutter, undo redo audio editor, waveform zoom editor, live audio normalize pitch tempo test, MPEG MP3 WAV OGG M4A WEBM editor">
 <meta name="author" content="Parveen Kumar">
-<link rel="canonical" href="https://studio.luumiya.com/voice-cleaner">
+<link rel="canonical" href="https://studio.luumiya.com/voice-cleaner/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:title" content="Fast Pro AI Voice Cleaner, Track Cutter, Zoom, EQ, Pitch &amp; Tempo | Luumiya Studio">
 <meta property="og:description" content="Cut any section of a track, undo or redo edits, zoom waveform, live-test Normalize, Pitch, Tempo, EQ &amp; Voice Enhancer, and render WAV or WEBM fast.">
-<meta property="og:url" content="https://studio.luumiya.com/voice-cleaner">
+<meta property="og:url" content="https://studio.luumiya.com/voice-cleaner/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Luumiya Studio">
 <meta property="og:image" content="https://studio.luumiya.com/og-image.png">
@@ -21,10 +21,10 @@
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"Voice Cleaner","item":"https://studio.luumiya.com/voice-cleaner"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studio.luumiya.com/"},{"@type":"ListItem","position":2,"name":"Voice Cleaner","item":"https://studio.luumiya.com/voice-cleaner/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luumiya Fast Pro Voice Cleaner","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I undo or redo a cut on the track?","acceptedAnswer":{"@type":"Answer","text":"Click Undo (Back) or press Ctrl+Z / Cmd+Z to restore a cut or trimmed track state, and click Redo or press Ctrl+Y / Ctrl+Shift+Z / Cmd+Shift+Z to reapply it."}},{"@type":"Question","name":"How do I cut a middle part or trim a track cleanly?","acceptedAnswer":{"@type":"Answer","text":"Drag or click on the waveform (or adjust Selection Start and Selection End), zoom in if needed, and click Cut Mid Selection to remove the selected section or Keep Selection Only to trim to your selection."}},{"@type":"Question","name":"How do I live-test Normalize, Pitch, Tempo, EQ, and Voice Enhancer?","acceptedAnswer":{"@type":"Answer","text":"Adjust any control and press Play Live Test or hit Space / Enter to audition changes immediately in real time before clicking Render & Prepare Download."}},{"@type":"Question","name":"Are MPEG (.mpeg / .mpg) and other audio formats supported?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can upload MPEG, MPG, MP3, WAV, OGG, M4A, WEBM, and FLAC files up to 100 MB or record live voice when microphone permission is allowed."}}]}</script>
 
@@ -247,6 +247,25 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
 @media (max-width:960px){.footer-top{grid-template-columns:1fr 1fr}}
 @media (max-width:880px){nav.primary-nav,.header-cta{display:none}.nav-toggle{display:inline-flex}.brand-tag{display:none}}
 @media (max-width:640px){h1{font-size:1.85rem}.card,.subpanel{padding:15px}.footer-top{grid-template-columns:1fr;gap:20px;padding:30px 0 22px}}
+
+/* Mobile overflow fixes */
+html,body{max-width:100%;overflow-x:clip}
+.article-shell>*,.grid>*,.studio-stack>*{min-width:0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre,.sample-code{max-width:100%;overflow-x:auto}
+@media (max-width:880px){
+  header.site a.btn.header-cta{display:none !important}
+  header.site .bar{padding-left:16px;padding-right:16px;flex-wrap:nowrap}
+  header.site .nav-wrap{flex-shrink:0}
+  header.site .brand{min-width:0}
+  .topbar-inner{padding-left:16px;padding-right:16px}
+}
+@media (max-width:640px){
+  .topbar-pill{white-space:normal}
+  .topbar-links{display:none}
+  .bar{gap:8px}
+  .brand-text{font-size:1rem}
+}
 </style>
 </head>
 <body>
@@ -262,7 +281,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       <a href="#user-guide">User Guide</a>
       <a href="#parameter-reference">DSP Reference</a>
       <a href="#faq">FAQ</a>
-      <a href="/contact">Support</a>
+      <a href="/contact/">Support</a>
     </div>
   </div>
 </div>
@@ -279,12 +298,12 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       <nav class="primary-nav" aria-label="Main navigation">
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="/background-remover">Background Remover</a></li>
+          <li><a href="/background-remover/">Background Remover</a></li>
           <li><a href="/image-studio/">Image Studio</a></li>
-          <li><a href="/voice-cleaner" aria-current="page">Voice Cleaner</a></li>
-          <li><a href="/guides">Guides</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/contact">Contact</a></li>
+          <li><a href="/voice-cleaner/" aria-current="page">Voice Cleaner</a></li>
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
       <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch light or dark mode" title="Toggle Light/Dark Mode">
@@ -299,14 +318,14 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
   <div id="mobileDrawer" class="mobile-drawer" hidden>
     <ul>
       <li><a href="/">Home<span>&rsaquo;</span></a></li>
-      <li><a href="/background-remover">Background Remover<span>&rsaquo;</span></a></li>
+      <li><a href="/background-remover/">Background Remover<span>&rsaquo;</span></a></li>
       <li><a href="/image-studio/">Image Studio<span>&rsaquo;</span></a></li>
-      <li><a href="/voice-cleaner" aria-current="page">Voice Cleaner<span>&rsaquo;</span></a></li>
-      <li><a href="/guides">Guides<span>&rsaquo;</span></a></li>
-      <li><a href="/about">About<span>&rsaquo;</span></a></li>
-      <li><a href="/contact">Contact<span>&rsaquo;</span></a></li>
+      <li><a href="/voice-cleaner/" aria-current="page">Voice Cleaner<span>&rsaquo;</span></a></li>
+      <li><a href="/guides/">Guides<span>&rsaquo;</span></a></li>
+      <li><a href="/about/">About<span>&rsaquo;</span></a></li>
+      <li><a href="/contact/">Contact<span>&rsaquo;</span></a></li>
     </ul>
-    <a class="btn drawer-cta" href="/image-studio/">Open Image Studio Studio</a>
+    <a class="btn drawer-cta" href="/image-studio/">Open Image Studio</a>
   </div>
 </header>
 
@@ -562,12 +581,12 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
       <p>Cut a mid-clip pause, test with <strong>Space</strong>, and if it cuts too closely, press <strong>Ctrl+Z</strong> (or click <strong>Undo (Back)</strong>) to restore the exact previous buffer before adjusting your selection range.</p>
     </article>
     <article class="mini-card">
-      <h3>Preparing Audio for Transcription &amp; Captions</h3>
-      <p>Remove background noise, cut long silences, normalize levels, export WAV, and send the clean track to <a href="/image-studio/">Image Studio</a> for faster, cleaner speech-to-text results.</p>
+      <h3>Preparing Audio for Video &amp; Podcasts</h3>
+      <p>Remove background noise, cut long silences, normalize levels, export WAV, and pair your audio workflow with <a href="/image-studio/">Image Studio</a> to compress YouTube thumbnails and cover art.</p>
     </article>
     <article class="mini-card">
       <h3>Creator Guides &amp; Companion Tools</h3>
-      <p>Read more practical tutorials on the <a href="/guides">Creator Guides Hub</a> and <a href="/guides/clean-podcast-voice-recordings">Voice Cleaning Guide</a>, or edit visuals with <a href="/background-remover">AI Background Remover</a>.</p>
+      <p>Read more practical tutorials on the <a href="/guides/">Creator Guides Hub</a> and <a href="/guides/clean-podcast-voice-recordings/">Voice Cleaning Guide</a>, or edit visuals with <a href="/background-remover/">AI Background Remover</a>.</p>
     </article>
   </div>
 </section>
@@ -589,7 +608,7 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
     </details>
     <details class="faq-item">
       <summary>Are MPEG (.mpeg / .mpg) files and local privacy supported?</summary>
-      <p>Yes. MPEG, MPG, MP3, WAV, OGG, M4A, WEBM, AAC, and FLAC files up to 100 MB are supported, and processing runs locally in your browser. See <a href="/privacy-policy">Privacy Policy</a>, <a href="/terms">Terms of Service</a>, and <a href="/disclaimer">Disclaimer</a>.</p>
+      <p>Yes. MPEG, MPG, MP3, WAV, OGG, M4A, WEBM, AAC, and FLAC files up to 100 MB are supported, and processing runs locally in your browser. See <a href="/privacy-policy/">Privacy Policy</a>, <a href="/terms/">Terms of Service</a>, and <a href="/disclaimer/">Disclaimer</a>.</p>
     </details>
   </div>
 </section>
@@ -605,44 +624,44 @@ footer.site{border-top:1px solid var(--border);background:var(--surface-solid);c
           </span>
           <span class="brand-text">Luumiya Studio</span>
         </a>
-        <p class="footer-brand-desc">Fast browser-based track cutting, undo/redo history, waveform zoom, live DSP auditioning, voice enhancement, transcription, and visual creator tools.</p>
+        <p class="footer-brand-desc">Fast browser-based track cutting, undo/redo history, waveform zoom, live DSP auditioning, voice enhancement, and WAV export for creators.</p>
         <p class="footer-meta">Publisher: Parveen Kumar &middot; India</p>
       </div>
       <div class="footer-col">
         <h4>AI Tools</h4>
         <ul>
-          <li><a href="/background-remover">AI Background Remover</a></li>
+          <li><a href="/background-remover/">AI Background Remover</a></li>
           <li><a href="/image-studio/">Image Compressor &amp; Resizer</a></li>
-          <li><a href="/voice-cleaner">Fast Pro Voice Cleaner</a></li>
+          <li><a href="/voice-cleaner/">Fast Pro Voice Cleaner</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Guides &amp; Studio</h4>
         <ul>
-          <li><a href="/guides">Creator Guides Hub</a></li>
-          <li><a href="/guides/clean-podcast-voice-recordings">Voice Cleaning Guide</a></li>
-          <li><a href="/about">About Luumiya Studio</a></li>
+          <li><a href="/guides/">Creator Guides Hub</a></li>
+          <li><a href="/guides/clean-podcast-voice-recordings/">Voice Cleaning Guide</a></li>
+          <li><a href="/about/">About Luumiya Studio</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Legal &amp; Support</h4>
         <ul>
-          <li><a href="/contact">Contact Us</a></li>
-          <li><a href="/privacy-policy">Privacy Policy</a></li>
-          <li><a href="/terms">Terms of Service</a></li>
-          <li><a href="/disclaimer">Disclaimer</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Service</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Luumiya Studio. All rights reserved.</span>
       <div class="footer-bottom-links">
-        <a href="/guides">Guides</a>
-        <a href="/about">About</a>
-        <a href="/privacy-policy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="/disclaimer">Disclaimer</a>
-        <a href="/contact">Contact</a>
+        <a href="/guides/">Guides</a>
+        <a href="/about/">About</a>
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/disclaimer/">Disclaimer</a>
+        <a href="/contact/">Contact</a>
       </div>
     </div>
   </div>

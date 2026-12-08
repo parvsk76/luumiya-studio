@@ -7,11 +7,11 @@
 <meta name="description" content="Read Luumiya Studio's Terms of Service covering lawful usage, intellectual property compliance, user ownership of media exports, service availability, and liability.">
 <meta name="keywords" content="Luumiya Studio terms of service, browser AI terms, intellectual property compliance, export ownership, terms and conditions">
 <meta name="author" content="Parveen Kumar">
-<link rel="canonical" href="https://studio.luumiya.com/terms">
+<link rel="canonical" href="https://studio.luumiya.com/terms/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:title" content="Terms of Service — Usage Rules, IP Rights &amp; Liability | Luumiya Studio">
 <meta property="og:description" content="Read Luumiya Studio's Terms of Service covering lawful usage, intellectual property compliance, user ownership of media exports, and liability.">
-<meta property="og:url" content="https://studio.luumiya.com/terms">
+<meta property="og:url" content="https://studio.luumiya.com/terms/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Luumiya Studio">
 <meta property="og:image" content="https://studio.luumiya.com/og-image.png">
@@ -43,14 +43,14 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Terms of Service",
-          "item": "https://studio.luumiya.com/terms"
+          "item": "https://studio.luumiya.com/terms/"
         }
       ]
     },
     {
       "@type": "WebPage",
-      "@id": "https://studio.luumiya.com/terms#webpage",
-      "url": "https://studio.luumiya.com/terms",
+      "@id": "https://studio.luumiya.com/terms/#webpage",
+      "url": "https://studio.luumiya.com/terms/",
       "name": "Terms of Service — Luumiya Studio",
       "description": "Read the Terms of Service governing your use of Luumiya Studio's browser-local AI tools, creator guides, and website content.",
       "inLanguage": "en",
@@ -82,7 +82,7 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Who owns the PNG, TXT, SRT, VTT, and WAV files exported from Luumiya Studio?",
+          "name": "Who owns the PNG, JPG, WebP, and WAV files exported from Luumiya Studio?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "You retain 100% ownership and copyright over your original files and exported outputs. Because all media processing runs locally in your browser, Luumiya Studio claims no license or ownership over your user-processed media."
@@ -408,6 +408,25 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* Mobile overflow fixes */
+html,body{max-width:100%;overflow-x:clip}
+.article-shell>*,.grid>*,.studio-stack>*{min-width:0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre,.sample-code{max-width:100%;overflow-x:auto}
+@media (max-width:880px){
+  header.site a.btn.header-cta{display:none !important}
+  header.site .bar{padding-left:16px;padding-right:16px;flex-wrap:nowrap}
+  header.site .nav-wrap{flex-shrink:0}
+  header.site .brand{min-width:0}
+  .topbar-inner{padding-left:16px;padding-right:16px}
+}
+@media (max-width:640px){
+  .topbar-pill{white-space:normal}
+  .topbar-links{display:none}
+  .bar{gap:8px}
+  .brand-text{font-size:1rem}
+}
 </style>
 </head>
 <body>
@@ -420,9 +439,9 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
       <span class="topbar-pill">Zero File Uploads &middot; Free Forever</span>
     </div>
     <div class="topbar-links">
-      <a href="/guides">Guides</a>
-      <a href="/privacy-policy">Privacy First</a>
-      <a href="/contact">Support</a>
+      <a href="/guides/">Guides</a>
+      <a href="/privacy-policy/">Privacy First</a>
+      <a href="/contact/">Support</a>
     </div>
   </div>
 </div>
@@ -437,31 +456,31 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
     </a>
     <div class="nav-wrap">
       <nav class="primary-nav" aria-label="Main navigation">
-        <ul><li><a href="/">Home</a></li><li><a href="/background-remover">Background Remover</a></li><li><a href="/image-studio/">Image Studio</a></li><li><a href="/voice-cleaner">Voice Cleaner</a></li><li><a href="/guides">Guides</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul>
+        <ul><li><a href="/">Home</a></li><li><a href="/background-remover/">Background Remover</a></li><li><a href="/image-studio/">Image Studio</a></li><li><a href="/voice-cleaner/">Voice Cleaner</a></li><li><a href="/guides/">Guides</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul>
       </nav>
       <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch light or dark mode" title="Toggle Light/Dark Mode">
         <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
-      <a class="btn header-cta" href="/background-remover">Launch Studio</a>
+      <a class="btn header-cta" href="/background-remover/">Launch Studio</a>
       <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle menu">
         <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
       </button>
     </div>
   </div>
   <div id="mobileDrawer" class="mobile-drawer" hidden>
-    <ul><li><a href="/">Home<span>&rsaquo;</span></a></li><li><a href="/background-remover">Background Remover<span>&rsaquo;</span></a></li><li><a href="/image-studio/">Image Studio<span>&rsaquo;</span></a></li><li><a href="/voice-cleaner">Voice Cleaner<span>&rsaquo;</span></a></li><li><a href="/guides">Guides<span>&rsaquo;</span></a></li><li><a href="/about">About<span>&rsaquo;</span></a></li><li><a href="/contact">Contact<span>&rsaquo;</span></a></li></ul>
-    <a class="btn drawer-cta" href="/background-remover">Launch AI Tools</a>
+    <ul><li><a href="/">Home<span>&rsaquo;</span></a></li><li><a href="/background-remover/">Background Remover<span>&rsaquo;</span></a></li><li><a href="/image-studio/">Image Studio<span>&rsaquo;</span></a></li><li><a href="/voice-cleaner/">Voice Cleaner<span>&rsaquo;</span></a></li><li><a href="/guides/">Guides<span>&rsaquo;</span></a></li><li><a href="/about/">About<span>&rsaquo;</span></a></li><li><a href="/contact/">Contact<span>&rsaquo;</span></a></li></ul>
+    <a class="btn drawer-cta" href="/background-remover/">Launch AI Tools</a>
   </div>
 </header>
 <main id="main-content"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Terms of Service</span></nav>
 <span class="eyebrow">Terms of Service &amp; Acceptable Use</span>
 <h1>Terms of <span class="gradient">Service</span></h1>
-<p class="lead">Effective date: December 7, 2026 &middot; These Terms of Service govern your access to and use of Luumiya Studio (<strong>studio.luumiya.com</strong>), including our browser-local AI tools and <a href="/guides">Creator Guides</a>.</p>
+<p class="lead">Effective date: December 7, 2026 &middot; These Terms of Service govern your access to and use of Luumiya Studio (<strong>studio.luumiya.com</strong>), including our browser-local AI tools and <a href="/guides/">Creator Guides</a>.</p>
 
 <section class="reveal">
   <h2>1. Acceptance of Terms &amp; Eligibility</h2>
-  <p>By accessing, browsing, or using Luumiya Studio—including the <a href="/background-remover">AI Background Remover</a>, <a href="/image-studio/">Image Compressor &amp; Resizer Generator</a>, <a href="/voice-cleaner">AI Voice Cleaner</a>, and educational <a href="/guides">Creator Guides</a>—you agree to be bound by these Terms of Service, our <a href="/privacy-policy">Privacy Policy</a>, our <a href="/disclaimer">Disclaimer</a>, and all applicable laws.</p>
+  <p>By accessing, browsing, or using Luumiya Studio—including the <a href="/background-remover/">AI Background Remover</a>, <a href="/image-studio/">Image Compressor &amp; Resizer</a>, <a href="/voice-cleaner/">AI Voice Cleaner</a>, and educational <a href="/guides/">Creator Guides</a>—you agree to be bound by these Terms of Service, our <a href="/privacy-policy/">Privacy Policy</a>, our <a href="/disclaimer/">Disclaimer</a>, and all applicable laws.</p>
   <p>If you do not agree with any part of these terms, please discontinue using the website. You represent that you have the legal capacity to enter into these terms or are using the site under the supervision of a parent or legal guardian.</p>
 </section>
 
@@ -481,7 +500,7 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 
 <section class="reveal">
   <h2>3. 100% Ownership of Your Media &amp; Exports</h2>
-  <p>Because all image segmentation, speech transcription, subtitle formatting, and voice filtering run locally inside your web browser rather than uploading files to Luumiya Studio servers, <strong>you retain 100% ownership and copyright</strong> over both your original input files and your exported outputs (such as transparent PNG images, TXT transcripts, SRT/VTT captions, and WAV audio files).</p>
+  <p>Because all image segmentation, image compression and resizing, format conversion, and voice filtering run locally inside your web browser rather than uploading files to Luumiya Studio servers, <strong>you retain 100% ownership and copyright</strong> over both your original input files and your exported outputs (such as transparent PNG images, compressed WebP or JPG images, and WAV audio files).</p>
   <p>Luumiya Studio claims no ownership, assignment, or license over your media files or exported outputs.</p>
 </section>
 
@@ -498,15 +517,15 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
 
 <section class="reveal">
   <h2>6. Disclaimer of Warranties &amp; Limitation of Liability</h2>
-  <p>Luumiya Studio is provided on an <strong>&ldquo;as is&rdquo;</strong> and <strong>&ldquo;as available&rdquo;</strong> basis without warranties of any kind, whether express or implied, including implied warranties of merchantability, fitness for a particular purpose, non-infringement, uninterrupted availability, or error-free AI output. Please review our <a href="/disclaimer">Disclaimer</a> for details on automated output limitations.</p>
-  <p>To the fullest extent permitted by applicable law, Luumiya Studio and founder and publisher <strong>Parveen Kumar</strong> (Hansi, Haryana, India) shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, revenue, or goodwill arising from your use of or inability to use the website. Questions may be sent to <a href="mailto:vaniparveenhindi@gmail.com">vaniparveenhindi@gmail.com</a> or via our <a href="/contact">Contact page</a>.</p>
+  <p>Luumiya Studio is provided on an <strong>&ldquo;as is&rdquo;</strong> and <strong>&ldquo;as available&rdquo;</strong> basis without warranties of any kind, whether express or implied, including implied warranties of merchantability, fitness for a particular purpose, non-infringement, uninterrupted availability, or error-free AI output. Please review our <a href="/disclaimer/">Disclaimer</a> for details on automated output limitations.</p>
+  <p>To the fullest extent permitted by applicable law, Luumiya Studio and founder and publisher <strong>Parveen Kumar</strong> (Hansi, Haryana, India) shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, revenue, or goodwill arising from your use of or inability to use the website. Questions may be sent to <a href="mailto:vaniparveenhindi@gmail.com">vaniparveenhindi@gmail.com</a> or via our <a href="/contact/">Contact page</a>.</p>
 </section>
 
 <section class="reveal">
   <h2>7. Frequently Asked Questions About These Terms</h2>
   <div class="faq-list">
     <details class="faq-item" open>
-      <summary>Who owns the PNG, TXT, SRT, VTT, and WAV files exported from Luumiya Studio?</summary>
+      <summary>Who owns the PNG, JPG, WebP, and WAV files exported from Luumiya Studio?</summary>
       <p>You retain 100% ownership and copyright over your original files and exported outputs. Because all media processing runs locally in your browser, Luumiya Studio claims no license or ownership over your user-processed media.</p>
     </details>
     <details class="faq-item">
@@ -531,46 +550,46 @@ html[data-theme="light"] .footer-col a:hover{color:#4f46e5 !important}
           </span>
           <span class="brand-text">Luumiya Studio</span>
         </a>
-        <p class="footer-brand-desc">Privacy-first browser AI tools for background removal, audio transcription, and voice enhancement. Everything runs locally on your device with zero server uploads.</p>
+        <p class="footer-brand-desc">Privacy-first browser tools for AI background removal, image compression &amp; resizing, and voice enhancement. Everything runs locally on your device with zero server uploads.</p>
         <p class="footer-meta">Publisher: Parveen Kumar &middot; Hansi, Haryana, India</p>
       </div>
       <div class="footer-col">
         <h4>AI Tools</h4>
         <ul>
-          <li><a href="/background-remover">AI Background Remover</a></li>
+          <li><a href="/background-remover/">AI Background Remover</a></li>
           <li><a href="/image-studio/">Image Compressor &amp; Resizer</a></li>
-          <li><a href="/voice-cleaner">AI Voice Cleaner</a></li>
+          <li><a href="/voice-cleaner/">AI Voice Cleaner</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Guides &amp; Studio</h4>
         <ul>
-          <li><a href="/guides">Creator Guides Hub</a></li>
-          <li><a href="/guides/remove-image-background-privately">Background Removal Guide</a></li>
-          <li><a href="/guides/compress-resize-convert-images">Image Studio Guide</a></li>
-          <li><a href="/guides/clean-podcast-voice-recordings">Voice Cleaning Guide</a></li>
-          <li><a href="/about">About Luumiya Studio</a></li>
+          <li><a href="/guides/">Creator Guides Hub</a></li>
+          <li><a href="/guides/remove-image-background-privately/">Background Removal Guide</a></li>
+          <li><a href="/guides/compress-resize-convert-images/">Image Compression Guide</a></li>
+          <li><a href="/guides/clean-podcast-voice-recordings/">Voice Cleaning Guide</a></li>
+          <li><a href="/about/">About Luumiya Studio</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Legal &amp; Support</h4>
         <ul>
-          <li><a href="/contact">Contact Us</a></li>
-          <li><a href="/privacy-policy">Privacy Policy</a></li>
-          <li><a href="/terms">Terms of Service</a></li>
-          <li><a href="/disclaimer">Disclaimer</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Service</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Luumiya Studio. All rights reserved.</span>
       <div class="footer-bottom-links">
-        <a href="/guides">Guides</a>
-        <a href="/about">About</a>
-        <a href="/privacy-policy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="/disclaimer">Disclaimer</a>
-        <a href="/contact">Contact</a>
+        <a href="/guides/">Guides</a>
+        <a href="/about/">About</a>
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/disclaimer/">Disclaimer</a>
+        <a href="/contact/">Contact</a>
       </div>
     </div>
   </div>
